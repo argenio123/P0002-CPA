@@ -1,0 +1,168 @@
+[
+  {
+    "site": "www.ritzcarlton.com",
+    "status": "200",
+    "final_url": "https://www.ritzcarlton.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "0",
+    "structured_data": "none",
+    "sitemap": "none (301 then 404)"
+  },
+  {
+    "site": "www.ritzcarlton.com",
+    "status": "301 then 200",
+    "final_url": "https://www.ritzcarlton.com/en/reserve/",
+    "description": "missing",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "none",
+    "sitemap": "none (301 then 404)"
+  },
+  {
+    "site": "www.designhotels.com",
+    "status": "200",
+    "final_url": "https://www.designhotels.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "yes",
+    "h1": "1",
+    "structured_data": "none",
+    "sitemap": "1671"
+  },
+  {
+    "site": "www.trailborn.com",
+    "status": "200",
+    "final_url": "https://www.trailborn.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "yes",
+    "h1": "0",
+    "structured_data": "3 types: Organization, Hotel, ContactPoint",
+    "sitemap": "20 (index of 2)"
+  },
+  {
+    "site": "www.citizenm.com",
+    "status": "301 then 200",
+    "final_url": "https://www.marriott.com/brands/citizenm.mi",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "2 types: Brand, Organization",
+    "sitemap": "none (404)"
+  },
+  {
+    "site": "www.whotels.com",
+    "status": "301 then 200",
+    "final_url": "https://whotels.com/",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "5",
+    "structured_data": "10 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "1397 (index of 10)"
+  },
+  {
+    "site": "westin.marriott.com",
+    "status": "301 then 200",
+    "final_url": "https://www.marriott.com/brands/westin.mi",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "2 types: Brand, Organization",
+    "sitemap": "none (404)"
+  },
+  {
+    "site": "tributeportfolio.marriott.com",
+    "status": "failed (URLError)",
+    "description": "n/a",
+    "canonical": "n/a",
+    "share_image": "n/a",
+    "h1": "n/a",
+    "structured_data": "n/a",
+    "sitemap": "n/a",
+    "note": "DNS lookup failed: host tributeportfolio.marriott.com does not exist (ENOTFOUND). Real host is tribute-portfolio.marriott.com, checked separately below."
+  },
+  {
+    "site": "tribute-portfolio.marriott.com",
+    "status": "200",
+    "final_url": "https://tribute-portfolio.marriott.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "10 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "none (failed (TimeoutError))",
+    "note": "Re-run on corrected host (with hyphen), 2026-12-01."
+  },
+  {
+    "site": "www.stregis.com",
+    "status": "301 then 200",
+    "final_url": "https://st-regis.marriott.com/",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "10 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "280 (index of 1)"
+  },
+  {
+    "site": "www.marriottvacationclubs.com",
+    "status": "200",
+    "final_url": "https://www.marriottvacationclubs.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "yes",
+    "h1": "1",
+    "structured_data": "7 types: Corporation, Person, ImageObject, Organization, Place, PostalAddress, ContactPoint",
+    "sitemap": "208"
+  },
+  {
+    "site": "www.editionhotels.com",
+    "status": "200",
+    "final_url": "https://www.editionhotels.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "1",
+    "structured_data": "9 types: CollectionPage, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification, Organization",
+    "sitemap": "0 (index of 213)"
+  },
+  {
+    "site": "jw-marriott.marriott.com",
+    "status": "200",
+    "final_url": "https://jw-marriott.marriott.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "20",
+    "structured_data": "10 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "none (403)"
+  },
+  {
+    "site": "the-luxury-collection.marriott.com",
+    "status": "200",
+    "final_url": "https://the-luxury-collection.marriott.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "33",
+    "structured_data": "10 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "none (403)"
+  },
+  {
+    "site": "autograph-hotels.marriott.com",
+    "status": "200",
+    "final_url": "https://autograph-hotels.marriott.com",
+    "description": "yes",
+    "canonical": "yes",
+    "share_image": "missing",
+    "h1": "23",
+    "structured_data": "8 types: WebPage, ReadAction, BreadcrumbList, ListItem, WebSite, SearchAction, EntryPoint, PropertyValueSpecification",
+    "sitemap": "none (403)"
+  }
+]

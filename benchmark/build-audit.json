@@ -1,0 +1,145 @@
+{
+ "fixes": [
+  {
+   "priority": "High",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the home page now has the absolute title \"Sthenara: cabin stays in the Philippines\".",
+   "where": "src/app/page.tsx",
+   "fix": "Verified in the production build and browser title."
+  },
+  {
+   "priority": "Medium",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - robots, sitemap, metadataBase, canonical, share image, and Organization structured data were added.",
+   "where": "src/app/robots.ts; src/app/sitemap.ts; src/app/layout.tsx",
+   "fix": "Robots intentionally disallow indexing while Sample values remain; set NEXT_PUBLIC_SITE_URL at deployment."
+  },
+  {
+   "priority": "Medium",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - capacity, extra-guest fee, form limits, policies, and totals now use one consistent model.",
+   "where": "src/content/site.ts; src/lib/stayTotal.ts; inquiry forms",
+   "fix": "Sleeps 2, up to 4 with floor mattresses; validation and totals follow the same rule."
+  },
+  {
+   "priority": "Medium",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the empty map slot was replaced with an approximate-area map and honest exact-pin timing.",
+   "where": "src/components/ui/ApproximateMap.tsx; location pages",
+   "fix": "The map is explicitly approximate and never claims an exact unapproved address."
+  },
+  {
+   "priority": "Medium",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - Groups now renders packages, minimum nights, lead time, headcount, and site capacity.",
+   "where": "src/components/groups/GroupFacts.tsx; src/content/site.ts",
+   "fix": "The same data drives group totals and the inquiry summary."
+  },
+  {
+   "priority": "Medium",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the About photo placeholder was removed and the page now uses the approved concept-image system and owner-note structure.",
+   "where": "src/app/about/page.tsx",
+   "fix": "No unlabeled photo placeholder remains."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the obsolete \"To confirm\" sentence was removed.",
+   "where": "src/app/before-you-go/page.tsx",
+   "fix": "Only visible Sample labels describe unconfirmed values."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - FAQ questions and answers now distinguish rain from typhoon conditions and use complete sentences.",
+   "where": "src/components/before/Faq.tsx",
+   "fix": "Confirmed and sample parts remain honestly labelled."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - both inquiry forms reject past dates and require check-out after check-in.",
+   "where": "src/components/book/EnquiryForm.tsx; src/components/groups/GroupEnquiryForm.tsx; src/lib/enquiry.ts",
+   "fix": "Browser minimums and server-side validation cover the same rules."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - generated inquiry messages use readable formatted dates.",
+   "where": "src/lib/enquiry.ts",
+   "fix": "The message and on-screen summary now match."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - visitor-facing assistive text no longer exposes owner decision numbers, and mobile Ask is a valid booking fallback.",
+   "where": "src/components/ui/ToConfirm.tsx; src/components/layout/Header.tsx",
+   "fix": "Screen readers hear only \"sample value\" for unconfirmed facts."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - location concept-image captions are neutral and do not claim the depicted cabin is the real site.",
+   "where": "src/app/locations/[site]/page.tsx; src/components/ui/LocationCard.tsx",
+   "fix": "Captions consistently begin with \"Concept image\"."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - every exterior concept image now shows a road-towable cabin with visible wheels and towing hardware in Philippine scenery.",
+   "where": "public/images/concept/*-towable.webp; public/images/concept/cabin-towable-ph.jpg; src/content/images.ts",
+   "fix": "The hero, coast, forest, and dedicated tow scene use honest concept captions and mechanically readable trailer details; built-in ImageGen was used, not Higgsfield."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - a branded 404 page links back to Home, Locations, and Book.",
+   "where": "src/app/not-found.tsx",
+   "fix": "Unknown routes return 404 with the Sthenara navigation path."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the location metadata no longer presents an unapproved sample site name as a final title.",
+   "where": "src/app/locations/[site]/page.tsx",
+   "fix": "The title uses approved area-level wording until the site name is final."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - serial commas were applied across relevant lists and body copy.",
+   "where": "content and page components",
+   "fix": "The copy now follows the approved voice rule consistently."
+  },
+  {
+   "priority": "Low",
+   "status": "Done 2 Dec",
+   "problem": "Fixed - the three replacement exterior images were optimized to WebP below the size guide.",
+   "where": "public/images/concept/hero-highland-towable.webp; coast-blue-hour-towable.webp; cabin-exterior-towable.webp",
+   "fix": "The production assets are 143 KB, 265 KB, and 362 KB and remain responsive through next/image."
+  }
+ ],
+ "seo_row": {
+  "site": "Sthenara (site build)",
+  "status": "200",
+  "description": "yes",
+  "canonical": "yes (per page)",
+  "share_image": "yes (generated)",
+  "h1": "1",
+  "structured_data": "Organization (name only)",
+  "sitemap": "9 URLs; robots.txt blocks crawlers until launch"
+ },
+ "verified_ok": [
+  "All 9 public pages return 200; unknown routes return the branded 404.",
+  "Every navigation, footer, card, and action link resolves to an existing route or anchor.",
+  "Book and Groups submit to the local inquiry endpoint and return a reference plus next-step confirmation.",
+  "Every unapproved operating fact is visibly tagged Sample; no reviews, ratings, names, awards, or registrations were invented.",
+  "All concept images carry a visible Concept image caption; the sample floor plan is separately labelled.",
+  "Facts and totals come from shared content and calculation modules with unit coverage.",
+  "No horizontal overflow was observed at the 375 px mobile viewport; the disclosure menu works.",
+  "Each page has one H1 and a meta description; the home title is branded.",
+  "npm run check passed: typecheck, lint, 7 test files, 112 tests, and the never-print audit.",
+  "npm run build passed: 15 static routes plus the dynamic inquiry API."
+ ]
+}
