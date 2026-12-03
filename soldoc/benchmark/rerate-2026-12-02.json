@@ -1,0 +1,41 @@
+{
+  "title": "Re-rated 2 December 2026 (not deployed): code 16 to 64; with samples 94; after the approved target round 119 as shown and 75 on confirmed facts. Live score stays 16.",
+  "code_scores": [
+    4,
+    5,
+    8,
+    7,
+    6,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2,
+    4,
+    4,
+    7,
+    4
+  ],
+  "items": [
+    "<strong>Target round, 2 December.</strong> Every improvement-card action that code can do, and all 17 audit fixes, are done: a working inquiry form with a reference number, the cabin gallery, a sample area map, nearby places, full house rules, group packages, a host page and the proposed Sthenara logo. Scored again: <strong>119/160 as shown</strong> (1st of 21 if the samples were real) and <strong>75/160 on confirmed facts</strong>. 9 of 16 targets are met; the other 7 need real photos, real reviews, a real map or the owner's sign-off. Details: <a href=\"https://claude.ai/artifact/1WwKMXwrb47W6V1bBfpnFG\">Sthenara Site Build report</a>.",
+    "<strong>Later on 2 December: samples and images.</strong> The site now shows realistic sample values, each tagged \"Sample\", plus six Canva concept images and a sample floor plan. Scored again: <strong>94/160 as shown</strong> (samples counted as if they were facts) and <strong>67/160 on confirmed facts only</strong>. The full scorecard, 17 verified fixes and the remaining work are in the <a href=\"https://claude.ai/artifact/1WwKMXwrb47W6V1bBfpnFG\">Sthenara Site Build report</a>.",
+    "<strong>Scope.</strong> The first site was built on 2 December in <code>Sthenara_FE</code> (branch dev): home, the cabin, locations, a location page, book, before you go, groups, about. Every fact the owner has not set shows as a \"To confirm\" slot. The table above still shows the live score (16), because nothing is deployed; the code scores are below.",
+    "<strong>First screen, 1 to 4.</strong> The home page opens with a headline that names the stay (\"A night in the Sthenara cabin\") and one \"Book\" button, but the photo is a \"Photo to come\" box and the drive time from Manila is a To-confirm slot.",
+    "<strong>Booking entry, 1 to 5.</strong> \"Book\" is in the sticky header on desktop and phone, location pages add a sticky booking bar, and /book pre-selects the site, but the request cannot be sent yet: Messenger, Viber and email show \"Not set up yet\", and only \"Copy message\" works.",
+    "<strong>Form labels, 1 to 8.</strong> On /book and /groups every field has a label above the box, the dates label counts the nights (\"Dates (2 nights)\"), placeholders are only examples, and errors appear next to the field in plain words (\"Pick a check-out date after check-in.\").",
+    "<strong>Navigation, 1 to 7.</strong> Five plain menu words (\"The cabin\", \"Locations\", \"Before you go\", \"Groups\", \"About\") plus \"Book\", with the same menu on phones.",
+    "<strong>Labels and microcopy, 1 to 6.</strong> The booking button says \"Book\" everywhere and the wording is honest (\"Sending this does not book or hold your dates.\"), but To-confirm labels show on every page.",
+    "<strong>Place cards, 1 to 3.</strong> The card order is right (area, name, drive time, a cabins / price / guests line, one sentence, \"See the site\") with a \"From Manila\" filter, but every field on it is To confirm.",
+    "<strong>Cabin and room pages, 1 to 3.</strong> /the-cabin has a full spec table, floor-plan and photo slots and a \"What the cabin doesn't have\" block, but the only fact shown is that the cabin sits on wheels.",
+    "<strong>Rates and offers 1 to 2, Location and getting there 1 to 2, Experiences and dining 1 to 2, Policies 1 to 2.</strong> The sections exist (rate card, fact strip, map area, getting-there table, packing list, terms table beside the booking form), but their values are To confirm.",
+    "<strong>Groups and events, 1 to 4.</strong> /groups names who it is for and has a labelled inquiry form, but no group numbers, and the message can only be copied.",
+    "<strong>Visual design, 1 to 4.</strong> The proposed kit is in place (Newsreader and Figtree, Lagoon used only for booking, white space), but there is no photograph on any page.",
+    "<strong>Mobile, 1 to 7.</strong> Sticky four-part phone header (Menu, Call, Sthenara, Book), a bottom booking bar on location pages, tap targets of 44px or more; Call does nothing until a phone number is set.",
+    "<strong>Brand story, 1 to 4.</strong> /about says what Sthenara does itself and why the cabins are on wheels; who runs it, what the name means and what sets it apart are To confirm.",
+    "<strong>Not moved: Trust and proof stays at 1.</strong> Correctly left empty, with no placeholder reviews. It needs real guest reviews, or an exact Airbnb rating with a link, once they exist.",
+    "<strong>Next three moves.</strong> (1) Name the first site, area and drive time (decision 2): about +10. (2) Set rates (decision 5) and stay terms (decision 7): about +10. (3) Choose the booking channel and give contact details (decision 6): about +6. Then the cabin spec (decision 4, about +5) and real photographs (about +5).",
+    "<strong>Live score stays 16:</strong> nothing is deployed."
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sthenara logo sheet (PROPOSED)</title>
+<style>
+  :root { --basalt:#1C2B30; --lagoon:#0F5C63; --shell:#F7F6F2; --mango:#F0A93B; --slate:#56636A; --tide:#DCEBE8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--shell); color:var(--basalt); font:15px/1.5 system-ui, "Segoe UI", Arial, sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:40px 32px 56px; }
+  h1 { font:600 28px/1.2 Georgia, serif; margin:0 0 4px; }
+  h2 { font:600 13px/1.3 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--slate); margin:36px 0 12px; }
+  .note { color:var(--slate); margin:0; max-width:80ch; }
+  .tag { display:inline-block; background:var(--basalt); color:var(--shell); font-weight:600; font-size:12px; letter-spacing:.08em; padding:3px 8px; border-radius:3px; margin-bottom:10px; }
+  .row { display:grid; gap:16px; }
+  .c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); } .c4 { grid-template-columns:repeat(4,1fr); }
+  .tile { border-radius:8px; padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:170px; position:relative; }
+  .light { background:#fff; border:1px solid #e4e2da; } .shell { background:var(--shell); border:1px solid #e4e2da; }
+  .dark { background:var(--basalt); color:var(--shell); } .lagoon { background:var(--lagoon); color:var(--shell); }
+  .cap { font-size:12px; color:var(--slate); text-align:center; } .dark .cap, .lagoon .cap { color:#c9d1d3; }
+  .sizes { display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap; justify-content:center; }
+  .sizes figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .px { image-rendering:pixelated; }
+  .clear { position:relative; display:inline-block; padding:var(--u); outline:1px dashed var(--lagoon); background:repeating-linear-gradient(45deg,#DCEBE8 0 6px,#fff 6px 12px); }
+  .clear img { display:block; background:var(--shell); }
+  .bad { position:relative; }
+  .bad::after { content:"\2715"; position:absolute; top:10px; right:14px; font:700 18px/1 system-ui; color:#9b2c2c; }
+  .photo { background:linear-gradient(115deg,#7f9a6b 0 18%,#d8c59a 18% 31%,#3c6e7a 31% 47%,#e8e2cf 47% 60%,#556b3a 60% 74%,#a7c4c9 74%); }
+  footer { margin-top:40px; color:var(--slate); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">PROPOSED &middot; NOT APPROVED BY THE OWNER</span>
+  <h1>Sthenara logo set</h1>
+  <p class="note">Roofline and sun: a gable over a sun on the horizon, which also reads as a wheel under a roof. Wordmark outlined from Newsreader SemiBold (opsz 36). Draft of 2 Dec 2026 for the owner to approve or change.</p>
+
+  <h2>Horizontal lockup (site header)</h2>
+  <div class="row c3">
+    <div class="tile shell"><img src="sthenara-lockup-horizontal.svg" height="56" alt="Sthenara"><span class="cap">sthenara-lockup-horizontal.svg on Shell</span></div>
+    <div class="tile dark"><img src="sthenara-lockup-horizontal-reversed.svg" height="56" alt="Sthenara"><span class="cap">-reversed.svg on Basalt</span></div>
+    <div class="tile lagoon"><img src="sthenara-lockup-horizontal-reversed.svg" height="56" alt="Sthenara"><span class="cap">-reversed.svg on Lagoon</span></div>
+  </div>
+
+  <h2>Stacked lockup, wordmark, mark</h2>
+  <div class="row c4">
+    <div class="tile shell"><img src="sthenara-lockup-stacked.svg" height="120" alt="Sthenara"><span class="cap">sthenara-lockup-stacked.svg</span></div>
+    <div class="tile shell"><img src="sthenara-wordmark.svg" height="34" alt="Sthenara"><span class="cap">sthenara-wordmark.svg</span></div>
+    <div class="tile shell"><img src="sthenara-mark.svg" height="110" alt="Sthenara"><span class="cap">sthenara-mark.svg</span></div>
+    <div class="tile dark"><img src="sthenara-mark-reversed.svg" height="110" alt="Sthenara"><span class="cap">sthenara-mark-reversed.svg</span></div>
+  </div>
+
+  <h2>Small sizes</h2>
+  <div class="row c2">
+    <div class="tile shell">
+      <div class="sizes">
+        <figure><img src="sthenara-lockup-horizontal.svg" width="110" alt=""><span class="cap">110 px min</span></figure>
+        <figure><img src="sthenara-lockup-horizontal.svg" width="160" alt=""><span class="cap">160 px</span></figure>
+        <figure><img src="sthenara-mark.svg" width="24" alt=""><span class="cap">mark 24</span></figure>
+        <figure><img src="sthenara-mark.svg" width="32" alt=""><span class="cap">32</span></figure>
+        <figure><img src="sthenara-mark.svg" width="48" alt=""><span class="cap">48</span></figure>
+      </div>
+    </div>
+    <div class="tile dark">
+      <div class="sizes">
+        <figure><img src="sthenara-lockup-horizontal-reversed.svg" width="110" alt=""><span class="cap">110 px min</span></figure>
+        <figure><img src="sthenara-lockup-horizontal-reversed.svg" width="160" alt=""><span class="cap">160 px</span></figure>
+        <figure><img src="sthenara-mark-reversed.svg" width="24" alt=""><span class="cap">mark 24</span></figure>
+        <figure><img src="sthenara-mark-reversed.svg" width="32" alt=""><span class="cap">32</span></figure>
+        <figure><img src="sthenara-mark-reversed.svg" width="48" alt=""><span class="cap">48</span></figure>
+      </div>
+    </div>
+  </div>
+
+  <h2>Favicon and app icon (Basalt tile, Shell roof, optional Mango sun)</h2>
+  <div class="row c2">
+    <div class="tile light">
+      <div class="sizes">
+        <figure><img src="favicon.svg" width="16" alt=""><span class="cap">16 px</span></figure>
+        <figure><img src="favicon-32.png" width="32" alt=""><span class="cap">favicon-32.png</span></figure>
+        <figure><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABfUlEQVR4nJySPUiCURSG33MthMgiS/nSygqiPwKXVqEkGmpsaGuVpmhrq61NApMQhaIfkiAaWkOQNoOQILAfyKDFhrRCB83T5xWT7NPKB86F817Oe8853AYAZBm1LwpmF4gG1bwRtckycAdm/9N11E3WYfsSCbhRD8wrAqS+XAVrZ6eMqvUglyCgV+uy22rBod8jw6IomgYEVtQOSK9VHAx4oZhNMoKBTan9dCC9qNT6bN2y2NRuhHvLL6No4pV3lehazMpqKRno78WBz4MOYxvWN7zw7ewjchlFOpPB9IQDM1NOnIXPkUy9lpvoGrVzKVmYn0OrwYD7+CMSsRBmxxqkfnqVgzLkRF9PF16SKeweHWsblGGElptgai5OmHjLY9KdlmurRECDcZvuq7iA2SCkpoWmQST+IV8t8fyel5oW30a4jYTxFwbGHbU7+A9kHbE/EMGGOmDmWOErb6NOmHCi05uMF4KEjhhtTGSkX8ZSF5ZTzxu1+b0sZ9c+AQAA//+Z9XwKAAAABklEQVQDAExIdTfz3HgvAAAAAElFTkSuQmCC" style="width:96px;height:96px" alt=""><span class="cap">real 16 px pixels, x6</span></figure>
+        <figure><img src="apple-touch-icon-180.png" width="96" alt="" style="border-radius:22px"><span class="cap">apple-touch-icon-180.png</span></figure>
+      </div>
+    </div>
+    <div class="tile" style="background:#202124;color:#ddd">
+      <div class="sizes">
+        <figure><img src="favicon.svg" width="16" alt=""><span class="cap" style="color:#bbb">16 px, dark tab</span></figure>
+        <figure><img src="favicon-32.png" width="32" alt=""><span class="cap" style="color:#bbb">32 px</span></figure>
+        <figure><img src="favicon.svg" width="64" alt=""><span class="cap" style="color:#bbb">favicon.svg 64</span></figure>
+      </div>
+    </div>
+  </div>
+
+  <h2>Clear space and minimum size</h2>
+  <div class="row c2">
+    <div class="tile shell">
+      <span class="clear" style="--u:17px"><img src="sthenara-lockup-horizontal.svg" height="54" alt=""></span>
+      <span class="cap">Clear space on every side = sun diameter (hatched). Lockup minimum 110 px wide on screen, 30 mm in print.</span>
+    </div>
+    <div class="tile shell">
+      <span class="clear" style="--u:13px"><img src="sthenara-mark.svg" height="62" alt="" style="margin:-8px"></span>
+      <span class="cap">Mark alone: minimum 24 px (16 px only as the favicon tile). Stroke = wordmark stem; mark height = 1.6 &times; cap height.</span>
+    </div>
+  </div>
+
+  <h2>Misuse (do not)</h2>
+  <div class="row c3">
+    <div class="tile shell bad"><img src="sthenara-lockup-horizontal.svg" height="40" alt="" style="transform:scaleX(1.55) scaleY(.8)"><span class="cap">Don't stretch or squash</span></div>
+    <div class="tile shell bad"><img src="sthenara-lockup-horizontal.svg" height="50" alt="" style="filter:invert(64%) sepia(77%) saturate(500%) hue-rotate(354deg) brightness(101%) drop-shadow(3px 3px 2px rgba(0,0,0,.45))"><span class="cap">Don't recolour (Mango on light) or add shadows</span></div>
+    <div class="tile photo bad"><img src="sthenara-lockup-horizontal-reversed.svg" height="50" alt="" style="transform:rotate(-8deg)"><span class="cap" style="color:#1C2B30;background:#fff;padding:2px 6px;border-radius:3px">Don't rotate or place on a busy photo without a Basalt scrim</span></div>
+  </div>
+
+  <footer>Files in soldoc/brand/assets/logo/. Colours: Basalt #1C2B30, Shell #F7F6F2, Lagoon #0F5C63, Mango #F0A93B (on dark only). Everything on this sheet is PROPOSED until the owner signs it off.</footer>
+</main>
+</body>
+</html>

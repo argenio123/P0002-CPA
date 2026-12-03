@@ -1,0 +1,80 @@
+{
+  "title": "Sthenara Brand Brain",
+  "root_title": "Sthenara",
+  "tagline": "Towable-cabin stays, Philippines",
+  "background": "#F7F6F2",
+  "root_color": "#1C2B30",
+  "root_text": "#F7F6F2",
+  "branches": [
+    {
+      "name": "Project",
+      "color": "#56636A",
+      "leaves": [
+        "Claude Project: Sthenara Brand Brain",
+        "Custom instructions in 00-README",
+        "Claims authority: owner answers, 1 Dec 2026",
+        "23 open items for the owner"
+      ]
+    },
+    {
+      "name": "System (read first)",
+      "color": "#1C2B30",
+      "leaves": [
+        "Sells stays, not cabins",
+        "Cabins on wheels, bought from a supplier (never named)",
+        "Philippines; region not set",
+        "Towable is not a difference vs the benchmark",
+        "Book: enquiry hands off to Messenger, Viber, email"
+      ]
+    },
+    {
+      "name": "Brand kit (PROPOSED)",
+      "color": "#0F5C63",
+      "leaves": [
+        "Lagoon #0F5C63 for Book; Basalt #1C2B30 on Shell #F7F6F2",
+        "Newsreader headings, Figtree body",
+        "One 'Book' button, sticky, phone header with Call",
+        "Canva concept images; no wheels-first photos"
+      ]
+    },
+    {
+      "name": "Voice (PROPOSED)",
+      "color": "#4F6B2E",
+      "leaves": [
+        "Place first; plain and specific; warm 'you'",
+        "Pesos per night for 2, extra-guest fee per head",
+        "GCash, bank transfer, Viber, Messenger",
+        "Never: eco-friendly, luxury, official partner",
+        "Site 'Sample' values: never facts elsewhere"
+      ]
+    },
+    {
+      "name": "Brand DNA",
+      "color": "#A8742A",
+      "leaves": [
+        "Guest: owner call (couples, barkada, detox)",
+        "Gaps to own: drive time, full spec, stated terms, own reviews",
+        "Proof: none yet; claim none"
+      ]
+    },
+    {
+      "name": "Benchmarks",
+      "color": "#3D5A6C",
+      "leaves": [
+        "05 Postcard Cabins reference (never named)",
+        "06 Marriott layout and labels (never named)",
+        "Benchmark report: soldoc/benchmark"
+      ]
+    },
+    {
+      "name": "Create",
+      "color": "#0A464C",
+      "leaves": [
+        "Home first screen",
+        "Cabin, location, book, before-you-go pages",
+        "Image briefs",
+        "Copy review against 02 and 04"
+      ]
+    }
+  ]
+}
