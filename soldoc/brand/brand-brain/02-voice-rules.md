@@ -33,6 +33,8 @@ We are not (PROPOSED): salesy, cute, jokey in every line, technical about the tr
 
 Humour (PROPOSED, owner call): light and rare, for example one playful headline on a pet or rainy-day section, followed straight away by the plain facts. Pattern basis: a playful headline sits beside the fee in the same block [RES-PC, things to copy #13].
 
+**Owner feedback, 2026-12-04:** "Built on wheels. Not on the land." was "too aggressive". Headlines invite; they do not argue. Prefer a calm statement about the cabin or the place ("A cabin on wheels, set where the view is.") over an "X. Not Y." put-down.
+
 ## 2. Words and phrases we use
 
 ### 2.1 Locked lines
@@ -175,6 +177,8 @@ Rules (PROPOSED): buttons are 1–3 words, sentence case, start with a verb. No 
 12. **Sample values (owner decision, 2 Dec 2026 [SPEC]).** On the website only, an unknown fact may show a realistic sample value from the Philippine market research (`Sthenara_FE/src/content/site.ts`). Each sample is followed by a visible "Sample" tag, in the same line, every time it appears; no call, Messenger, Viber or email link is built from a sample. A sample is **not** an owner fact: it settles no open item and is not proof. Never repeat a sample (rate, place name, drive time, size, term, contact detail, name meaning) as a fact in social posts, ads, listings, Messenger or Viber replies, emails or any other channel, tagged or not. Every sample is replaced or removed before launch (README item 22). PROPOSED wording; the rule itself is the owner's.
    **Update 2026-12-02 (owner):** the visible "Sample" chips are now hidden on the website (`Sthenara_FE/src/components/ui/ToConfirm.tsx`, switch `NEXT_PUBLIC_SHOW_SAMPLE_TAGS`). The rule above still holds: samples are examples, never facts, and must all be replaced before launch; with the chips hidden, the site must stay out of search engines (robots.txt) until then.
 
+13. **Example reviews** (2026-12-04): reviews written to show the layout carry a visible "Example" tag and a line saying they are not from real guests. Never quote one as a guest's words in any channel (ads, social, decks), never count them as proof, and remove them when real reviews exist. Real reviews are published good and bad, unedited, only after they are checked against a booking. Legal lines on the site state the law as it stands and name the act: the senior citizen and PWD discount (RA 9994, RA 10754), the Gift Check Act (RA 10962), the Data Privacy Act (RA 10173).
+
 ## 7. Gold-standard lines
 
 **Approved lines: none yet.** On 1 Dec 2026 Sthenara had no written copy, so there was no line to hold up as the standard. The first approved lines go here, verbatim, with their file path.
@@ -198,7 +202,11 @@ Read 2 Dec 2026 from `Sthenara_FE/src` (dev branch, not deployed) [SITE]. Quoted
 | G11 | "Anything marked Sample is an example, not a set term yet." (added 2 Dec 2026) | `Sthenara_FE/src/app/before-you-go/page.tsx` | §6 rule 12; trait 4 |
 | G12 | "Sample floor plan. The real layout depends on the cabin model." (added 2 Dec 2026) | `Sthenara_FE/src/app/the-cabin/page.tsx` | §6 rules 9 and 12; sentences under 20 words |
 
+**Added 2026-12-04 (PROPOSED, open item 30):** "A new way to stay in cabins on wheels across the Philippines." (home statement); "A cabin on wheels, set where the view is." (key figures headline); "It rests lightly on the land, and when the season changes, it can move somewhere new."
+
 ### Site lines to retire or check
+
+- **Retired 2026-12-04 (owner: too aggressive):** "Built on wheels. Not on the land."
 
 Listed only; the site is not edited from here. Quoted from the committed `dev` version (commit 34f7cf1, 2 Dec 2026). A review pass was changing the site the same day: X1, X2 and X5 are already gone from its uncommitted working copy. Retire them for good once that pass is committed. **Update 2 Dec 2026:** X1, X2 and X5 are gone from the committed site (commit 6538353); X3 and X4 remain (re-read after commit b627bb2).
 

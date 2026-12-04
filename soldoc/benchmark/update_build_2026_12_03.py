@@ -30,7 +30,7 @@ met = sum(1 for a, t in zip(shown, targets) if a >= t)
 data = build
 data["meta"]["lede"] = (
     f"The Sthenara site build in {C('Sthenara_FE')} (Next.js, dev branch, not deployed), verified on 2 December 2026 and "
-    "updated through 3 December 2026, scored against the same 19 sites as the benchmark. It records what is fixed, what "
+    "updated through 4 December 2026, scored against the same 19 sites as the benchmark. It records what is fixed, what "
     "meets target, and what still needs real-world evidence (photos, reviews, the owner's facts) rather than invented content."
 )
 data["meta"]["run_note"] = (
@@ -72,13 +72,55 @@ later = [
     "on every location page with Map, Satellite and Terrain views.",
     "<strong>Home.</strong> Full-width hero; Where / What / From across all sites and cabins; the five cabin cards; the "
     "concept strip, now draggable with the mouse or swipeable; four large site cards with a region filter.",
+    "<strong>4 December: home page.</strong> \"How a stay works\" is an interactive three-step guide (step buttons on a "
+    "progress line; each step shows what happens, its facts and one action), and \"The stay in short\" is three picture cards "
+    "that open the cabins, what to bring and the sites. The concept strip is clickable: each card has a short line and opens "
+    "one of five new setting pages (/places/<setting>) with the sites, cabins and concept images for that kind of place. "
+    "Later that day: \"How a stay works\" moved between \"Where you'll stay\" and \"Before you go\"; a big Sthenara "
+    "headline in the logo's typeface (\"A new way to stay / in cabins on wheels / across the Philippines\") with a one-line "
+    "summary now sits under the hero, followed by a full-width band of four key figures over a darkened photo (10 sites, "
+    "5 cabins on wheels, 1 open now, from ₱4,500), in the logo's typeface and Mango; the hero's own "
+    "Book button was removed (the header has one); and a privacy notice was "
+    "added (/privacy, a short notice under the Book, Groups and Host forms, a footer link; decision 17, draft for review); "
+    "and the senior citizen and PWD discount (RA 9994, RA 10754) is now shown on the /book check step and terms box and "
+    "in the /before-you-go policy table (decision 16, settled: it is the law). Then /gift \"Gift a stay\" was built: four "
+    "sample amounts as clickable cards (each says what it covers), a short form that becomes a message sent through the "
+    "guest's own app, three steps, and plain terms with no expiry, as the Gift Check Act of 2017 (RA 10962) requires; it has "
+    "a privacy notice, a line on /privacy, a footer link and a sitemap entry. Every page on the list is now built. Last, a "
+    "reviews block on every location page and cabin type page: \"No reviews yet\" until checked reviews are published; guests "
+    "of an open site can write one (rating, review, month, name to show, booking reference), saved as pending through "
+    "/api/reviews and shown only after it is checked against a booking. Until real reviews exist, thirty example reviews (a mix from 2 to 5 stars, six shown at a time) show "
+    "the layout, each tagged \"Example\" with a note that they are not from real guests; they count for nothing, so Trust and "
+    "proof stays at 2. The home page has a dark \"Guest reviews\" band before Before you go. Then accommodation structured "
+    "data: a LodgingBusiness on the open site's page and, on each cabin type page, the cabin as an Accommodation inside it; "
+    "planned areas get none. It carries confirmed facts only, so the name, rate, phone, times, cabin size and rating fill in "
+    "as the owner confirms them; a preview switch shows the full version with samples. Then a departure-city filter on "
+    "/locations and the home page: From Manila, Cebu, Davao, Cagayan de Oro or Baguio keeps the sites reachable from that "
+    "city, nearest first, and each card shows the trip (a drive, or a flight or ferry then a drive); region and city sit in "
+    "one filter bar of two dropdowns. Last, the map provider is switchable by environment key: "
+    "NEXT_PUBLIC_MAP_PROVIDER (osm by default, stadia or maptiler) and NEXT_PUBLIC_MAP_KEY, with the right credits and the "
+    "privacy page naming the provider in use (decision 18). Each location page and cabin type page has its own meta "
+    "description and its own share image (its photo, name and key facts, labelled Concept image on the picture, under 100 KB). "
+    "The location cards no longer show the default drive line; the trip appears once a departure city is chosen. "
+    "The key-figures section moved above How a stay works, laid out like the BaseCamp site (headline, paragraph, four "
+    "figures two to a row with detail lines) in Sthenara's own type and colours. Location cards are shorter: their map is "
+    "now a small inset in the corner of the photo instead of a block under the text. Each cabin type now has its own four "
+    "concept photos (the same cabin in four settings, 16:10, so the gallery shows them whole), used on its page, its cards "
+    "and its share image; the home page opens on the Panorama above the clouds at sunset, with the words on the right. "
+    "Accessibility pass (all 32 pages): axe-core finds no violations; every text and background pair meets WCAG AA "
+    "contrast (the hero fade was strengthened to keep 4.5:1 over the photo); every image has suitable alt text; the "
+    "gift amounts and group packages work with the arrow keys; the /locations filter shows a clear focus outline; card "
+    "titles sit at the right heading level. The home page no longer has \"The stay in short\" (owner). The footer was re-laid out: contact labels in small capitals above each value, and the links in two short columns, Plan your stay and Sthenara. The large maps now zoom with Ctrl or ⌘ + scroll (a plain "
+    "scroll still scrolls the page and shows a hint) and with + and − on the keyboard once the map is selected. Trip times are samples "
+    "cross-checked with the AI council; where it disagreed the longer figure was kept, so some drive times went up "
+    "(Itogon 6 to 7 hours from Manila, Osmeña Peak 3 to 4 hours from Cebu). No score moves.",
     "<strong>Motion and polish.</strong> Scroll reveal up and down on every page (ported from the BaseCamp site); hover "
     "lift on cards; a 30-image concept gallery on /about; one Book button on location pages (the site bar's duplicate was "
     "removed); clickable group packages that switch the numbers below them; Before you go without its jump links and with a "
     "new intro; copy protection on every page except form fields, the inquiry reference and contact details.",
 ]
 data["summary"]["rerate"] = {
-    "title": f"What is fixed, updated 3 December 2026: with samples {sum(shown)}/160, confirmed {sum(confirmed)}/160 "
+    "title": f"What is fixed, updated 4 December 2026: with samples {sum(shown)}/160, confirmed {sum(confirmed)}/160 "
              f"(targets {sum(targets)}/160; live 16, not deployed)",
     "items": [f"<strong>Scores moved on 3 Dec (with samples only).</strong> {' '.join(moves)}"]
     + later
@@ -111,7 +153,9 @@ for card in data["improve"]:
 
 # Pages, information rows and decisions: the benchmark's 3 Dec versions.
 data["pages"] = bench["pages"]
-data["pages"]["title"] = "Pages built, and still to build"
+data["seo"] = bench["seo"]  # includes the Sthenara build row (structured data, 4 Dec)
+data["changelog"] = bench["changelog"]  # What changed, and when (dated, 4 Dec)
+data["pages"]["title"] = "Pages built"
 data["info"] = bench["info"]
 data["decisions"] = bench["decisions"]
 data["decisions_intro"] = bench["decisions_intro"]

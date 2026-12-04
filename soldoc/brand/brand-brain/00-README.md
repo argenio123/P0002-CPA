@@ -40,7 +40,7 @@ Everything marked PROPOSED or [TO CONFIRM] is not settled; say so when you use i
 If a fact is not in the files, ask me instead of guessing.
 ```
 
-## Current source documents (updated 2026-12-02)
+## Current source documents (updated 2026-12-04)
 
 | Document | Path | Status |
 |---|---|---|
@@ -52,6 +52,10 @@ If a fact is not in the files, ask me instead of guessing.
 | Front-end design spec | `Sthenara_FE/docs/superpowers/specs/2026-12-02-sthenara-frontend-design.md` | current, internal; only its "Owner decisions" table is settled (see below), the rest is PROPOSED. Names benchmark brands, so never public |
 | Concept images (Canva, 2 Dec 2026) | `Sthenara_FE/public/images/concept` | PROPOSED, not live: six generated concept images and a hand-drawn sample floor plan, each captioned "Concept image" (or "Sample") on the site. Not photos of a real cabin or site. Listed in 01 §5 |
 | Concept image map and alt text | `Sthenara_FE/src/content/images.ts` | PROPOSED, not live: which image fills which slot, with alt text |
+| Cabin type photos (owner-supplied, 4 Dec 2026) | `Sthenara_FE/public/images/concept/cabins` | Concept images, not real photography: four 16:10 photos per cabin type (Gable, Panorama, Barrel, Loft, Basalt) and the home hero `panorama-cloud-ridge.webp`. Masters in `source-png/` (see open item 32) |
+| Cabin types and sites (samples) | `Sthenara_FE/src/content/cabins.ts`, `Sthenara_FE/src/content/areas.ts` | PROPOSED samples (decisions 2 and 4): five cabin types, ten sites (one open sample site, nine planned areas). Not owner facts |
+| Combined benchmark and build report | `soldoc/benchmark/combined-report-data.json` (built by `soldoc/benchmark/build_all.sh`; dated list of changes in `soldoc/benchmark/changelog.py`) | current, internal. Scores 4 Dec 2026: confirmed facts 75/160 (17th of 20), with samples 122/160, target 130/160; live 16 (not deployed) |
+| Philippine law used on the site (4 Dec 2026) | Data Privacy Act RA 10173; senior citizen and PWD discount RA 9994 and RA 10754; Gift Check Act RA 10962 | current as legal rules (checked with the AI council, 4 Dec); confirm the wording with a lawyer before launch |
 
 Authorities: **identity**: none yet (01 is PROPOSED; the site applies it, which is not approval). **claims**: the owner's answers, plus the spec's "Owner decisions" table for the website. **plan** and **calendar**: none yet.
 
@@ -59,7 +63,8 @@ Authorities: **identity**: none yet (01 is PROPOSED; the site applies it, which 
 
 **Public paths** (`brain.json`, scanned by the audit for never-print names): `Sthenara_FE/src` and `Sthenara_FE/public`, the files that ship. `Sthenara_FE/docs` is internal and names benchmark brands on purpose.
 
-**Superseded (do not use as a source):** none yet.
+**Superseded (do not use as a source):**
+- The two separate reports, `soldoc/benchmark/report.html` (Site Benchmark) and `soldoc/benchmark/build-report.html` (Site Build): replaced on 4 Dec 2026 by the one combined report built from `soldoc/benchmark/combined-report-data.json`. `report-data.json` and `build-report-data-2026-12-03.json` remain only as its inputs.
 
 ## Step 5: start creating (starter prompts)
 
@@ -87,6 +92,21 @@ From the "Owner decisions" table in `Sthenara_FE/docs/superpowers/specs/2026-12-
 | Scope | Benchmark tiers 1 and 2: home, the cabin, locations, location page, book, before you go, groups, about. Tier 3 (host a cabin, gift a stay) is out | 03 §8 #12, #13, #15 |
 | Git | Commit on `dev`; no push unless asked | Not deployed: no site copy is live |
 
+## Owner decisions of 2026-12-03 and 2026-12-04 (settled)
+
+From the owner's instructions while the site was built. They are about the website and its look; they settle no rate, term or site.
+
+| Date | Topic | Decision | Touches |
+|---|---|---|---|
+| 3 Dec | Cabins | Every cabin is a cabin on wheels, towed to its site by truck; five cabin types, each with its own page and floor plan (samples, decision 4) | 04 §2, §4; `brain.json` R2b |
+| 3 Dec | Logo | The crest is removed; the STHENARA wordmark stands alone, with "CABIN STAYS · PHILIPPINES" under it in the footer | 01 §1; open item 24 |
+| 3 Dec | Sites | Ten sites across Luzon, the Visayas and Mindanao on real maps (one open sample site, nine planned areas, all samples) | 04 §8; open item 31 |
+| 4 Dec | Map | Stay on Leaflet with the free OpenStreetMap tiles; a provider with a key (Stadia Maps, MapTiler) only if traffic grows | 01 §4 |
+| 4 Dec | Reviews | Thirty example reviews on the site, each tagged "Example", until real reviews exist | 02 §6 rule 13; 03 §7; open item 27 |
+| 4 Dec | Headline tone | "Built on wheels. Not on the land." was too aggressive; replaced by "A cabin on wheels, set where the view is." | 02 §1, §7 |
+| 4 Dec | Imagery | Use the owner's cabin photos (`Sthenara_FE/public/images/concept/cabins`); hero is the Panorama on a ridge above the clouds. Rejected: a 360° view, whole-photo framing with blurred edges, a 4:3 cabin gallery | 01 §5 |
+| 4 Dec | Reports | One combined report ("Sthenara Site Benchmark and Build") with a dated list of every change | Source register |
+
 ## Open items to confirm
 
 Numbered and dated 2026-12-01; items 16-21 added 2026-12-02 from gaps the website exposed; items 22-23 added 2026-12-02 with the samples and concept images. The benchmark report's decisions list uses the same topics. The site's "To confirm" slots carry these numbers (1-11); it tags items 16-20 under 4, 5, 6, 7 or 11.
@@ -113,10 +133,17 @@ Numbered and dated 2026-12-01; items 16-21 added 2026-12-02 from gaps the websit
 20. **Who runs Sthenara** (2026-12-02): the name, people or team shown on the About page. Files: 03 §6; site "About" page.
 21. **"To confirm" slots at launch** (2026-12-02): the owner chose visible slots for the draft; 02 §6 rule 1 says placeholders never go live. Before deployment, fill each slot or hide it (the site's `NEXT_PUBLIC_HIDE_PENDING=1` switch). Files: 02 §6, §10 #12. Later on 2 Dec the slots became samples: see item 22.
 22. **Replace every sample before launch** (2026-12-02): each "Sample" value in `Sthenara_FE/src/content/site.ts` (site name, drive time, rates, spec, terms, contact details, name meaning, who runs Sthenara) and the sample floor plan must be replaced with the owner's fact or removed before deployment. Samples answer none of items 1-20. Files: 02 §6 rule 12, 03 §7, 04 §6.
-23. **Resolved — every exterior concept image shows a towable cabin** (2026-12-02): the hero, coast, forest exterior, and dedicated Philippine tow scene now show a trailer chassis, road wheels, and readable towing hardware. The three exterior replacements were made with built-in ImageGen, not Higgsfield. Files: `Sthenara_FE/public/images/concept/*-towable.webp`, `cabin-towable-ph.jpg`, and 01 §5, §9 #17-#18.
+23. **Resolved — every exterior concept image shows a towable cabin** (2026-12-02): the hero, coast, forest exterior, and dedicated Philippine tow scene now show a trailer chassis, road wheels, and readable towing hardware. The three exterior replacements were made with built-in ImageGen, not Higgsfield. Files: `Sthenara_FE/public/images/concept/*-towable.webp`, `cabin-towable-ph.webp`, and 01 §5, §9 #17-#18.
 
-24. **Approve or change the PROPOSED logo** (2026-12-02): the roofline-and-sun mark and wordmark in `soldoc/brand/assets/logo/`, now used on the website. Files: 01 §1.
-25. **Towable look on the hero and exterior images** (2026-12-02): the hero, coast and exterior concept images now show the trailer and hitch, which the 01 §5 rule keeps out of hero images. Keep the look everywhere, or keep the hitch to "can move" sections? **Owner call.** Files: 01 §5, §9 #19.
+24. **Approve or change the PROPOSED logo** (2026-12-02; crest removed 2026-12-03, wordmark only): the roofline-and-sun mark and wordmark in `soldoc/brand/assets/logo/`, now used on the website. Files: 01 §1.
+25. **Resolved 2026-12-03 — towable look everywhere** (owner: every cabin is on wheels and towed by truck). Original item (2026-12-02): the hero, coast and exterior concept images now show the trailer and hitch, which the 01 §5 rule keeps out of hero images. Keep the look everywhere, or keep the hitch to "can move" sections? **Owner call.** Files: 01 §5, §9 #19.
+
+27. **Example reviews before launch** (2026-12-04): the site shows 30 reviews tagged "Example" (Tanay Ridge sample site). They must disappear when real reviews arrive and must never be quoted as guest words anywhere. Files: 02 §6 rule 13; `Sthenara_FE/src/content/reviews.ts`.
+28. **Privacy notice draft** (2026-12-04): approve `/privacy` (12-month retention for unbooked inquiries, 15-working-day reply to requests: both proposals) and the business name in it. Files: `Sthenara_FE/src/app/privacy/page.tsx`.
+29. **Gift card amounts** (2026-12-04): the four amounts follow the sample rates (decision 5); the no-expiry term is the law (RA 10962). Files: `Sthenara_FE/src/content/gift.ts`.
+30. **Statement and headlines** (2026-12-04): approve "A new way to stay in cabins on wheels across the Philippines" and "A cabin on wheels, set where the view is." (PROPOSED). File: 02 §7.
+31. **Real site list** (2026-12-04): the nine planned areas and all trip times are samples; replace with the real sites before launch. Files: `Sthenara_FE/src/content/areas.ts`; 04 §8.
+32. **Master images in the public folder** (2026-12-04): about 60 MB of PNG masters sit in `Sthenara_FE/public/images/concept/cabins/source-png` and would ship; move them out of `public/` before launch. File: 01 §5.
 
 26. **Samples look like facts on the website** (2026-12-02): the owner hid the "Sample" chips. Every sample value (rate, site, drive time, contacts, terms) must be replaced with a real fact before launch, and robots.txt must stay on "Disallow" until then. Files: 02 §6 rule 12; `Sthenara_FE/src/content/site.ts`.
 
@@ -132,3 +159,5 @@ Numbered and dated 2026-12-01; items 16-21 added 2026-12-02 from gaps the websit
 - 2026-12-02 Update: recorded the owner decisions on **Sample** values and **Canva concept images**; source register adds `Sthenara_FE/public/images/concept` and `Sthenara_FE/src/content/images.ts`; 01 §5 lists the generated images (briefs 1-3 plus three extras and the sample floor plan, all PROPOSED) with a PROPOSED wheels-and-hitch exception and the alpine-scenery conflict (§9 #17-#18); 02 §6 rule 12 (Sample tag; samples never used as facts outside the website) and §7 refreshed (G7 reworded, G11-G12 added, X1, X2, X5 retired); 03 and 04 note that samples are not proof; 04 §6 bans repeating a sample as a fact; new open items 22-23; project instructions gain the samples line; mind map re-rendered (23 open items, concept images, samples). PDF rebuilt.
 - 2026-12-02 Target round on the website (owner approved all improvement-card actions and audit fixes): working inquiry form, cabin gallery, sample area map, nearby, house rules, group packages, a host page, robots/sitemap, and the PROPOSED logo set (`soldoc/brand/assets/logo/`). Re-rated 119/160 as shown, 75/160 on confirmed facts; 9 of 16 targets met. Decision numbers in 04 §7 renumbered to match this README and the site. Open items 24-25 added (Update).
 - 2026-12-02 Owner decision: "Sample" chips hidden on the website; samples remain examples, not facts (open item 26) (Update).
+- 2026-12-03 Website round: five cabin types on wheels with pages and floor plans, ten sample sites on real maps, a 30-image concept gallery, copy protection; crest removed from the logo (item 24); item 25 resolved (towable everywhere); `brain.json` R2b (towed by truck) (Update).
+- 2026-12-04 Update: owner decisions of 3-4 Dec recorded; source register adds the cabin type photos, cabin and site samples, the combined benchmark report and the Philippine laws used on the site, and marks the two separate reports superseded; 01 adds Cormorant Garamond (display, lining figures), the cabin photo set, rejected image treatments and the size guide; 02 adds the calm-headline rule and truth rule 13 (example reviews); 03 and 04 note the cabin types, ten sample sites, legal lines and the 4 Dec scores (confirmed 75/160, with samples 122/160, live 16); open items 27-32 added; mind map and PDF rebuilt (Update).

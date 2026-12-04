@@ -151,8 +151,9 @@ NEW_ACTS = {
 # "once the samples are confirmed" score only; the confirmed-facts score does not move.
 MAP_MOVES = {
     5: (8, "<strong>Place cards, 7 to 8 (with samples).</strong> /locations now lists ten sites across Luzon, the Visayas and "
-           "Mindanao, browsed by region, each card with its own picture, its own map of the approximate area and its drive time "
-           "from the nearest main city. Nine are planned areas, labelled so on every card."),
+           "Mindanao, browsed by region, each card with its own picture and a small map of the approximate area set into the corner of the photo, and, once a departure "
+           "city is chosen, the trip from that city (the default drive line was removed, 4 Dec); each site's page keeps its drive "
+           "time. Nine are planned areas, labelled so on every card."),
     6: (9, "<strong>Cabin and room pages, 8 to 9 (with samples).</strong> Five cabin types, all on wheels and towed by truck "
            "(Gable, Panorama, Barrel, Loft, Basalt), each with its own page: a large gallery, sleeps, beds, floor area, bathroom, "
            "kitchen and cooling, an \"On wheels\" table (trailer size, axles, weight, what tows it, set-up, LTO registration), "
@@ -256,12 +257,14 @@ def apply_update(data, here):
     data["pages"] = build["pages"]
     for p in data["pages"]["items"]:
         if p["path"] == "/":
-            p["has"] = ["Full-width hero: headline, drive time, who it is for, one Book button",
-                        "Where / What / From across all sites and cabins: 10 sites, 5 cabins on wheels, from ₱4,500",
-                        "How a stay works; the stay in short",
+            p["has"] = ["Full-width hero: headline, drive time and who it is for; Book only in the header (the hero's own Book was removed, 4 Dec); the photo is the Panorama above the clouds at sunset, with the words on the right (4 Dec)",
+                        "A big Sthenara headline in the logo's typeface (\"A new way to stay / in cabins on wheels / across the Philippines\") with a one-line summary, in BaseCamp's layout (4 Dec)",
                         "Five cabins, all on wheels: the cabin type cards, linking to each cabin's page",
-                        "\"Places a cabin on wheels can go\" concept strip: drag with the mouse or swipe",
+                        "\"Places a cabin on wheels can go\" concept strip: drag or swipe; each card has a short line and opens its setting's page (4 Dec)",
                         "Where you'll stay: region filter and 4 large site cards with maps, \"See all 10 sites\"",
+                        "Sthenara at a glance (moved above How a stay works and re-laid out like the BaseCamp site, 4 Dec): the photo full width fading into Basalt, the headline \"A cabin on wheels, set where the view is.\" (softened from \"Built on wheels. Not on the land.\", owner, 4 Dec) and a short paragraph, then four key figures two to a row (10 sites, 5 cabins on wheels, 1 open now, from ₱4,500 for 2), each under a thin rule with a capitals label and a detail line; Cormorant figures in Mango",
+                        "How a stay works (moved here, 4 Dec): an interactive three-step guide with one action per step",
+                        "Guest reviews (4 Dec): a dark band before Before you go with the average, the 5-to-1 breakdown, three reviews and Write a review; until real reviews exist it shows three examples, each tagged Example, with a note that they are not from real guests",
                         "Before you go link"]
         if p["path"] == "/about":
             p["has"] = p["has"] + [f"30-image concept gallery: filter by setting, full-screen viewer ({DATE})"]
@@ -335,7 +338,7 @@ PROPOSALS = {
         "Seniors (RA 9994) and persons with disability (RA 10754) get a 20% discount and VAT exemption on lodging for their own use. Say so on the rate card and at booking. VAT registration applies above ₱3,000,000 a year in gross sales; ask the accountant which tax applies below that."),
     "6. Booking method": ("Inquiry on the site (already working, with a reference number), then confirmation by Messenger or Viber, payment by GCash or bank transfer. An own booking engine can come later.",
         "Issue a BIR-registered sales invoice for every stay; under the Ease of Paying Taxes Act (RA 11976) the invoice is the main document for a sale. Register the business with DTI (sole owner) or SEC (company) and with the BIR first."),
-    "7. Deposit, cancellation, weather rebooking": ("50% deposit to confirm. Free rebooking with 7 days' notice. Free rebooking, or a refund, when PAGASA raises Tropical Cyclone Wind Signal No. 1 or higher for the site's province on any day of the stay.",
+    "7. Deposit, cancellation, weather rebooking": ("50% deposit to confirm. Free rebooking with 7 days' notice. Free rebooking, or a refund, when PAGASA raises Tropical Cyclone Wind Signal No. 1 or higher for the site's province on any day of the stay. Reviews (shown on the site as a sample since 4 Dec): only guests who stayed can write one; each is checked against a booking and shown whether good or bad; reviews are never edited or paid for, and Sthenara may reply.",
         "PAGASA's wind signals run from No. 1 to No. 5. Print the terms beside the Book button and in the invoice, so the guest agrees before paying."),
     "8. Exact location before booking?": ("Show the approximate area before booking; send the exact pin and directions 3 days before the stay.", None),
     "9. How often cabins move": ("A cabin stays at a site for at least one season (about 6 months). Guests booked across a move are told by message at least 14 days ahead and offered another site or a full refund.",
@@ -352,8 +355,8 @@ GOV_DECISIONS = [
      "proposal": "Keep the crest for these two icons only, or choose a serif S on the dark tile, or the small sunrise alone.",
      "gov": None},
     {"status": "Open", "topic": "18. Map provider before launch",
-     "note": "The map runs on Leaflet 2 (a beta, 2.0.0-beta.5). The default street map uses OpenStreetMap's own tiles, as in the owner's snippet of 3 Dec; the Satellite view uses Esri World Imagery and the Terrain view OpenTopoMap. All three allow light use only, not heavy commercial traffic.",
-     "proposal": "Keep OpenStreetMap tiles for the draft. Before launch, switch to a provider with a key and commercial terms (MapTiler or Stadia Maps, both with a free tier), keep the OpenStreetMap credit, and move to the stable Leaflet 2.0 release when it ships.",
+     "note": "The map runs on Leaflet 2 (a beta, 2.0.0-beta.5). The default street map uses OpenStreetMap's own tiles, as in the owner's snippet of 3 Dec; the Satellite view uses Esri World Imagery and the Terrain view OpenTopoMap. All three allow light use only, not heavy commercial traffic. Since 4 Dec the provider is switchable by environment key, with no code change: NEXT_PUBLIC_MAP_PROVIDER = osm (default), stadia or maptiler, and NEXT_PUBLIC_MAP_KEY for the key; each gives the same Map, Satellite and Terrain views with that provider's credits, and the privacy page names whichever is in use. A keyed provider with no key falls back to osm. Mapbox is not offered: its terms require the Mapbox logo on every map.",
+     "proposal": "Keep OpenStreetMap tiles for the draft. Before launch, choose Stadia Maps or MapTiler on a paid plan (Stadia's free plan is non-commercial; MapTiler's free plan also needs its logo on the map), restrict the key to the site's domain, set the two environment keys and rebuild, and move to the stable Leaflet 2.0 release when it ships.",
      "gov": None},
     {"status": "Open", "topic": "14. DOT accreditation",
      "note": "Accommodation is a primary tourism enterprise, so DOT accreditation is required.",
@@ -363,18 +366,23 @@ GOV_DECISIONS = [
      "note": "The site already names a business that receives payment (sample: \"Sthenara Stays\").",
      "proposal": "Register the name with DTI or the company with SEC, then BIR (Certificate of Registration and invoices), then the barangay clearance and the municipal business permit with the fire safety inspection.",
      "gov": "Local Government Code (RA 7160) for the business permit; Fire Code (RA 9514) for the BFP fire safety inspection; BIR registration before the first sale."},
-    {"status": "Open", "topic": "16. Senior citizen and PWD discount",
-     "note": "Not shown on the site yet.",
-     "proposal": "Add one line to the rate card and the booking check step: \"Seniors and persons with disability: 20% off and VAT-exempt on your own share of the stay. Bring your ID.\"",
+    {"status": "Settled", "topic": "16. Senior citizen and PWD discount",
+     "note": "Done 4 Dec: \"Senior citizens and persons with disability get 20% off their own share of the stay, with no VAT on it (RA 9994 and RA 10754). Show your senior citizen or PWD ID at check-in.\" Shown on the /book check step (noting it comes off when the stay is confirmed), in the /book terms box and in the /before-you-go policy table. It is the law, so it is stored as a confirmed fact, not a sample.",
+     "proposal": None,
      "gov": "RA 9994 (Expanded Senior Citizens Act) and RA 10754 (PWD benefits): 20% discount and VAT exemption on hotels and similar lodging establishments, for the holder's own use."},
     {"status": "Open", "topic": "17. Privacy notice on the forms",
-     "note": "The inquiry, groups and host forms collect names, phone numbers and emails, and there is no privacy notice yet.",
-     "proposal": "Add a short notice under each form and a /privacy page: what is collected, why (to answer the inquiry and run the stay), how long it is kept, and who to contact to see or delete it.",
+     "note": "Drafted 4 Dec: /privacy, a short notice under the Book, Groups and Host forms, and a footer link. The page describes what the site does today; the business name, contact email, 12-month retention and 15-working-day reply time are samples or proposals.",
+     "proposal": "Review the draft (ideally with a lawyer), confirm the business name, contact email and retention periods, and name a data protection officer before launch.",
      "gov": "Data Privacy Act of 2012 (RA 10173): tell people how their personal data is used and process it on a lawful basis. The National Privacy Commission enforces it."},
 ]
 
 
 def layout_3dec(data, rr, before_now, rank, conf_rank, n):
+    # What changed, and when (owner, 4 Dec 2026): one dated list, shared with the Site Build report.
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).parent))
+    from changelog import CHANGELOG
+    data["changelog"] = CHANGELOG
     shown, confirmed = rr["as_shown"], rr["confirmed"]
     data["sites"][0]["name"] = "Sthenara before"
 
@@ -386,7 +394,7 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
         "confirmed": confirmed,
         "before_note": "1 Dec: no site yet, 1 on every dimension",
         "before_now": {str(k): v for k, v in before_now.items()},
-        "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no site existed; it is also the live score until the build is deployed. \"Sthenara now\" is the 3 December build scored on confirmed facts only: that is the real score. The striped part of its bar is what the sample values on the site (rates, site, cabin spec, terms) would add once the owner confirms them; it is not a fact yet. Click a column heading to sort.",
+        "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no site existed; it is also the live score until the build is deployed. \"Sthenara now\" is the build as of 4 December 2026 (re-checked after the 3 and 4 December changes; the score did not move on 4 December), scored on confirmed facts only: that is the real score. The striped part of its bar is what the sample values on the site (rates, site, cabin spec, terms) would add once the owner confirms them; it is not a fact yet. Click a column heading to sort.",
     }
 
     # Shorter summary.
@@ -405,8 +413,9 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
         f"({', '.join(lead)}). Once the samples are confirmed that becomes {len(lead_s)} of 16."
     )
     data["summary"]["rerate"] = {
-        "title": f"Re-rated 3 December 2026: confirmed facts still {sum(confirmed)}; with samples {sum(shown)}",
+        "title": f"Re-rated 3 and 4 December 2026: confirmed facts still {sum(confirmed)}; with samples {sum(shown)}",
         "items": [
+            "4 December: on the home page, \"How a stay works\" is now an interactive three-step guide (step buttons on a progress line; each step shows what happens, its facts and one action: send your dates, read Before you go, see the sites), and \"The stay in short\" is three picture cards that open the cabins, what to bring and the sites, in the manner of the top sites' tabbed explainers and image tiles. The \"Places a cabin on wheels can go\" strip is clickable: each card has a short line and opens a new page for its setting (Highlands, Coast, Farms and fields, Forest and water, On the road), each with what a stay there is like, the Sthenara sites in it, the cabins that suit it and its concept images. A privacy notice was added (/privacy, a short notice under the Book, Groups and Host forms, a footer link; decision 17), the senior citizen and PWD discount line was added to /book and /before-you-go (decision 16), and /gift \"Gift a stay\" was built: four sample amounts as clickable cards, a short form that becomes a message, three steps and plain terms, with no expiry as the Gift Check Act of 2017 (RA 10962) requires. Information row 36 (gift cards) is now shown, with sample amounts. Last, a reviews block was added to every location page and cabin type page: it says \"No reviews yet\", and guests of an open site can write one, which is saved as pending and shown only after it is checked against a booking. No real review exists yet. At the owner's request, thirty example reviews (Tanay Ridge, in the Gable and the Panorama, a mix from 2 to 5 stars averaging 4.4, with replies under the low ones; six shown at a time with a Show more button) show the layout, each tagged \"Example\" with a note that they are not from real guests; real reviews replace them. They count for nothing, so row 25 (guest reviews shown) stays at 0 and Trust and proof stays at 2 until real guests review. A dark \"Guest reviews\" band on the home page, before Before you go, shows the summary and three reviews with Write a review. Then accommodation structured data (schema.org): a LodgingBusiness on the open site's page, and on each cabin type page the cabin as an Accommodation inside the LodgingBusiness of the open site where it stands; planned areas get none, as they are not open. It carries confirmed facts only, like the Organization block, so for now it holds the brand, the page, the country, pesos and the link to Sthenara; the name, rate, phone, check-in times, room count, cabin size and rating fill in by themselves as the owner confirms them (the rating from published reviews only, never the examples). A preview switch (NEXT_PUBLIC_STRUCTURED_DATA_SAMPLES=1) shows the full version with samples, for a validator. Then a departure-city filter on /locations and the home page's site list: From Manila, From Cebu, From Davao, From Cagayan de Oro and From Baguio. It keeps the sites with a sensible trip from that city (by road, or one flight or ferry and a drive), nearest first, and each card says how to get there, e.g. \"Fly to Cebu (about 1.5 hours), then about 3 to 4 hours by car\"; it sits with the region choice in one filter bar of two dropdowns. Last, the map provider is now switchable by environment key (NEXT_PUBLIC_MAP_PROVIDER: osm, stadia or maptiler; NEXT_PUBLIC_MAP_KEY), see decision 18. \"The stay in short\" (three picture cards) was later removed from the home page at the owner's request. Each location page and cabin type page also has its own meta description (within 160 characters) and its own share image: the page's photo with its name and key facts, labelled \"Concept image\" on the picture, as a JPEG of under 100 KB so messaging apps show it. The trip times are samples, cross-checked with the AI council; where its members disagreed the longer figure was kept, so some drive times went up (Itogon 6 to 7 hours from Manila, Liwliwa 4 to 5, Baler 5 to 7, Osmeña Peak 3 to 4 from Cebu). No score moves: gift cards are not one of the 16 scored dimensions, and the other facts were already shown.",
             "Later on 3 December (no score moves; site and polish changes): the crest was removed from the header, footer and "
             "share-image logos (wordmark only); the cabin page opens on the five cabins; Before you go lost its jump links and has a "
             "new intro; each location page has a much larger map; location cards lost their number badges; the home page's concept "
@@ -422,13 +431,21 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
 
     # Pages: what is built, what is not.
     pages = data["pages"]
-    pages["title"] = "Pages: built and still to build"
+    pages["title"] = "Pages: built"
     pages["intro"] = ("Nine pages are built in " + C("Sthenara_FE") + " (dev branch, not deployed); two are still to build. "
                       "Use the filters to see each group. Values the owner has not given are tagged samples.")
     for p in pages["items"]:
-        built = p["path"] != "/gift"
-        p["built"] = built
-        p["status"] = "Built 2 Dec" + (", updated 3 Dec" if p["path"] in ("/", "/the-cabin", "/about", "/locations/<site>", "/locations", "/before-you-go", "/groups") else "") if built else "Not built"
+        p["built"] = True
+        p["status"] = "Built 2 Dec" + (", updated 3 Dec" if p["path"] in ("/", "/the-cabin", "/about", "/locations/<site>", "/locations", "/before-you-go", "/groups") else "")
+        if p["path"] == "/gift":
+            p["status"] = "Built 4 Dec"
+            p["why"] = "Gifting is common in the set; a gift card brings in a guest who might not have found the site."
+            p["has"] = [
+                "Four amounts as clickable cards, each saying what it covers (a weeknight for 2 in the Barrel, Gable or Panorama, or two in the Gable; samples tied to the sample rates)",
+                "A short form: who it is for, from, your mobile or email, a message for the card; it becomes a message sent through the guest's own app (nothing paid or saved on the site)",
+                "How it works in three steps: choose and send, pay and receive, they book",
+                "Plain terms: no expiry (Gift Check Act of 2017, RA 10962), any open site and cabin, the balance stays on the card, not exchangeable for cash, keep the code private",
+                "Privacy notice under the form; listed on /privacy; Gift a stay link in the footer; in the sitemap"]
         p["name"] = p["name"].replace(" (not built)", "")
         if p["path"] == "/the-cabin":
             p["has"] = ["Opens on \"Five cabins, all on wheels\" (one heading; the repeated title block was merged in)",
@@ -437,12 +454,15 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
                         "Removed at the owner's request (3 Dec): photos, spec, inventory, limits and floor plan (now on each type's page), and the Rates section with the weekday offer"]
         if p["path"] == "/locations":
             p["has"] = ["Ten sites across the Philippines (one open, nine planned areas, samples)",
-                        "Region filter: Luzon, Visayas, Mindanao",
+                        "One filter bar (4 Dec) with two dropdowns, Region (Luzon, Visayas, Mindanao) and Travelling from, each option with its count",
+                        "Departure-city filter (4 Dec): from Manila, Cebu, Davao, Cagayan de Oro or Baguio; keeps the sites reachable from that city, nearest first, and shows the trip on each card (drive, or a flight or ferry then a drive)",
                         "Large cards, two to a row, with a bigger photo (number badges removed, 3 Dec)",
-                        "A real map of its own approximate area on every card (OpenStreetMap street map)",
+                        "A small real map of its approximate area on every card, set into the corner of the photo to keep the card short (4 Dec; OpenStreetMap street map)",
                         "The country-wide map was removed at the owner's request (3 Dec)"]
         if p["path"] == "/locations/<site>":
-            p["has"] = p["has"] + ["Large real map of the approximate area, nearly full width and most of the screen tall (3 Dec)",
+            p["has"] = p["has"] + ["Reviews (4 Dec): \"No reviews yet\" until checked reviews are published, then the average, a 5-to-1 breakdown and each review with the cabin, site and month; Write a review where a stay is possible (saved as pending, shown only after it is checked against a booking); otherwise it says reviews come after the first stays",
+                                   "Large real map of the approximate area, nearly full width and most of the screen tall (3 Dec)",
+                                   "Map zoom by mouse and keyboard (4 Dec): Ctrl or ⌘ + scroll (a plain scroll still scrolls the page and shows a hint), double-click, the + and − buttons, or + and − with the map selected; said under the map",
                                    "Site bar: name, map, call and short terms; Book only in the header, so it is not shown twice (3 Dec)"]
         if p["path"] == "/before-you-go":
             p["has"] = p["has"] + ["New intro: \"Read this before you pack…\"; the row of jump links was removed (3 Dec)"]
@@ -450,13 +470,23 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
             p["has"] = p["has"] + ["Clickable packages: choosing one switches guests per cabin, price per guest, minimum stay, "
                                    "whole-site use, extra guests, rebooking, lead time and the cabins box (3 Dec)"]
     pages["items"].insert(2, {
+        "tier": 2, "name": "Place setting pages (5)", "path": "/places/<setting>", "built": True, "status": "Built 4 Dec",
+        "why": "The home page's concept strip opens one page per setting, so guests can browse by the kind of place they want.",
+        "has": ["Highlands, Coast, Farms and fields, Forest and water, On the road",
+                "Full-width opening photo, what a stay there is like",
+                "The Sthenara sites in that setting and the cabins that suit it, as links",
+                "All concept images of that setting, labelled as concepts; links to the other settings"],
+        "refs": "Browse-by-trip-type pages of the top benchmark sites",
+    })
+    pages["items"].insert(2, {
         "tier": 1, "name": "Cabin type pages (5)", "path": "/the-cabin/<type>", "built": True, "status": "Built 3 Dec",
         "why": "Guests compare unit types before they book; the top sites give each type its own page.",
         "has": ["Gable, Panorama, Barrel, Loft and Basalt, all on wheels and towed by truck",
-                "Large gallery, sleeps, beds, floor area, bathroom, kitchen, cooling, from-price",
+                "Large gallery of its own four concept photos (the same cabin in four settings, 4 Dec), sleeps, beds, floor area, bathroom, kitchen, cooling, from-price",
                 "\"On wheels\" table: trailer size, axles, weight, what tows it, set-up, LTO registration",
                 "A to-scale floor plan of its own (glass wall, porthole, loft, daybed or deck), with wheels and tow bar",
-                "Where it stands (site links) and the other cabin types"],
+                "Where it stands (site links) and the other cabin types",
+                "Reviews (4 Dec): \"No reviews yet\" until checked reviews are published, then the average, a 5-to-1 breakdown and each review with the cabin, site and month; Write a review where a stay is possible (saved as pending, shown only after it is checked against a booking); otherwise it says reviews come after the first stays"],
         "refs": "Unit-type pages of the top benchmark sites (cabin, tent and room pages)",
     })
     pages["items"].insert(3, {
@@ -468,18 +498,39 @@ def layout_3dec(data, rr, before_now, rank, conf_rank, n):
         "refs": "Same template as /locations/first-site",
     })
     pages["items"].insert(5, {
-        "tier": 1, "name": "Privacy notice", "path": "/privacy", "built": False, "status": "Not built",
+        "tier": 1, "name": "Privacy notice", "path": "/privacy", "built": True, "status": "Built 4 Dec (draft for review)",
         "why": "The forms collect names, phone numbers and emails; the Data Privacy Act (RA 10173) asks for a notice (decision 17).",
-        "has": ["What is collected and why", "How long it is kept", "Who to contact to see or delete it", "A short version under each form"],
+        "has": ["Who is responsible; what each form collects and when it is sent",
+                "Why, on what basis, who sees it, and how long it is kept (12 months for inquiries that do not become bookings: a proposal)",
+                "The map services that receive a visitor's IP address; no cookies or browser storage",
+                "Rights under the Act, how to use them, and the National Privacy Commission",
+                "A short notice under the Book, Groups, Host, Gift and review forms, and a Privacy link in the footer"],
         "refs": "Not scored in this benchmark; a legal requirement for Sthenara (decision 17)",
     })
 
+    built_n = sum(1 for p in pages["items"] if p["built"])
+    todo_n = len(pages["items"]) - built_n
+    pages["intro"] = (f"All {built_n} pages on the list are built in " + C("Sthenara_FE") + " (dev branch, not deployed)"
+                      + (f"; {todo_n} still to build." if todo_n else "; none is left to build.")
+                      + " A line with a count, such as Cabin type pages (5), is one template with that many pages."
+                      " Values the owner has not given are tagged samples.")
+
+    # SEO table: the build (dev server, 4 Dec) beside the live site, which has no pages.
+    rows = data["seo"]["rows"]
+    at = next(i for i, r in enumerate(rows) if r["site"] == "Sthenara") + 1
+    rows.insert(at, {"site": "Sthenara build (dev, not live)", "status": "200", "description": "yes; its own on every location and cabin type page", "canonical": "yes",
+                     "share_image": "yes; its own on every location and cabin type page", "h1": "1",
+                     "structured_data": "Organization; LodgingBusiness (open site) and Accommodation (cabin types), confirmed facts only",
+                     "sitemap": "30 (robots.txt blocks crawlers until launch)"})
+
     # Information table: Sthenara before and now side by side.
     info = data["info"]
+    gift_row = next(r for r in info["rows"] if r[0] == "36. Gift cards")
+    gift_row[1][1] = 2  # /gift built 4 Dec: amounts are samples, the no-expiry term is the law (RA 10962)
     info["columns"][0] = "Sthenara before"
     info["columns"][1] = "Sthenara now"
     info["own_cols"] = 2
-    info["sample_rows"] = rr["sample_rows"]
+    info["sample_rows"] = sorted(set(rr["sample_rows"]) | {36})
     now = [r[1][1] for r in info["rows"]]
     full, part, miss = now.count(2), now.count(1), now.count(0)
     info["intro"] = (f"Each row is one piece of information a guest looks for. On 1 December Sthenara showed none of the {len(now)}. "

@@ -26,6 +26,8 @@ Sthenara sells **stays**. It does not sell cabins. [OWNER A5]
 
 Sthenara's own role, stated plainly: it **chooses the sites, places the cabins, brands the stay and looks after the guest**. The cabin itself is bought in.
 
+**Update 2026-12-03/04 (owner; samples where marked):** every cabin is on wheels and towed to its site by truck, by a licensed hauler, never the guest (R2b). The site shows five cabin types (Gable, Panorama, Barrel, Loft, Basalt; sizes, beds and rates are samples, decision 4) and ten sites (Tanay Ridge as the sample open site, nine planned areas; samples, decisions 2 and 9). Bookings, group and host inquiries, gift cards and reviews all go through inquiry forms; nothing is paid on the site.
+
 ## 3. How to say it: hierarchy
 
 1. Lead with **the stay and the place**: where you wake up, what you do there. Not the trailer.
@@ -51,7 +53,7 @@ To be filled from the benchmark (see `05-postcard-cabins-design-reference.md` an
 | Rival type | What they do | What only Sthenara has | Proof status |
 |---|---|---|---|
 | Fixed cabin and A-frame stays (Philippines) | One built cabin on one plot | A cabin that can move to a better site | Not proven; no Sthenara site yet |
-| Postcard Cabins (benchmark, US) | Many identical cabins clustered at "outposts" near cities. Its cabins are **also on wheels**: the trailer chassis is visible in its hero photo ([RES] `soldoc/benchmark/research/postcard-cabins.md`, `soldoc/benchmark/research/shots/postcard-cabins-home-desktop.png`) | **Open**: "towable" does not set Sthenara apart from the benchmark. Sthenara's own difference is an owner decision | None |
+| Postcard Cabins (benchmark, US) | Many identical cabins clustered at "outposts" near cities. Its cabins are **also on wheels**: the trailer chassis is visible in its hero photo ([RES] `soldoc/benchmark/research/postcard-cabins.md`, `soldoc/benchmark/research/shots/postcard-cabins-home-desktop.png`) | **Open**: "towable" does not set Sthenara apart from the benchmark. Sthenara's own difference is an owner decision | None | (screenshots not in the repo)
 
 ## 6. What we may and may not say
 
@@ -88,6 +90,8 @@ Numbered to match the README open items, the benchmark report's decisions and th
 | 11 | Brand name meaning; who runs Sthenara | "Sthenara" | Origin and meaning; the people | Open |
 
 ## 8. The plan, in short
+
+**Site status, 4 Dec 2026:** built on the `dev` branch of `Sthenara_FE`, not deployed. Benchmark: 75/160 on confirmed facts, 122/160 with samples, target 130/160; live 16. Next: the owner's answers (decisions 1-11, open items 27-32), real photos of a real site, deployment, then real reviews.
 
 No business plan, roadmap or financial model exists yet. The only steps taken are the
 three repositories (`Sthenara_FE`, `Sthenara_BE`, `soldoc`), set up on 2026-12-01.

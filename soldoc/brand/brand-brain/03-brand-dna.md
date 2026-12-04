@@ -4,7 +4,7 @@ Knowledge file. Written 2026-12-01; updated the same day with the Philippine mar
 
 **Status of this file: almost nothing here is settled.** The owner has not chosen the main guest, region, site, cabin spec, rate or booking method. Every line below is either a sourced fact, a **PROPOSED** option (drafted by Claude, owner to approve, basis named), or `[TO CONFIRM]`. Never present a PROPOSED option as settled.
 
-Source keys: [OWNER] `soldoc/brand/owner-answers-2026-12-01.md` · [SYS] `soldoc/brand/brand-brain/04-the-sthenara-system.md` · [RES-PC] `soldoc/benchmark/research/postcard-cabins.md` · [RES-TB] `soldoc/benchmark/research/trailborn.md` · [RES-UC] `soldoc/benchmark/research/under-canvas.md` · [RES-MKT] `soldoc/benchmark/research/market.md` (six Philippine operators, live fetch 1 Dec 2026; Facebook and Instagram not read) · [SHOTS] `soldoc/benchmark/research/shots/` (raw captures; notes for AutoCamp, Huttopia, Slow Cabins, Unplugged, CABN, Unyoked not yet written) · [RANK] `soldoc/benchmark/owner-ranking-2026-12-01.md`
+Source keys: [OWNER] `soldoc/brand/owner-answers-2026-12-01.md` · [SYS] `soldoc/brand/brand-brain/04-the-sthenara-system.md` · [RES-PC] `soldoc/benchmark/research/postcard-cabins.md` · [RES-TB] `soldoc/benchmark/research/trailborn.md` · [RES-UC] `soldoc/benchmark/research/under-canvas.md` · [RES-MKT] `soldoc/benchmark/research/market.md` (six Philippine operators, live fetch 1 Dec 2026; Facebook and Instagram not read) · [SHOTS] `soldoc/benchmark/research/shots/` (raw captures; notes for AutoCamp, Huttopia, Slow Cabins, Unplugged, CABN, Unyoked not yet written) · [RANK] `soldoc/benchmark/owner-ranking-2026-12-01.md` (screenshots not in the repo)
 
 Philippine rates quoted below are **competitors' published figures** as read on 1 Dec 2026. They are not Sthenara prices and set no Sthenara price.
 
@@ -149,6 +149,9 @@ The only sourced statements are facts about the model, not proof: stays in cabin
 The draft website shows realistic **sample** values, each tagged "Sample" (owner decision, 2 Dec 2026), and Canva concept images: these are examples, not proof, and they answer none of the open decisions in §8.
 
 ### Proof we don't have yet: do not claim
+
+- **Guest reviews (2026-12-04):** none. The 30 reviews on the site are examples tagged "Example"; they are not proof and must never be quoted. Trust and proof scores 2/10 until real guests review.
+- **Benchmark position (4 Dec 2026, internal only):** 75/160 on confirmed facts (17th of 20 sites), 122/160 if every sample were confirmed; live 16 (not deployed). Never print a ranking or a competitor name.
 
 | Item | Status |
 |---|---|

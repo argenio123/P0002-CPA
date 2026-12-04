@@ -559,12 +559,13 @@
   ],
   "strengths": "On confirmed facts, 3 of 16 dimensions are already level with or ahead of the best other site (form labels, navigation, mobile). Once the samples are confirmed that becomes 10 of 16.",
   "rerate": {
-   "title": "Re-rated 3 December 2026: confirmed facts still 75; with samples 122",
+   "title": "Re-rated 3 and 4 December 2026: confirmed facts still 75; with samples 122",
    "items": [
+    "4 December: on the home page, \"How a stay works\" is now an interactive three-step guide (step buttons on a progress line; each step shows what happens, its facts and one action: send your dates, read Before you go, see the sites), and \"The stay in short\" is three picture cards that open the cabins, what to bring and the sites, in the manner of the top sites' tabbed explainers and image tiles. The \"Places a cabin on wheels can go\" strip is clickable: each card has a short line and opens a new page for its setting (Highlands, Coast, Farms and fields, Forest and water, On the road), each with what a stay there is like, the Sthenara sites in it, the cabins that suit it and its concept images. A privacy notice was added (/privacy, a short notice under the Book, Groups and Host forms, a footer link; decision 17), the senior citizen and PWD discount line was added to /book and /before-you-go (decision 16), and /gift \"Gift a stay\" was built: four sample amounts as clickable cards, a short form that becomes a message, three steps and plain terms, with no expiry as the Gift Check Act of 2017 (RA 10962) requires. Information row 36 (gift cards) is now shown, with sample amounts. Last, a reviews block was added to every location page and cabin type page: it says \"No reviews yet\", and guests of an open site can write one, which is saved as pending and shown only after it is checked against a booking. No real review exists yet. At the owner's request, thirty example reviews (Tanay Ridge, in the Gable and the Panorama, a mix from 2 to 5 stars averaging 4.4, with replies under the low ones; six shown at a time with a Show more button) show the layout, each tagged \"Example\" with a note that they are not from real guests; real reviews replace them. They count for nothing, so row 25 (guest reviews shown) stays at 0 and Trust and proof stays at 2 until real guests review. A dark \"Guest reviews\" band on the home page, before Before you go, shows the summary and three reviews with Write a review. Then accommodation structured data (schema.org): a LodgingBusiness on the open site's page, and on each cabin type page the cabin as an Accommodation inside the LodgingBusiness of the open site where it stands; planned areas get none, as they are not open. It carries confirmed facts only, like the Organization block, so for now it holds the brand, the page, the country, pesos and the link to Sthenara; the name, rate, phone, check-in times, room count, cabin size and rating fill in by themselves as the owner confirms them (the rating from published reviews only, never the examples). A preview switch (NEXT_PUBLIC_STRUCTURED_DATA_SAMPLES=1) shows the full version with samples, for a validator. Then a departure-city filter on /locations and the home page's site list: From Manila, From Cebu, From Davao, From Cagayan de Oro and From Baguio. It keeps the sites with a sensible trip from that city (by road, or one flight or ferry and a drive), nearest first, and each card says how to get there, e.g. \"Fly to Cebu (about 1.5 hours), then about 3 to 4 hours by car\"; it sits with the region choice in one filter bar of two dropdowns. Last, the map provider is now switchable by environment key (NEXT_PUBLIC_MAP_PROVIDER: osm, stadia or maptiler; NEXT_PUBLIC_MAP_KEY), see decision 18. \"The stay in short\" (three picture cards) was later removed from the home page at the owner's request. Each location page and cabin type page also has its own meta description (within 160 characters) and its own share image: the page's photo with its name and key facts, labelled \"Concept image\" on the picture, as a JPEG of under 100 KB so messaging apps show it. The trip times are samples, cross-checked with the AI council; where its members disagreed the longer figure was kept, so some drive times went up (Itogon 6 to 7 hours from Manila, Liwliwa 4 to 5, Baler 5 to 7, Osmeña Peak 3 to 4 from Cebu). No score moves: gift cards are not one of the 16 scored dimensions, and the other facts were already shown.",
     "Later on 3 December (no score moves; site and polish changes): the crest was removed from the header, footer and share-image logos (wordmark only); the cabin page opens on the five cabins; Before you go lost its jump links and has a new intro; each location page has a much larger map; location cards lost their number badges; the home page's concept strip can be dragged with the mouse or swiped; the duplicate Book in the location site bar is gone; group packages are clickable and switch the numbers below them; copying page text and dragging images is blocked on every page except form fields, the inquiry reference and contact details. Groups and events stays at 8: the numbers were already shown.",
     "Rates section removed from /the-cabin (owner, 3 Dec): Rates and offers stays at 8 with samples, since from-prices remain on every location card and page, every cabin type and the /book total, and the Flexible and Saver rate types remain on /before-you-go; the weekday offer is no longer shown anywhere, so the information row \"Offers page with plain terms\" drops to missing.",
     "Design round: full-width hero, scroll motion on every page and a 30-image concept gallery. No score moved: First screen and Visual design need real photographs to reach 8.",
-    "Sites, map and cabin types round: <strong>Place cards, 7 to 8 (with samples).</strong> /locations now lists ten sites across Luzon, the Visayas and Mindanao, browsed by region, each card with its own picture, its own map of the approximate area and its drive time from the nearest main city. Nine are planned areas, labelled so on every card. <strong>Cabin and room pages, 8 to 9 (with samples).</strong> Five cabin types, all on wheels and towed by truck (Gable, Panorama, Barrel, Loft, Basalt), each with its own page: a large gallery, sleeps, beds, floor area, bathroom, kitchen and cooling, an \"On wheels\" table (trailer size, axles, weight, what tows it, set-up, LTO registration), a to-scale floor plan of its own, the sites where it stands, and the from-price. <strong>Location and getting there, 8 to 9 (with samples).</strong> A real street-and-terrain map replaces the sketch on every /locations card and on the site page: each site is a shaded approximate area, never an exact pin. Neither move counts as a fact until the owner names real sites (decision 2).",
+    "Sites, map and cabin types round: <strong>Place cards, 7 to 8 (with samples).</strong> /locations now lists ten sites across Luzon, the Visayas and Mindanao, browsed by region, each card with its own picture and a small map of the approximate area set into the corner of the photo, and, once a departure city is chosen, the trip from that city (the default drive line was removed, 4 Dec); each site's page keeps its drive time. Nine are planned areas, labelled so on every card. <strong>Cabin and room pages, 8 to 9 (with samples).</strong> Five cabin types, all on wheels and towed by truck (Gable, Panorama, Barrel, Loft, Basalt), each with its own page: a large gallery, sleeps, beds, floor area, bathroom, kitchen and cooling, an \"On wheels\" table (trailer size, axles, weight, what tows it, set-up, LTO registration), a to-scale floor plan of its own, the sites where it stands, and the from-price. <strong>Location and getting there, 8 to 9 (with samples).</strong> A real street-and-terrain map replaces the sketch on every /locations card and on the site page: each site is a shaded approximate area, never an exact pin. Neither move counts as a fact until the owner names real sites (decision 2).",
     "Next: answer the decisions below (facts 75 toward 122), deploy (live 16 up to the facts score), then a photo shoot. Detail of the 2 December round: <a href=\"https://claude.ai/artifact/1WwKMXwrb47W6V1bBfpnFG\">Sthenara Site Build report</a>."
    ]
   }
@@ -770,7 +771,7 @@
   }
  ],
  "pages": {
-  "intro": "Nine pages are built in <code>Sthenara_FE</code> (dev branch, not deployed); two are still to build. Use the filters to see each group. Values the owner has not given are tagged samples.",
+  "intro": "All 14 pages on the list are built in <code>Sthenara_FE</code> (dev branch, not deployed); none is left to build. A line with a count, such as Cabin type pages (5), is one template with that many pages. Values the owner has not given are tagged samples.",
   "items": [
    {
     "tier": 1,
@@ -778,12 +779,14 @@
     "path": "/",
     "why": "Answers what, where, how much and how to book in one screen.",
     "has": [
-     "Full-width hero: headline, drive time, who it is for, one Book button",
-     "Where / What / From across all sites and cabins: 10 sites, 5 cabins on wheels, from ₱4,500",
-     "How a stay works; the stay in short",
+     "Full-width hero: headline, drive time and who it is for; Book only in the header (the hero's own Book was removed, 4 Dec); the photo is the Panorama above the clouds at sunset, with the words on the right (4 Dec)",
+     "A big Sthenara headline in the logo's typeface (\"A new way to stay / in cabins on wheels / across the Philippines\") with a one-line summary, in BaseCamp's layout (4 Dec)",
      "Five cabins, all on wheels: the cabin type cards, linking to each cabin's page",
-     "\"Places a cabin on wheels can go\" concept strip: drag with the mouse or swipe",
+     "\"Places a cabin on wheels can go\" concept strip: drag or swipe; each card has a short line and opens its setting's page (4 Dec)",
      "Where you'll stay: region filter and 4 large site cards with maps, \"See all 10 sites\"",
+     "Sthenara at a glance (moved above How a stay works and re-laid out like the BaseCamp site, 4 Dec): the photo full width fading into Basalt, the headline \"A cabin on wheels, set where the view is.\" (softened from \"Built on wheels. Not on the land.\", owner, 4 Dec) and a short paragraph, then four key figures two to a row (10 sites, 5 cabins on wheels, 1 open now, from ₱4,500 for 2), each under a thin rule with a capitals label and a detail line; Cormorant figures in Mango",
+     "How a stay works (moved here, 4 Dec): an interactive three-step guide with one action per step",
+     "Guest reviews (4 Dec): a dark band before Before you go with the average, the 5-to-1 breakdown, three reviews and Write a review; until real reviews exist it shows three examples, each tagged Example, with a note that they are not from real guests",
      "Before you go link"
     ],
     "refs": "Unyoked unyoked.co, Postcard Cabins brand page",
@@ -814,10 +817,11 @@
     "why": "Guests compare unit types before they book; the top sites give each type its own page.",
     "has": [
      "Gable, Panorama, Barrel, Loft and Basalt, all on wheels and towed by truck",
-     "Large gallery, sleeps, beds, floor area, bathroom, kitchen, cooling, from-price",
+     "Large gallery of its own four concept photos (the same cabin in four settings, 4 Dec), sleeps, beds, floor area, bathroom, kitchen, cooling, from-price",
      "\"On wheels\" table: trailer size, axles, weight, what tows it, set-up, LTO registration",
      "A to-scale floor plan of its own (glass wall, porthole, loft, daybed or deck), with wheels and tow bar",
-     "Where it stands (site links) and the other cabin types"
+     "Where it stands (site links) and the other cabin types",
+     "Reviews (4 Dec): \"No reviews yet\" until checked reviews are published, then the average, a 5-to-1 breakdown and each review with the cabin, site and month; Write a review where a stay is possible (saved as pending, shown only after it is checked against a booking); otherwise it says reviews come after the first stays"
     ],
     "refs": "Unit-type pages of the top benchmark sites (cabin, tent and room pages)"
    },
@@ -837,6 +841,37 @@
     "refs": "Same template as /locations/first-site"
    },
    {
+    "tier": 2,
+    "name": "Place setting pages (5)",
+    "path": "/places/<setting>",
+    "built": true,
+    "status": "Built 4 Dec",
+    "why": "The home page's concept strip opens one page per setting, so guests can browse by the kind of place they want.",
+    "has": [
+     "Highlands, Coast, Farms and fields, Forest and water, On the road",
+     "Full-width opening photo, what a stay there is like",
+     "The Sthenara sites in that setting and the cabins that suit it, as links",
+     "All concept images of that setting, labelled as concepts; links to the other settings"
+    ],
+    "refs": "Browse-by-trip-type pages of the top benchmark sites"
+   },
+   {
+    "tier": 1,
+    "name": "Privacy notice",
+    "path": "/privacy",
+    "built": true,
+    "status": "Built 4 Dec (draft for review)",
+    "why": "The forms collect names, phone numbers and emails; the Data Privacy Act (RA 10173) asks for a notice (decision 17).",
+    "has": [
+     "Who is responsible; what each form collects and when it is sent",
+     "Why, on what basis, who sees it, and how long it is kept (12 months for inquiries that do not become bookings: a proposal)",
+     "The map services that receive a visitor's IP address; no cookies or browser storage",
+     "Rights under the Act, how to use them, and the National Privacy Commission",
+     "A short notice under the Book, Groups, Host, Gift and review forms, and a Privacy link in the footer"
+    ],
+    "refs": "Not scored in this benchmark; a legal requirement for Sthenara (decision 17)"
+   },
+   {
     "tier": 1,
     "name": "Location page (one per site)",
     "path": "/locations/<site>",
@@ -847,27 +882,14 @@
      "Getting there: drive time, last mile, parking, pick-up, directions with a landmark",
      "Nearby and food",
      "Short terms beside Book; phone Book bar with the from-price",
+     "Reviews (4 Dec): \"No reviews yet\" until checked reviews are published, then the average, a 5-to-1 breakdown and each review with the cabin, site and month; Write a review where a stay is possible (saved as pending, shown only after it is checked against a booking); otherwise it says reviews come after the first stays",
      "Large real map of the approximate area, nearly full width and most of the screen tall (3 Dec)",
+     "Map zoom by mouse and keyboard (4 Dec): Ctrl or ⌘ + scroll (a plain scroll still scrolls the page and shows a hint), double-click, the + and − buttons, or + and − with the map selected; said under the map",
      "Site bar: name, map, call and short terms; Book only in the header, so it is not shown twice (3 Dec)"
     ],
     "refs": "CABN /location/cabn-hahndorf, Unplugged /cabins/barclay, Huttopia itinerary pages",
     "built": true,
     "status": "Built 2 Dec, updated 3 Dec"
-   },
-   {
-    "tier": 1,
-    "name": "Privacy notice",
-    "path": "/privacy",
-    "built": false,
-    "status": "Not built",
-    "why": "The forms collect names, phone numbers and emails; the Data Privacy Act (RA 10173) asks for a notice (decision 17).",
-    "has": [
-     "What is collected and why",
-     "How long it is kept",
-     "Who to contact to see or delete it",
-     "A short version under each form"
-    ],
-    "refs": "Not scored in this benchmark; a legal requirement for Sthenara (decision 17)"
    },
    {
     "tier": 1,
@@ -907,9 +929,10 @@
     "why": "Browse by departure city as sites are added.",
     "has": [
      "Ten sites across the Philippines (one open, nine planned areas, samples)",
-     "Region filter: Luzon, Visayas, Mindanao",
+     "One filter bar (4 Dec) with two dropdowns, Region (Luzon, Visayas, Mindanao) and Travelling from, each option with its count",
+     "Departure-city filter (4 Dec): from Manila, Cebu, Davao, Cagayan de Oro or Baguio; keeps the sites reachable from that city, nearest first, and shows the trip on each card (drive, or a flight or ferry then a drive)",
      "Large cards, two to a row, with a bigger photo (number badges removed, 3 Dec)",
-     "A real map of its own approximate area on every card (OpenStreetMap street map)",
+     "A small real map of its approximate area on every card, set into the corner of the photo to keep the card short (4 Dec; OpenStreetMap street map)",
      "The country-wide map was removed at the owner's request (3 Dec)"
     ],
     "refs": "Unyoked bookings.unyoked.co/au/sydney, Postcard Cabins locations.mi",
@@ -967,17 +990,20 @@
     "tier": 3,
     "name": "Gift a stay",
     "path": "/gift",
-    "why": "Not built. Gifting is common in the set, but not the first need.",
+    "why": "Gifting is common in the set; a gift card brings in a guest who might not have found the site.",
     "has": [
-     "Fixed-value or one-night gift",
-     "Plain terms and expiry"
+     "Four amounts as clickable cards, each saying what it covers (a weeknight for 2 in the Barrel, Gable or Panorama, or two in the Gable; samples tied to the sample rates)",
+     "A short form: who it is for, from, your mobile or email, a message for the card; it becomes a message sent through the guest's own app (nothing paid or saved on the site)",
+     "How it works in three steps: choose and send, pay and receive, they book",
+     "Plain terms: no expiry (Gift Check Act of 2017, RA 10962), any open site and cabin, the balance stays on the card, not exchangeable for cash, keep the code private",
+     "Privacy notice under the form; listed on /privacy; Gift a stay link in the footer; in the sitemap"
     ],
     "refs": "Unyoked /gift, CABN /gift",
-    "built": false,
-    "status": "Not built"
+    "built": true,
+    "status": "Built 4 Dec"
    }
   ],
-  "title": "Pages: built and still to build"
+  "title": "Pages: built"
  },
  "info": {
   "columns": [
@@ -1702,7 +1728,7 @@
     "36. Gift cards",
     [
      0,
-     0,
+     2,
      0,
      2,
      2,
@@ -1777,9 +1803,10 @@
    33,
    34,
    35,
+   36,
    38
   ],
-  "intro": "Each row is one piece of information a guest looks for. On 1 December Sthenara showed none of the 38. The build now shows 26 clearly, 6 partly and 6 not at all; an \"s\" marks a row shown with a sample value. Both Sthenara columns are shaded."
+  "intro": "Each row is one piece of information a guest looks for. On 1 December Sthenara showed none of the 38. The build now shows 27 clearly, 6 partly and 5 not at all; an \"s\" marks a row shown with a sample value. Both Sthenara columns are shaded."
  },
  "reference": {
   "k": "postcard-cabins",
@@ -2097,6 +2124,16 @@
     "sitemap": "-"
    },
    {
+    "site": "Sthenara build (dev, not live)",
+    "status": "200",
+    "description": "yes; its own on every location and cabin type page",
+    "canonical": "yes",
+    "share_image": "yes; its own on every location and cabin type page",
+    "h1": "1",
+    "structured_data": "Organization; LodgingBusiness (open site) and Accommodation (cabin types), confirmed facts only",
+    "sitemap": "30 (robots.txt blocks crawlers until launch)"
+   },
+   {
     "site": "www.ritzcarlton.com",
     "status": "200",
     "description": "yes",
@@ -2315,7 +2352,7 @@
    "status": "Open",
    "topic": "7. Deposit, cancellation, weather rebooking",
    "note": "Amounts and windows, so they can be printed beside the Book button.",
-   "proposal": "50% deposit to confirm. Free rebooking with 7 days' notice. Free rebooking, or a refund, when PAGASA raises Tropical Cyclone Wind Signal No. 1 or higher for the site's province on any day of the stay.",
+   "proposal": "50% deposit to confirm. Free rebooking with 7 days' notice. Free rebooking, or a refund, when PAGASA raises Tropical Cyclone Wind Signal No. 1 or higher for the site's province on any day of the stay. Reviews (shown on the site as a sample since 4 Dec): only guests who stayed can write one; each is checked against a booking and shown whether good or bad; reviews are never edited or paid for, and Sthenara may reply.",
    "gov": "PAGASA's wind signals run from No. 1 to No. 5. Print the terms beside the Book button and in the invoice, so the guest agrees before paying."
   },
   {
@@ -2370,24 +2407,23 @@
    "gov": "Local Government Code (RA 7160) for the business permit; Fire Code (RA 9514) for the BFP fire safety inspection; BIR registration before the first sale."
   },
   {
-   "status": "Open",
+   "status": "Settled",
    "topic": "16. Senior citizen and PWD discount",
-   "note": "Not shown on the site yet.",
-   "proposal": "Add one line to the rate card and the booking check step: \"Seniors and persons with disability: 20% off and VAT-exempt on your own share of the stay. Bring your ID.\"",
+   "note": "Done 4 Dec: \"Senior citizens and persons with disability get 20% off their own share of the stay, with no VAT on it (RA 9994 and RA 10754). Show your senior citizen or PWD ID at check-in.\" Shown on the /book check step (noting it comes off when the stay is confirmed), in the /book terms box and in the /before-you-go policy table. It is the law, so it is stored as a confirmed fact, not a sample.",
    "gov": "RA 9994 (Expanded Senior Citizens Act) and RA 10754 (PWD benefits): 20% discount and VAT exemption on hotels and similar lodging establishments, for the holder's own use."
   },
   {
    "status": "Open",
    "topic": "17. Privacy notice on the forms",
-   "note": "The inquiry, groups and host forms collect names, phone numbers and emails, and there is no privacy notice yet.",
-   "proposal": "Add a short notice under each form and a /privacy page: what is collected, why (to answer the inquiry and run the stay), how long it is kept, and who to contact to see or delete it.",
+   "note": "Drafted 4 Dec: /privacy, a short notice under the Book, Groups and Host forms, and a footer link. The page describes what the site does today; the business name, contact email, 12-month retention and 15-working-day reply time are samples or proposals.",
+   "proposal": "Review the draft (ideally with a lawyer), confirm the business name, contact email and retention periods, and name a data protection officer before launch.",
    "gov": "Data Privacy Act of 2012 (RA 10173): tell people how their personal data is used and process it on a lawful basis. The National Privacy Commission enforces it."
   },
   {
    "status": "Open",
    "topic": "18. Map provider before launch",
-   "note": "The map runs on Leaflet 2 (a beta, 2.0.0-beta.5). The default street map uses OpenStreetMap's own tiles, as in the owner's snippet of 3 Dec; the Satellite view uses Esri World Imagery and the Terrain view OpenTopoMap. All three allow light use only, not heavy commercial traffic.",
-   "proposal": "Keep OpenStreetMap tiles for the draft. Before launch, switch to a provider with a key and commercial terms (MapTiler or Stadia Maps, both with a free tier), keep the OpenStreetMap credit, and move to the stable Leaflet 2.0 release when it ships."
+   "note": "The map runs on Leaflet 2 (a beta, 2.0.0-beta.5). The default street map uses OpenStreetMap's own tiles, as in the owner's snippet of 3 Dec; the Satellite view uses Esri World Imagery and the Terrain view OpenTopoMap. All three allow light use only, not heavy commercial traffic. Since 4 Dec the provider is switchable by environment key, with no code change: NEXT_PUBLIC_MAP_PROVIDER = osm (default), stadia or maptiler, and NEXT_PUBLIC_MAP_KEY for the key; each gives the same Map, Satellite and Terrain views with that provider's credits, and the privacy page names whichever is in use. A keyed provider with no key falls back to osm. Mapbox is not offered: its terms require the Mapbox logo on every map.",
+   "proposal": "Keep OpenStreetMap tiles for the draft. Before launch, choose Stadia Maps or MapTiler on a paid plan (Stadia's free plan is non-commercial; MapTiler's free plan also needs its logo on the map), restrict the key to the site's domain, set the two environment keys and rebuild, and move to the stable Leaflet 2.0 release when it ships."
   },
   {
    "status": "Open",
@@ -2411,6 +2447,209 @@
   "3 December 2026, sites and map round: Place cards and Location were re-rated from the code and the production build. Both moves rest on sample sites and estimated positions, so they count only toward the score once the samples are confirmed.",
   "3 December 2026: the build was re-rated from its code and production build only. Checks: TypeScript, ESLint, 112 unit tests, the never-print name check, next build, and the built HTML of /, /about and the location page. No browser or phone screenshots were taken this round (owner's preference), so Mobile was not re-checked."
  ],
+ "changelog": {
+  "intro": "Every change to the site build, by the day it was made (dev branch, not live yet). Newest first.",
+  "days": [
+   {
+    "date": "2026-12-04",
+    "label": "Friday 4 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "\"How a stay works\": an interactive three-step guide, placed between Where you'll stay and Before you go."
+     },
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "A Sthenara statement under the hero, in the logo's typeface: \"A new way to stay in cabins on wheels across the Philippines\"."
+     },
+     {
+      "kind": "Added",
+      "area": "Places",
+      "text": "Five setting pages (/places/<setting>: Highlands, Coast, Farms and fields, Forest and water, On the road), opened from the concept strip."
+     },
+     {
+      "kind": "Added",
+      "area": "Privacy",
+      "text": "A privacy notice page (/privacy, draft for review), a short notice under every form, and a footer link (Data Privacy Act, RA 10173)."
+     },
+     {
+      "kind": "Added",
+      "area": "Policies",
+      "text": "The senior citizen and PWD discount (20% off their share, no VAT; RA 9994 and RA 10754) on the /book check step, its terms box and the /before-you-go policy table."
+     },
+     {
+      "kind": "Added",
+      "area": "Gift a stay",
+      "text": "/gift: four amounts, a short form that becomes a message, three steps, and plain terms with no expiry (Gift Check Act, RA 10962)."
+     },
+     {
+      "kind": "Added",
+      "area": "Reviews",
+      "text": "A reviews block on every location and cabin type page (\"No reviews yet\" until checked reviews exist), Write a review (saved as pending, shown only after it is checked), and a Guest reviews band on the home page."
+     },
+     {
+      "kind": "Added",
+      "area": "Reviews",
+      "text": "Example reviews, labelled Example: three at first, then thirty (2 to 5 stars, averaging 4.4, replies under the low ones), six shown at a time with a Show more button."
+     },
+     {
+      "kind": "Added",
+      "area": "Search",
+      "text": "Accommodation structured data (LodgingBusiness and Accommodation, confirmed facts only), and each location and cabin type page's own meta description and share image."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A departure-city filter (From Manila, Cebu, Davao, Cagayan de Oro, Baguio), then region and city in one filter bar of two dropdowns."
+     },
+     {
+      "kind": "Added",
+      "area": "Map",
+      "text": "The map provider switchable by environment key (osm, stadia, maptiler); zoom with Ctrl or ⌘ + scroll and with the + and − keys; pinch zoom ready for Leaflet 2."
+     },
+     {
+      "kind": "Added",
+      "area": "Navigation",
+      "text": "Previous and next between cabin types and between locations, with View all at either end."
+     },
+     {
+      "kind": "Added",
+      "area": "Photos",
+      "text": "Four new photos for each cabin type (gallery, cards, share image), and a new home hero: the Panorama on a ridge above the clouds."
+     },
+     {
+      "kind": "Added",
+      "area": "Quality",
+      "text": "An accessibility pass on all 32 pages (no axe-core violations; contrast, keyboard, focus, alt text) and end-to-end tests for the Book, Groups and Host forms (14 Playwright tests)."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Sthenara at a glance moved above How a stay works and re-laid out like the BaseCamp site; real 1, 10 and ₱4,500 figures; a softer headline: \"A cabin on wheels, set where the view is.\""
+     },
+     {
+      "kind": "Changed",
+      "area": "Cards",
+      "text": "The whole cabin and location card opens its page; the default drive line left the location cards; each location card's map is now a small inset on its photo."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "The hero words back on the left."
+     },
+     {
+      "kind": "Changed",
+      "area": "Images",
+      "text": "The last six concept JPGs converted to WebP (2.1 MB to 1.1 MB); the image size guide written into the brand kit."
+     },
+     {
+      "kind": "Changed",
+      "area": "Footer",
+      "text": "Contact labels in small capitals above each value; links in two short columns, Plan your stay and Sthenara."
+     },
+     {
+      "kind": "Changed",
+      "area": "Trip times",
+      "text": "Some drive times lengthened after a fact check (Itogon 6 to 7 hours from Manila, Liwliwa 4 to 5, Baler 5 to 7, Osmeña Peak 3 to 4 from Cebu)."
+     },
+     {
+      "kind": "Removed",
+      "area": "Home",
+      "text": "\"The stay in short\" picture cards."
+     },
+     {
+      "kind": "Removed",
+      "area": "Locations",
+      "text": "\"The cabin\" block at the end of each location page (replaced by previous and next)."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a 360° view on the cabin pages, whole-photo framing with blurred edges, and a 4:3 cabin gallery."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Accessibility",
+      "text": "Hero text contrast (fade strengthened to 4.5:1 over the photo), a clear focus outline on the /locations filter, arrow keys on the gift amounts and group packages, and heading order on /locations and /the-cabin."
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "label": "Thursday 3 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Cabins",
+      "text": "Five cabin types, all on wheels, each with its own page and to-scale floor plan (/the-cabin/<type>)."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "Ten sites across Luzon, the Visayas and Mindanao on real maps (Leaflet, OpenStreetMap): the first site and nine planned areas, each with its own page and every detail filled with a sample."
+     },
+     {
+      "kind": "Added",
+      "area": "About",
+      "text": "A 30-image concept gallery with a setting filter and a full-screen viewer."
+     },
+     {
+      "kind": "Added",
+      "area": "Groups",
+      "text": "Clickable packages: choosing one switches guests per cabin, price per guest, minimum stay and the other rules."
+     },
+     {
+      "kind": "Added",
+      "area": "Site",
+      "text": "Copy protection on every page except form fields, the inquiry reference and contact details."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Large cards two to a row with bigger photos (number badges removed); a large map on each location page; Book only in the header."
+     },
+     {
+      "kind": "Removed",
+      "area": "The cabin",
+      "text": "The Rates section with the weekday offer, and the country-wide map on /locations; the jump links on Before you go."
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "label": "Wednesday 2 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Site",
+      "text": "First build of the site: home, the cabin, locations, location page, book, before you go, groups, about and host."
+     },
+     {
+      "kind": "Added",
+      "area": "Content",
+      "text": "The content model with realistic samples where the owner's facts are still open, and the Sample tags hidden on the site."
+     },
+     {
+      "kind": "Added",
+      "area": "Inquiries",
+      "text": "Working Book and Groups inquiries, saved by the site's own API with a reference for the guest."
+     },
+     {
+      "kind": "Added",
+      "area": "Brand",
+      "text": "The Sthenara logo and the concept images, including the towable cabin gallery."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Copy and accessibility",
+      "text": "A first copy and accessibility review applied across the pages."
+     }
+    ]
+   }
+  ]
+ },
  "compare": {
   "after_label": "Sthenara now",
   "potential_label": "Once the samples are confirmed",
@@ -2469,6 +2708,6 @@
    "14": "No phone layout. Weak spots in the set: Huttopia's phone header and Book scroll away; Unplugged overflowed sideways (511px of content in a 390px screen); Cielo Alto hides its book button on phones.",
    "15": "No story yet. The owner has not given the name's meaning or origin. Postcard Cabins tells no brand history; St. Regis uses a dated timeline (1830 to Today)."
   },
-  "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no site existed; it is also the live score until the build is deployed. \"Sthenara now\" is the 3 December build scored on confirmed facts only: that is the real score. The striped part of its bar is what the sample values on the site (rates, site, cabin spec, terms) would add once the owner confirms them; it is not a fact yet. Click a column heading to sort."
+  "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no site existed; it is also the live score until the build is deployed. \"Sthenara now\" is the build as of 4 December 2026 (re-checked after the 3 and 4 December changes; the score did not move on 4 December), scored on confirmed facts only: that is the real score. The striped part of its bar is what the sample values on the site (rates, site, cabin spec, terms) would add once the owner confirms them; it is not a fact yet. Click a column heading to sort."
  }
 }

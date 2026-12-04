@@ -156,6 +156,13 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
 .decisions .gov{font-size:14px;color:var(--muted)}
 .decisions .gov strong{display:inline;color:var(--ink)}
 .p-prop{background:color-mix(in oklab,var(--own) 14%,var(--surface));color:var(--ink)}
+.clog{display:flex;flex-direction:column;gap:28px}
+.clog h3{margin:0 0 10px;font-size:18px}
+.clog ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.clog li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.clog li .pill{justify-self:start}
+.clog .area{font-weight:600;margin-right:6px}
+.p-removed{background:var(--mid-bg);color:var(--mid)}
 .mx .ocol2{background:color-mix(in oklab,var(--own) 18%,var(--surface))}
 
 
@@ -176,6 +183,12 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
   <div class="callout" id="gaps"></div>
   <div class="box" id="rerate" hidden></div>
   <p id="strengths"></p>
+</section>
+
+<section id="changelog">
+  <h2>What changed, and when</h2>
+  <p id="changelogIntro"></p>
+  <div class="clog" id="changelogDays"></div>
 </section>
 
 <section id="scorecard">
@@ -313,6 +326,14 @@ html("runNote", R.meta.run_note);
   html("strengths", R.summary.strengths);
   const rr = R.summary.rerate;
   if (rr && rr.items && rr.items.length) { $("rerate").hidden = false; html("rerate", `<h3>${rr.title}</h3><ul>${li(rr.items)}</ul>`); }
+})();
+
+/* what changed, and when */
+(function () {
+  const C = R.changelog; if (!C || !C.days) { $("changelog").hidden = true; return; }
+  const pill = { Added: "p-good", Changed: "p-prop", Removed: "p-removed", Fixed: "p-good" };
+  html("changelogIntro", C.intro);
+  html("changelogDays", C.days.map(d => `<div><h3><time datetime="${d.date}">${d.label}</time> <span class="muted small">(${d.items.length} changes)</span></h3><ul>${d.items.map(i => `<li><span class="pill ${pill[i.kind] || "p-prop"}">${i.kind}</span><span><span class="area">${i.area}</span>${i.text}</span></li>`).join("")}</ul></div>`).join(""));
 })();
 
 /* scorecard */

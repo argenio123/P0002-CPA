@@ -3,7 +3,7 @@
   "slug": "sthenara",
   "project_root": "../../..",
   "built": "2026-12-01",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "read_order": [
     "04-the-sthenara-system.md",
     "01-brand-kit.md",
@@ -67,9 +67,39 @@
         "path": "soldoc/brand/assets/logo",
         "what": "PROPOSED logo set (SVG, icons, logo sheet), 2 Dec 2026",
         "status": "PROPOSED"
+      },
+      {
+        "path": "Sthenara_FE/public/images/concept/cabins",
+        "what": "Owner-supplied cabin type photos (four per type, 16:10) and the home hero panorama-cloud-ridge.webp; concept images, not real photography",
+        "status": "current, PROPOSED imagery"
+      },
+      {
+        "path": "Sthenara_FE/src/content/cabins.ts",
+        "what": "Five cabin types (samples, decision 4)",
+        "status": "PROPOSED samples"
+      },
+      {
+        "path": "Sthenara_FE/src/content/areas.ts",
+        "what": "Ten sites and trip times (samples, decisions 2 and 9)",
+        "status": "PROPOSED samples"
+      },
+      {
+        "path": "soldoc/benchmark/combined-report-data.json",
+        "what": "Combined benchmark and build report (scores 4 Dec 2026: confirmed 75/160, with samples 122/160, live 16), with the dated changelog (soldoc/benchmark/changelog.py)",
+        "status": "current",
+        "internal": true
       }
     ],
-    "superseded": [],
+    "superseded": [
+      {
+        "path": "soldoc/benchmark/report.html",
+        "replaced_by": "soldoc/benchmark/combined-report-data.json (one combined report, 4 Dec 2026)"
+      },
+      {
+        "path": "soldoc/benchmark/build-report.html",
+        "replaced_by": "soldoc/benchmark/combined-report-data.json (one combined report, 4 Dec 2026)"
+      }
+    ],
     "not_sources": [
       "soldoc/benchmark/research/_brief.md",
       "soldoc/brand/brand-brain/_writer-brief.md",
@@ -151,6 +181,13 @@
       "date": "2026-12-01",
       "rule": "Sthenara is in the Philippines. The reference brand is Postcard Cabins (never named in public).",
       "replaces": null,
+      "banned_phrases_added": []
+    },
+    {
+      "id": "R2b",
+      "date": "2026-12-03",
+      "rule": "Every cabin is on wheels and is towed to its site by truck (pickup or light truck), by a licensed hauler, never the guest.",
+      "replaces": "R2 (adds how the cabins move)",
       "banned_phrases_added": []
     }
   ],
