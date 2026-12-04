@@ -1,0 +1,449 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Site benchmark report. Rendered from one data object (REPORT) by build_report.py.
+   --own is the benchmarked site's colour; build_report.py overrides it from data.theme. */
+:root{
+  --bg:#f3f1ec; --surface:#fbfaf7; --ink:#22201c; --muted:#5f5a52; --line:#dcd7cd;
+  --own:#2c3a4a; --on-own:#eef2f6; --other:#b9c4c9; --heat:#35685b; --on-heat:#f4faf7;
+  --bad:#a8462f; --bad-bg:#f4dcd3; --mid:#8a6210; --mid-bg:#f3e6c6; --good:#2f6b4f; --good-bg:#d7eadf;
+  --none:#c4beb4;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", "Helvetica Neue", Arial, sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16171a; --surface:#1f2024; --ink:#ebe8e2; --muted:#aaa59c; --line:#34353a;
+  --own:#d7e0ea; --on-own:#1b2430; --other:#59666c; --heat:#8cc1b1; --on-heat:#11261f;
+  --bad:#f0a08a; --bad-bg:#4a2219; --mid:#e6c172; --mid-bg:#3e3114; --good:#9fd4b7; --good-bg:#1d3a2c;
+  --none:#55524c; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#16171a; --surface:#1f2024; --ink:#ebe8e2; --muted:#aaa59c; --line:#34353a;
+  --own:#d7e0ea; --on-own:#1b2430; --other:#59666c; --heat:#8cc1b1; --on-heat:#11261f;
+  --bad:#f0a08a; --bad-bg:#4a2219; --mid:#e6c172; --mid-bg:#3e3114; --good:#9fd4b7; --good-bg:#1d3a2c;
+  --none:#55524c; color-scheme:dark;
+}
+/*__THEME__*/
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 80px;display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1100px){.wrap{grid-template-columns:200px minmax(0,1fr)}}
+nav.toc{display:none}
+@media (min-width:1100px){nav.toc{display:block;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 24px);align-self:start;font-size:14px}}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);border-left-color:var(--own)}
+main{min-width:0;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--font-display);font-weight:560;text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15}
+h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:68ch}
+section{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
+[hidden]{display:none !important}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+code{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px;word-break:break-word}
+.tnum{font-variant-numeric:tabular-nums}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat .big{font-family:var(--font-display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.stat .big small{font-size:20px;color:var(--muted)}
+.callout{background:var(--own);color:var(--on-own);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.callout ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px}
+.bar .track{height:20px;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--other)}
+.bar.own .fill{background:var(--own)}
+.bar.own .name{font-weight:700}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.bar{grid-template-columns:104px minmax(0,1fr) 40px}}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap;background:var(--surface)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.heat td.s{text-align:center;font-variant-numeric:tabular-nums;font-weight:600;min-width:42px}
+.heat th.site{white-space:nowrap}
+.heat tr.own th,.heat tr.own td.tot{background:var(--own);color:var(--on-own)}
+.heat td.tot{font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.heat thead th.sortable{cursor:pointer}
+.heat thead th.sortable:hover,.heat thead th[aria-sort]{color:var(--ink)}
+.dimkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 20px;font-size:14px;color:var(--muted)}
+.mx td.c{text-align:center;width:46px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.d2{background:var(--good)}
+.d1{background:linear-gradient(90deg,var(--mid) 50%,transparent 50%);border:2px solid var(--mid)}
+.d0{border:2px solid var(--bad)}
+.dn{background:var(--none);width:6px;height:6px}
+.mx .ocol{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.dims{display:flex;flex-direction:column;gap:16px}
+.dim{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr;gap:14px}
+.dim header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.score{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums;font-size:15px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-mid{background:var(--mid-bg);color:var(--mid)}
+.p-good{background:var(--good-bg);color:var(--good)}
+.meter{position:relative;height:8px;background:var(--bg);border-radius:4px;border:1px solid var(--line)}
+.meter i{position:absolute;top:-1px;bottom:-1px;left:0;border-radius:4px;background:var(--own)}
+.meter b{position:absolute;top:-5px;width:2px;height:16px;background:var(--heat)}
+.meter-note{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dim ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.dim .now{color:var(--muted);font-size:15px;max-width:none}
+.dim .ref{font-size:13px;color:var(--muted)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.page{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.page h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.page h3 code{font-family:var(--font-body);font-size:14px}
+.page ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.tier{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
+.t1{background:var(--own);color:var(--on-own)}
+.t2{background:var(--other);color:var(--ink)}
+.t3{border:1px solid var(--line);color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--own);color:var(--on-own);border-color:var(--own)}
+.comps{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details summary{cursor:pointer;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-weight:700;width:14px;color:var(--muted)}
+details[open] summary::before{content:"–"}
+details summary h3{font-size:19px}
+details summary .tot{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+details .body{padding:0 20px 20px 50px;display:flex;flex-direction:column;gap:12px}
+details .body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+@media (max-width:560px){details .body{padding:0 16px 18px 16px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.box ul,.box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.decisions{list-style:none;padding:0 !important}
+.decisions li strong{display:block}
+tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
+:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+/* Sthenara additions (3 Dec 2026): before/after, statuses, proposals. No motion: the owner wants animation on the website only. */
+.ba{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-variant-numeric:tabular-nums}
+.ba .arrow{color:var(--muted)}
+.bar.before .fill{background:color-mix(in oklab,var(--own) 35%,var(--surface))}
+.bar.before .name{font-weight:600;color:var(--muted)}
+.heat tr.before th,.heat tr.before td.tot{background:color-mix(in oklab,var(--own) 30%,var(--surface));color:var(--ink)}
+.meter i.prev{background:color-mix(in oklab,var(--own) 30%,var(--surface));z-index:1}
+.meter i.conf{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--own) 35%,var(--surface)) 0 4px,var(--surface) 4px 7px)}
+.bar .track{position:relative}
+.bar .potential{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--own) 40%,var(--surface)) 0 5px,var(--surface) 5px 9px)}
+.bar .potval{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.legendline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 0}
+.swatch{display:inline-block;width:18px;height:10px;border-radius:2px;vertical-align:middle}
+.swatch.solid{background:var(--own)}
+.swatch.pale{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--own) 40%,var(--surface)) 0 5px,var(--surface) 5px 9px);border:1px solid var(--line)}
+.beforeafter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.beforeafter > div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.beforeafter .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.status{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.s-built{background:var(--good-bg);color:var(--good)}
+.s-todo{background:var(--mid-bg);color:var(--mid)}
+.decisions li{display:flex;flex-direction:column;gap:6px}
+.decisions .prop{border-left:3px solid var(--own);padding:6px 12px;background:color-mix(in oklab,var(--own) 6%,var(--surface));border-radius:0 6px 6px 0}
+.decisions .gov{font-size:14px;color:var(--muted)}
+.decisions .gov strong{display:inline;color:var(--ink)}
+.p-prop{background:color-mix(in oklab,var(--own) 14%,var(--surface));color:var(--ink)}
+.mx .ocol2{background:color-mix(in oklab,var(--own) 18%,var(--surface))}
+
+
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents" id="toc"></nav>
+<main>
+<header style="display:flex;flex-direction:column;gap:16px">
+  <h1 id="title"></h1>
+  <p class="lede" id="lede"></p>
+  <p class="small muted" id="runNote"></p>
+</header>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="summary" id="summaryStats"></div>
+  <div class="callout" id="gaps"></div>
+  <div class="box" id="rerate" hidden></div>
+  <p id="strengths"></p>
+</section>
+
+<section id="scorecard">
+  <h2>Scorecard</h2>
+  <p id="scoreIntro"></p>
+  <div class="bars" id="bars" aria-label="Total scores"></div>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+  <div class="dimkey" id="dimkey"></div>
+</section>
+
+<section id="improve">
+  <h2 id="improveTitle"></h2>
+  <p id="improveIntro"></p>
+  <div class="dims" id="dims"></div>
+</section>
+
+<section id="pages">
+  <h2 id="pagesTitle">Pages we need that we do not have</h2>
+  <p id="pagesIntro"></p>
+  <div class="filters" role="group" aria-label="Filter by priority">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="built" aria-pressed="false">Built</button>
+    <button type="button" data-f="todo" aria-pressed="false">Still to build</button>
+    <button type="button" data-f="1" aria-pressed="false">Build first</button>
+    <button type="button" data-f="2" aria-pressed="false">Build next</button>
+    <button type="button" data-f="3" aria-pressed="false">Later</button>
+  </div>
+  <div class="pages" id="pageList"></div>
+</section>
+
+<section id="info">
+  <h2>Information we need to show</h2>
+  <p id="infoIntro"></p>
+  <div class="legend">
+    <span><i class="dot d2"></i>Shown clearly</span>
+    <span><i class="dot d1"></i>Partly shown</span>
+    <span><i class="dot d0"></i>Missing</span>
+    <span><i class="dot dn"></i>Not checked</span>
+  </div>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+</section>
+
+<section id="reference">
+  <h2 id="refTitle"></h2>
+  <p id="refIntro"></p>
+  <div class="two">
+    <div class="box"><h3>What makes it work</h3><ul id="refStrong"></ul></div>
+    <div class="box"><h3 id="refWeakTitle"></h3><ul id="refWeak"></ul></div>
+  </div>
+  <div class="box"><h3 id="refCopyTitle"></h3><ol id="refCopy"></ol></div>
+</section>
+
+<section id="competitors">
+  <h2>Each competitor</h2>
+  <p id="compsIntro">Open a site to see what it is, what it does best, and what to copy from it.</p>
+  <div class="comps" id="comps"></div>
+</section>
+
+<section id="market" hidden>
+  <h2 id="marketTitle"></h2>
+  <p id="marketIntro"></p>
+  <div class="scroll" id="marketTableWrap"><table id="marketTable"></table></div>
+  <div class="two" id="marketLists"></div>
+</section>
+
+<section id="fixes">
+  <h2>Fixes on the current site</h2>
+  <p id="fixesIntro"></p>
+  <div class="scroll"><table id="fixTable"></table></div>
+</section>
+
+<section id="seo">
+  <h2>Search basics</h2>
+  <p id="seoIntro"></p>
+  <div class="scroll"><table id="seoTable"></table></div>
+  <p class="small muted" id="seoNote"></p>
+</section>
+
+<section id="decisions">
+  <h2>Owner decisions</h2>
+  <p id="decIntro"></p>
+  <ul class="box decisions" id="decisionList"></ul>
+</section>
+
+<section id="method">
+  <h2>How this was scored</h2>
+  <div class="box"><ul id="methodList"></ul></div>
+</section>
+</main>
+</div>
+
+<script>
+const REPORT = /*__DATA__*/null;
+const R = REPORT, $ = id => document.getElementById(id);
+const DIMS = R.dimensions, SITES = R.sites, OWN = SITES[0], MAX = DIMS.length * 10;
+const tot = s => s.scores.reduce((a, b) => a + b, 0);
+const CMP = R.compare || null;  /* before/after rows for the own site (not competitors) */
+const AFTER = CMP ? { name: CMP.after_label, scores: CMP.confirmed, pot: CMP.after, after: true } : null;  /* facts only */
+const POT = CMP ? { name: CMP.potential_label, scores: CMP.after } : null;  /* if every sample is confirmed */
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
+const li = a => (a || []).map(x => `<li>${x}</li>`).join("");
+const html = (id, v) => { if ($(id)) $(id).innerHTML = v || ""; };
+
+/* header */
+html("title", R.meta.title);
+html("lede", R.meta.lede);
+html("runNote", R.meta.run_note);
+
+/* summary */
+(function () {
+  const others = SITES.slice(1);
+  const ranked = [...SITES].sort((a, b) => tot(b) - tot(a));
+  const rank = ranked.indexOf(OWN) + 1;
+  const best = others.reduce((a, b) => (tot(a) >= tot(b) ? a : b));
+  const avg = Math.round(others.reduce((a, b) => a + tot(b), 0) / others.length);
+  const low = DIMS.filter((d, i) => OWN.scores[i] <= 2).map(d => d.name);
+  if (CMP) {
+    const rNow = [...others, AFTER].sort((a, b) => tot(b) - tot(a)).indexOf(AFTER) + 1;
+    const rPot = [...others, POT].sort((a, b) => tot(b) - tot(a)).indexOf(POT) + 1;
+    html("summaryStats", `
+   <div class="stat"><span class="muted small">${OWN.name}</span><span class="big">${tot(OWN)}<small> / ${MAX}</small></span><span class="small muted">${CMP.before_note}</span></div>
+   <div class="stat"><span class="muted small">${AFTER.name}</span><span class="big">${tot(AFTER)}<small> / ${MAX}</small></span><span class="small muted">${ord(rNow)} of ${others.length + 1}. Confirmed facts only: the real score</span></div>
+   <div class="stat"><span class="muted small">${POT.name}</span><span class="big">${tot(POT)}<small> / ${MAX}</small></span><span class="small muted">Would rank ${ord(rPot)} of ${others.length + 1}. Not a fact yet</span></div>
+   <div class="stat"><span class="muted small">${best.name}, best of the others</span><span class="big">${tot(best)}<small> / ${MAX}</small></span><span class="small muted">Competitor average ${avg}</span></div>`);
+  } else {
+  html("summaryStats", `
+   <div class="stat"><span class="muted small">${OWN.name} total</span><span class="big">${tot(OWN)}<small> / ${MAX}</small></span><span class="small muted">Rank ${rank} of ${SITES.length}</span></div>
+   <div class="stat"><span class="muted small">${best.name} total</span><span class="big">${tot(best)}<small> / ${MAX}</small></span><span class="small muted">Best in the set</span></div>
+   <div class="stat"><span class="muted small">Competitor average</span><span class="big">${avg}<small> / ${MAX}</small></span><span class="small muted">${others.length} sites</span></div>
+   <div class="stat"><span class="muted small">Dimensions where ${OWN.name} scores 2 or less</span><span class="big">${low.length}<small> of ${DIMS.length}</small></span><span class="small muted">${low.join(", ") || "None"}</span></div>`);
+  }
+  const g = R.summary.gaps || [];
+  const word = ["", "one", "two", "three", "four", "five", "six"][g.length] || g.length;
+  html("gaps", `<h3 style="color:inherit">The ${g.length === 1 ? "gap" : word + " gaps"} that cost us the most</h3><ol>${g.map(x => `<li><strong>${x.title}</strong> ${x.text}</li>`).join("")}</ol>`);
+  html("strengths", R.summary.strengths);
+  const rr = R.summary.rerate;
+  if (rr && rr.items && rr.items.length) { $("rerate").hidden = false; html("rerate", `<h3>${rr.title}</h3><ul>${li(rr.items)}</ul>`); }
+})();
+
+/* scorecard */
+html("scoreIntro", CMP ? CMP.intro : `${SITES.length} sites, ${DIMS.length} dimensions, each scored from 1 to 10 (${MAX} possible). Click a column heading to sort; hover a number to see the dimension.`);
+const ROWS = CMP ? [...SITES, AFTER] : [...SITES];
+ROWS.slice().sort((a, b) => tot(b) - tot(a)).forEach(s => {
+  const cls = s === OWN ? (CMP ? "own before" : "own") : s.after ? "own" : "";
+  const w = (tot(s) / MAX * 100).toFixed(1);
+  const pot = s.after ? `<span class="potential" style="left:${w}%;width:${((tot(POT) - tot(s)) / MAX * 100).toFixed(1)}%" title="${tot(POT)} once the samples are confirmed"></span>` : "";
+  const val = s.after ? `${tot(s)}<span class="potval">&rarr; ${tot(POT)}</span>` : tot(s);
+  $("bars").insertAdjacentHTML("beforeend", `<div class="bar ${cls}"><span class="name">${s.name}</span><span class="track"><span class="fill" style="width:${w}%"></span>${pot}</span><span class="val">${val}</span></div>`);
+});
+if (CMP) $("bars").insertAdjacentHTML("beforeend", `<p class="small muted legendline"><span class="swatch solid"></span>${AFTER.name}: confirmed facts only <span class="swatch pale"></span>Extra points once the sample values are confirmed (${tot(POT)} in all)</p>`);
+let sortCol = -1, sortDir = -1;
+function cellStyle(v) { const pct = Math.round(8 + v * 9); return `background:color-mix(in oklab,var(--heat) ${pct}%,var(--surface));color:${v >= 7 ? "var(--on-heat)" : "var(--ink)"}`; }
+function renderHeat() {
+  const t = $("heat");
+  const aria = c => sortCol === c ? `aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : "";
+  const head = `<thead><tr><th class="site">Site</th>${DIMS.map((d, i) => `<th class="sortable" data-c="${i}" title="${d.name}" ${aria(i)}>${i + 1}</th>`).join("")}<th class="sortable" data-c="99" ${aria(99)}>Total</th></tr></thead>`;
+  let rows = [...ROWS];
+  if (sortCol >= 0) rows.sort((a, b) => sortDir * ((sortCol === 99 ? tot(a) : a.scores[sortCol]) - (sortCol === 99 ? tot(b) : b.scores[sortCol])));
+  const best = DIMS.map((d, i) => Math.max(...SITES.slice(1).map(s => s.scores[i])));
+  const body = rows.map(s => `<tr class="${s === OWN ? (CMP ? "before" : "own") : s.after ? "own" : ""}"><th class="site">${s.name}</th>${s.scores.map((v, i) => `<td class="s" title="${DIMS[i].name}" style="${cellStyle(v)}">${v}</td>`).join("")}<td class="tot">${tot(s)}</td></tr>`).join("");
+  const REF = CMP ? AFTER : OWN;
+  const gap = `<tr><th class="site">${CMP ? "Sthenara now: gap to the best other site" : OWN.name + " gap to best"}</th>${best.map((b, i) => { const g = REF.scores[i] - b; return `<td class="s" style="color:${g <= -5 ? "var(--bad)" : g <= -2 ? "var(--mid)" : "var(--good)"}">${g}</td>`; }).join("")}<td class="tot">${tot(REF) - best.reduce((a, b) => a + b, 0)}</td></tr>`;
+  t.innerHTML = head + `<tbody>${body}${gap}</tbody>`;
+  t.querySelectorAll("th.sortable").forEach(th => {
+    th.tabIndex = 0;
+    const go = () => { const c = +th.dataset.c; if (sortCol === c) sortDir *= -1; else { sortCol = c; sortDir = -1; } renderHeat(); };
+    th.onclick = go; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+renderHeat();
+html("dimkey", DIMS.map((d, i) => `<span><strong style="color:var(--ink)">${i + 1}</strong> ${d.name}: ${d.desc}</span>`).join(""));
+
+/* improvement cards */
+html("improveTitle", CMP ? `Where ${OWN.name.replace(/ before$/, "")} improves: before and after` : `Where ${OWN.name} improves, dimension by dimension`);
+html("improveIntro", R.improve_intro || "Each card shows our score, the best competitor score, and the specific changes that would close the gap. The target assumes every change on the card is made.");
+(R.improve || []).forEach(c => {
+  const v = OWN.scores[c.d], best = Math.max(...SITES.slice(1).map(s => s.scores[c.d]));
+  if (CMP) {
+    const a = AFTER.scores[c.d], k = POT.scores[c.d];
+    const cls = a <= 3 ? "p-bad" : a <= 6 ? "p-mid" : "p-good";
+    const was = (CMP.before_now || {})[c.d] || "";
+    $("dims").insertAdjacentHTML("beforeend", `<article class="dim">
+    <header><h3>${c.d + 1}. ${DIMS[c.d].name}</h3><span class="score ba"><span class="pill p-bad">Before ${v}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="pill ${cls}">Now ${a}</span><span class="muted">${k > a ? k + " once samples are confirmed" : "no samples"}</span><span class="muted">best ${best}</span><span class="muted">target ${c.target}</span></span></header>
+    <div><div class="meter" aria-hidden="true"><i class="conf" style="width:${k * 10}%"></i><i style="width:${a * 10}%;z-index:1"></i><i class="prev" style="width:${v * 10}%;z-index:2"></i><b style="left:calc(${best * 10}% - 1px)"></b></div><div class="meter-note"><span>Before ${v} &middot; now ${a} (facts) &middot; ${k} with samples, of 10</span><span>Best other site ${best}</span></div></div>
+    <div class="beforeafter"><div><span class="lab">Before (1 Dec)</span><span class="small">${was}</span></div><div><span class="lab">Now (3 Dec build)</span><span class="small">${c.now}</span></div></div>
+    <details><summary><h3 style="font-size:16px">Actions: ${(c.acts || []).filter(x => /Done \d/.test(x)).length} done, ${(c.acts || []).filter(x => !/Done \d/.test(x)).length} still to do</h3></summary><div class="body"><ul>${li(c.acts)}</ul></div></details>
+    <p class="ref">Best on this dimension: ${c.ref}</p></article>`);
+    return;
+  }
+  const cls = v <= 3 ? "p-bad" : v <= 6 ? "p-mid" : "p-good";
+  $("dims").insertAdjacentHTML("beforeend", `<article class="dim">
+    <header><h3>${c.d + 1}. ${DIMS[c.d].name}</h3><span class="score"><span class="pill ${cls}">${OWN.name} ${v}</span><span class="muted">best ${best}</span><span class="muted">target ${c.target}</span></span></header>
+    <div><div class="meter" aria-hidden="true"><i style="width:${v * 10}%"></i><b style="left:calc(${best * 10}% - 1px)"></b></div><div class="meter-note"><span>${OWN.name} ${v} of 10</span><span>Best competitor ${best}</span></div></div>
+    <p class="now">${c.now}</p><ul>${li(c.acts)}</ul><p class="ref">Best on this dimension: ${c.ref}</p></article>`);
+});
+
+/* pages */
+html("pagesIntro", R.pages && R.pages.intro);
+if (R.pages && R.pages.title) html("pagesTitle", R.pages.title);
+function renderPages(f) {
+  const lab = { 1: "Build first", 2: "Build next", 3: "Later" };
+  const keep = p => f === "all" || String(p.tier) === f || (f === "built" && p.built) || (f === "todo" && !p.built);
+  html("pageList", (R.pages ? R.pages.items : []).filter(keep).map(p => `<article class="page"><h3>${p.name} <code>${p.path}</code></h3><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="tier t${p.tier}">${lab[p.tier]}</span>${p.status ? `<span class="status ${p.built ? "s-built" : "s-todo"}">${p.status}</span>` : ""}</span><p class="small muted">${p.why}</p><ul>${li(p.has)}</ul><p class="small muted">Reference: ${p.refs}</p></article>`).join(""));
+}
+renderPages("all");
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderPages(b.dataset.f); }));
+
+/* information matrix */
+(function () {
+  const I = R.info; if (!I) { $("info").hidden = true; return; }
+  html("infoIntro", I.intro || `Each row is one piece of information a buyer looks for. Each column shows whether that site gives it. The ${OWN.name} column is shaded.`);
+  const sym = v => v === null ? '<i class="dot dn" title="Not checked"></i>' : `<i class="dot d${v}" title="${["Missing", "Partly shown", "Shown clearly"][v]}"></i>`;
+  const own = I.own_cols || 1;
+  const oc = i => i < own ? (i === own - 1 && own > 1 ? "ocol2" : "ocol") : "";
+  const mark = (r, i, v) => (I.sample_rows || []).includes(r) && i === own - 1 && v ? '<sup class="muted" title="Shown with a sample value">s</sup>' : "";
+  $("mx").innerHTML = `<thead><tr><th>Information</th>${I.columns.map((c, i) => `<th class="${oc(i)}" style="text-align:center">${c}</th>`).join("")}</tr></thead><tbody>${I.rows.map((r, ri) => `<tr><td>${r[0]}</td>${r[1].map((v, i) => `<td class="c ${oc(i)}">${sym(v)}${mark(ri + 1, i, v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+})();
+
+/* reference site */
+(function () {
+  const F = R.reference; if (!F) { $("reference").hidden = true; return; }
+  const s = SITES.find(x => x.k === F.k) || { name: F.k };
+  html("refTitle", `${s.name} in detail`);
+  html("refIntro", F.intro);
+  html("refStrong", li(F.strengths));
+  html("refWeakTitle", `Where ${s.name} is weak, and ${OWN.name} can beat it`);
+  html("refWeak", li(F.weaknesses));
+  html("refCopyTitle", `The ${(F.copy || []).length} things to copy from ${s.name}`);
+  html("refCopy", li(F.copy));
+})();
+
+/* competitor cards */
+(R.competitors || []).forEach(c => {
+  const s = SITES.find(x => x.k === c.k); if (!s) return;
+  $("comps").insertAdjacentHTML("beforeend", `<details id="c-${c.k}"><summary><h3>${s.name}</h3><span class="muted small">${s.url}</span><span class="tot">${tot(s)} / ${MAX}</span></summary><div class="body"><p>${c.what}</p><div><strong>Best at</strong><ul>${li(c.best)}</ul></div><div><strong>Copy for ${OWN.name}</strong><ul>${li(c.copy)}</ul></div></div></details>`);
+});
+
+/* local market (optional) */
+(function () {
+  const M = R.market; if (!M) return;
+  $("market").hidden = false;
+  html("marketTitle", M.title); html("marketIntro", M.intro);
+  if (M.table) {
+    $("marketTable").innerHTML = `<thead><tr>${M.table.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${M.table.rows.map((r, i) => `<tr class="${i === M.table.own_row ? "ownrow" : ""}">${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  } else $("marketTableWrap").hidden = true;
+  html("marketLists", (M.lists || []).map(l => `<div class="box"><h3>${l.title}</h3>${l.intro ? `<p>${l.intro}</p>` : ""}<ul>${li(l.items)}</ul></div>`).join(""));
+})();
+
+/* fixes */
+html("fixesIntro", R.fixes_intro || "Problems on the site as it is today, found in the code and on the live site. Each row says where the problem is and how to fix it.");
+$("fixTable").innerHTML = `<thead><tr><th>Priority</th><th>Problem</th><th>Where</th><th>Fix</th></tr></thead><tbody>${(R.fixes || []).map(f => `<tr><td><span class="pill ${f.priority === "High" ? "p-bad" : f.priority === "Medium" ? "p-mid" : "p-good"}">${f.priority}</span></td><td>${f.status ? `<strong>${f.status}:</strong> ` : ""}${f.problem}</td><td><code>${f.where}</code></td><td>${f.fix}</td></tr>`).join("")}</tbody>`;
+
+/* search basics */
+(function () {
+  const S = R.seo; if (!S) { $("seo").hidden = true; return; }
+  html("seoIntro", S.intro); html("seoNote", S.note);
+  const cols = ["site", "status", "description", "canonical", "share_image", "h1", "structured_data", "sitemap"];
+  const head = ["Site", "Status", "Description", "Canonical", "Share image", "Main headings", "Structured data", "Sitemap pages"];
+  $("seoTable").innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${S.rows.map((r, i) => `<tr class="${i === 0 ? "ownrow" : ""}">${cols.map(c => `<td>${r[c] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody>`;
+})();
+
+/* decisions */
+html("decIntro", R.decisions_intro || "Facts only the owner can give. Open items block the scores that depend on them.");
+html("decisionList", (R.decisions || []).map(d => `<li><strong>${d.topic} <span class="pill ${d.status === "Open" ? "p-mid" : "p-good"}">${d.status}</span>${d.proposal ? ' <span class="pill p-prop">Proposed for now</span>' : ""}</strong><span class="muted">${d.note}</span>${d.proposal ? `<div class="prop"><strong>Proposed for now:</strong> ${d.proposal}</div>` : ""}${d.gov ? `<span class="gov"><strong>Government rule:</strong> ${d.gov}</span>` : ""}</li>`).join(""));
+
+/* method */
+html("methodList", li(R.method));
+
+/* contents rail: only sections that are showing */
+html("toc", [...document.querySelectorAll("main > section")].filter(s => !s.hidden).map(s => `<a href="#${s.id}">${s.querySelector("h2").textContent}</a>`).join(""));
+</script>

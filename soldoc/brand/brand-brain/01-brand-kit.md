@@ -43,6 +43,16 @@ Suggested files (**none exist yet**; to be drawn and placed here):
 
 **Logo set created 2026-12-02 (PROPOSED, owner to approve).** Hand-built SVGs of the "roofline and sun" mark, the Newsreader SemiBold wordmark (outlined, no fonts needed), horizontal and stacked lockups in Basalt and Shell, a 16 px favicon and a 180 px app icon, all in `soldoc/brand/assets/logo/`, with a logo sheet (`soldoc/brand/assets/logo/logo-sheet.png`: sizes, clear space = sun diameter, minimum 110 px lockup / 24 px mark, three misuse examples). The website uses them: `Sthenara_FE/public/brand/`, `Sthenara_FE/src/app/icon.svg`, `Sthenara_FE/src/components/brand/Logo.tsx` (lockup in the desktop header and footer, mark alone in the phone header). Using it on the site is not approval.
 
+**Redesign 2026-12-03: "hotel crest" (PROPOSED, owner to approve).** The owner asked for a logo "more designed and more like in the hotel management", in line with the top-20 benchmark brands [OWNER, 3 Dec 2026, in chat]. That request overrides the earlier rule above that the wordmark stays out of all caps. The new set replaces the roofline-and-sun mark in every file named above, under the same names, plus `sthenara-lockup-stacked-reversed.svg`:
+- **Crest**: a gable-roofed frame (the cabin) drawn as a double engraved line (heavy outer line, hairline inside), with a hairline across the eaves like a pediment. Inside the walls, a rising sun with seven rays stands on the horizon above three shortening lines of water or rice terraces. The crest holds no letter: an S monogram was tried and dropped the same day because it repeated the S of the wordmark beside it (owner, 3 Dec).
+- **Wordmark**: STHENARA in Cormorant Garamond SemiBold capitals, tracked 0.16-0.18 em, outlined (no font needed).
+- **Descriptor** (stacked lockup only): CABIN STAYS · PHILIPPINES in Figtree SemiBold capitals between two hairlines.
+- **Colourways**: Basalt on Shell; Shell on Basalt with a Mango sun. The favicon and app icon are a Basalt tile with a Shell crest and a Mango half sun on the horizon lines, without rays or hairline.
+- **Where it is used**: horizontal lockup in the desktop header (40 px tall), crest alone in the phone header, stacked lockup in the footer and on the share image (`Sthenara_FE/src/app/opengraph-image.tsx`).
+- **How it is made**: `soldoc/brand/assets/logo/make_logo.py` rebuilds every SVG from the two open-licence fonts. It stays clear of the benchmark marks listed at the top of this file: no star-like mark, and the capitals are wide classical Garamond letters, not the tall condensed serif Trailborn uses.
+
+**Change 2026-12-03 (owner): crest removed from the site's logos.** The header shows the STHENARA wordmark alone; the footer and the share image show the wordmark over "CABIN STAYS · PHILIPPINES" between hairlines. The crest files (`sthenara-mark*.svg`) remain only for the browser-tab icon and app icon, pending the owner's choice. `make_logo.py` builds the new set.
+
 Misuse: don't stretch, rotate, outline, add shadows or gradients; don't recolour outside the colourways above; don't put the logo on a busy photo without a Basalt scrim; don't add a tow hitch, trailer or tyre tread to the mark; don't pair it with any supplier's or benchmark brand's logo.
 
 ## 2. Colour palette (PROPOSED)

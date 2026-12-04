@@ -505,6 +505,14 @@ data = {
     "method": method,
 }
 
+# 3 December 2026: bring the report up to the built site (see update_2026_12_03.py).
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("update_2026_12_03", HERE / "update_2026_12_03.py")
+_upd = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_upd)
+data = _upd.apply_update(data, HERE)
+
 (HERE / "report-data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"sites scored: {len(sites)}  unscored with notes: {unscored}")
 print("ranking:", [(s["name"], sum(s["scores"])) for s in sorted(sites, key=lambda s: -sum(s["scores"]))])
