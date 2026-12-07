@@ -151,7 +151,7 @@ The draft website shows realistic **sample** values, each tagged "Sample" (owner
 ### Proof we don't have yet: do not claim
 
 - **Guest reviews (2026-12-04):** none. The 30 reviews on the site are examples tagged "Example"; they are not proof and must never be quoted. Trust and proof scores 2/10 until real guests review.
-- **Benchmark position (4 Dec 2026, internal only):** 75/160 on confirmed facts (17th of 20 sites), 122/160 if every sample were confirmed; live 16 (not deployed). Never print a ranking or a competitor name.
+- **Benchmark position (internal only):** since 7 Dec 2026 the owner scores the website as built, with nothing that depends on people: **122/160, 1st of 20** (best other site 115; 1 Dec, before the website, 16). Never print a ranking or a competitor name.
 
 | Item | Status |
 |---|---|

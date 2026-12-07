@@ -54,7 +54,7 @@ If a fact is not in the files, ask me instead of guessing.
 | Concept image map and alt text | `Sthenara_FE/src/content/images.ts` | PROPOSED, not live: which image fills which slot, with alt text |
 | Cabin type photos (owner-supplied, 4 Dec 2026) | `Sthenara_FE/public/images/concept/cabins` | Concept images, not real photography: four 16:10 photos per cabin type (Gable, Panorama, Barrel, Loft, Basalt) and the home hero `panorama-cloud-ridge.webp`. Masters in `source-png/` (see open item 32) |
 | Cabin types and sites (samples) | `Sthenara_FE/src/content/cabins.ts`, `Sthenara_FE/src/content/areas.ts` | PROPOSED samples (decisions 2 and 4): five cabin types, ten sites (one open sample site, nine planned areas). Not owner facts |
-| Combined benchmark and build report | `soldoc/benchmark/combined-report-data.json` (built by `soldoc/benchmark/build_all.sh`; dated list of changes in `soldoc/benchmark/changelog.py`) | current, internal. Scores 4 Dec 2026: confirmed facts 75/160 (17th of 20), with samples 122/160, target 130/160; live 16 (not deployed) |
+| Combined benchmark and build report | `soldoc/benchmark/combined-report-data.json` (built by `soldoc/benchmark/build_all.sh`; dated list of changes in `soldoc/benchmark/changelog.py`) | current, internal. Scored on the website as built (owner, 7 Dec 2026): 122/160, 1st of 20 |
 | Philippine law used on the site (4 Dec 2026) | Data Privacy Act RA 10173; senior citizen and PWD discount RA 9994 and RA 10754; Gift Check Act RA 10962 | current as legal rules (checked with the AI council, 4 Dec); confirm the wording with a lawyer before launch |
 
 Authorities: **identity**: none yet (01 is PROPOSED; the site applies it, which is not approval). **claims**: the owner's answers, plus the spec's "Owner decisions" table for the website. **plan** and **calendar**: none yet.
@@ -106,6 +106,7 @@ From the owner's instructions while the site was built. They are about the websi
 | 4 Dec | Headline tone | "Built on wheels. Not on the land." was too aggressive; replaced by "A cabin on wheels, set where the view is." | 02 §1, §7 |
 | 4 Dec | Imagery | Use the owner's cabin photos (`Sthenara_FE/public/images/concept/cabins`); hero is the Panorama on a ridge above the clouds. Rejected: a 360° view, whole-photo framing with blurred edges, a 4:3 cabin gallery | 01 §5 |
 | 4 Dec | Reports | One combined report ("Sthenara Site Benchmark and Build") with a dated list of every change | Source register |
+| 7 Dec | Scorecard | Score the website as built (pages, layout, images, booking flow, speed): 122/160, 1st of 20. Leave out anything that needs people: owner answers, real photos, videos, real reviews, DOT accreditation, legal review of the privacy policy and terms | 03 §7; 04 §8; benchmark report; governor briefing |
 
 ## Open items to confirm
 
@@ -143,7 +144,7 @@ Numbered and dated 2026-12-01; items 16-21 added 2026-12-02 from gaps the websit
 29. **Gift card amounts** (2026-12-04): the four amounts follow the sample rates (decision 5); the no-expiry term is the law (RA 10962). Files: `Sthenara_FE/src/content/gift.ts`.
 30. **Statement and headlines** (2026-12-04): approve "A new way to stay in cabins on wheels across the Philippines" and "A cabin on wheels, set where the view is." (PROPOSED). File: 02 §7.
 31. **Real site list** (2026-12-04): the nine planned areas and all trip times are samples; replace with the real sites before launch. Files: `Sthenara_FE/src/content/areas.ts`; 04 §8.
-32. **Master images in the public folder** (2026-12-04): about 60 MB of PNG masters sit in `Sthenara_FE/public/images/concept/cabins/source-png` and would ship; move them out of `public/` before launch. File: 01 §5.
+32. **Resolved 2026-12-07 — master images moved out of the public folder** (to `Sthenara_FE/design-source/cabins/source-png`). Original item (2026-12-04): about 60 MB of PNG masters sit in `Sthenara_FE/design-source/cabins/source-png` and would ship; move them out of `public/` before launch. File: 01 §5.
 
 26. **Samples look like facts on the website** (2026-12-02): the owner hid the "Sample" chips. Every sample value (rate, site, drive time, contacts, terms) must be replaced with a real fact before launch, and robots.txt must stay on "Disallow" until then. Files: 02 §6 rule 12; `Sthenara_FE/src/content/site.ts`.
 
@@ -161,3 +162,4 @@ Numbered and dated 2026-12-01; items 16-21 added 2026-12-02 from gaps the websit
 - 2026-12-02 Owner decision: "Sample" chips hidden on the website; samples remain examples, not facts (open item 26) (Update).
 - 2026-12-03 Website round: five cabin types on wheels with pages and floor plans, ten sample sites on real maps, a 30-image concept gallery, copy protection; crest removed from the logo (item 24); item 25 resolved (towable everywhere); `brain.json` R2b (towed by truck) (Update).
 - 2026-12-04 Update: owner decisions of 3-4 Dec recorded; source register adds the cabin type photos, cabin and site samples, the combined benchmark report and the Philippine laws used on the site, and marks the two separate reports superseded; 01 adds Cormorant Garamond (display, lining figures), the cabin photo set, rejected image treatments and the size guide; 02 adds the calm-headline rule and truth rule 13 (example reviews); 03 and 04 note the cabin types, ten sample sites, legal lines and the 4 Dec scores (confirmed 75/160, with samples 122/160, live 16); open items 27-32 added; mind map and PDF rebuilt (Update).
+- 2026-12-07 Update: owner decision to score the website as built, with nothing that depends on people (122/160, 1st of 20); 03 §7, 04 §8, the source register and the mind map updated; governor briefing `soldoc/Sthenara-Governor-Briefing-7Dec.pdf`; PDF rebuilt (Update).

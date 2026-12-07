@@ -187,6 +187,12 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
   <p id="strengths"></p>
 </section>
 
+<section id="designtasks" hidden>
+  <h2>Design tasks from the top 20, 22 onward</h2>
+  <p id="dtIntro"></p>
+  <div class="scroll"><table id="dtTable"></table></div>
+</section>
+
 <section id="changelog">
   <h2>What changed, and when</h2>
   <p id="changelogIntro"></p>
@@ -290,6 +296,9 @@ const tot = s => s.scores.reduce((a, b) => a + b, 0);
 const CMP = R.compare || null;  /* before/after rows for the own site (not competitors) */
 const AFTER = CMP ? { name: CMP.after_label, scores: CMP.confirmed, pot: CMP.after, after: true } : null;  /* facts only */
 const POT = CMP ? { name: CMP.potential_label, scores: CMP.after } : null;  /* if every sample is confirmed */
+/* Website mode (owner, 7 Dec 2026): one Sthenara score, the website as built (pages, layout, images, booking,
+   speed), with nothing that depends on people (owner answers, real photos, videos, guest reviews). */
+const WEB = !!(CMP && CMP.mode === "website");
 const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
 const li = a => (a || []).map(x => `<li>${x}</li>`).join("");
 const html = (id, v) => { if ($(id)) $(id).innerHTML = v || ""; };
@@ -307,7 +316,15 @@ html("runNote", R.meta.run_note);
   const best = others.reduce((a, b) => (tot(a) >= tot(b) ? a : b));
   const avg = Math.round(others.reduce((a, b) => a + tot(b), 0) / others.length);
   const low = DIMS.filter((d, i) => OWN.scores[i] <= 2).map(d => d.name);
-  if (CMP) {
+  if (WEB) {
+    const rNow = [...others, AFTER].sort((a, b) => tot(b) - tot(a)).indexOf(AFTER) + 1;
+    const lead = DIMS.filter((d, i) => AFTER.scores[i] >= Math.max(...others.map(o => o.scores[i]))).length;
+    html("summaryStats", `
+   <div class="stat"><span class="muted small">${OWN.name}</span><span class="big">${tot(OWN)}<small> / ${MAX}</small></span><span class="small muted">${CMP.before_note}</span></div>
+   <div class="stat"><span class="muted small">${AFTER.name}</span><span class="big">${tot(AFTER)}<small> / ${MAX}</small></span><span class="small muted">${ord(rNow)} of ${others.length + 1}. The website as built</span></div>
+   <div class="stat"><span class="muted small">${best.name}, best of the others</span><span class="big">${tot(best)}<small> / ${MAX}</small></span><span class="small muted">Competitor average ${avg}</span></div>
+   <div class="stat"><span class="muted small">Areas level with or ahead of the best site</span><span class="big">${lead}<small> of ${DIMS.length}</small></span><span class="small muted">Website only</span></div>`);
+  } else if (CMP) {
     const rNow = [...others, AFTER].sort((a, b) => tot(b) - tot(a)).indexOf(AFTER) + 1;
     const rPot = [...others, POT].sort((a, b) => tot(b) - tot(a)).indexOf(POT) + 1;
     html("summaryStats", `
@@ -344,11 +361,12 @@ const ROWS = CMP ? [...SITES, AFTER] : [...SITES];
 ROWS.slice().sort((a, b) => tot(b) - tot(a)).forEach(s => {
   const cls = s === OWN ? (CMP ? "own before" : "own") : s.after ? "own" : "";
   const w = (tot(s) / MAX * 100).toFixed(1);
-  const pot = s.after ? `<span class="potential" style="left:${w}%;width:${((tot(POT) - tot(s)) / MAX * 100).toFixed(1)}%" title="${tot(POT)} once the samples are confirmed"></span>` : "";
-  const val = s.after ? `${tot(s)}<span class="potval">&rarr; ${tot(POT)}</span>` : tot(s);
+  const pot = s.after && !WEB ? `<span class="potential" style="left:${w}%;width:${((tot(POT) - tot(s)) / MAX * 100).toFixed(1)}%" title="${tot(POT)} once the samples are confirmed"></span>` : "";
+  const val = s.after && !WEB ? `${tot(s)}<span class="potval">&rarr; ${tot(POT)}</span>` : tot(s);
   $("bars").insertAdjacentHTML("beforeend", `<div class="bar ${cls}"><span class="name">${s.name}</span><span class="track"><span class="fill" style="width:${w}%"></span>${pot}</span><span class="val">${val}</span></div>`);
 });
-if (CMP) $("bars").insertAdjacentHTML("beforeend", `<p class="small muted legendline"><span class="swatch solid"></span>${AFTER.name}: confirmed facts only <span class="swatch pale"></span>Extra points once the sample values are confirmed (${tot(POT)} in all)</p>`);
+if (WEB) $("bars").insertAdjacentHTML("beforeend", `<p class="small muted legendline"><span class="swatch solid"></span>${AFTER.name}: the website as built (pages, layout, images, booking and speed)</p>`);
+else if (CMP) $("bars").insertAdjacentHTML("beforeend", `<p class="small muted legendline"><span class="swatch solid"></span>${AFTER.name}: confirmed facts only <span class="swatch pale"></span>Extra points once the sample values are confirmed (${tot(POT)} in all)</p>`);
 let sortCol = -1, sortDir = -1;
 function cellStyle(v) { const pct = Math.round(8 + v * 9); return `background:color-mix(in oklab,var(--heat) ${pct}%,var(--surface));color:${v >= 7 ? "var(--on-heat)" : "var(--ink)"}`; }
 function renderHeat() {
@@ -381,9 +399,9 @@ html("improveIntro", R.improve_intro || "Each card shows our score, the best com
     const cls = a <= 3 ? "p-bad" : a <= 6 ? "p-mid" : "p-good";
     const was = (CMP.before_now || {})[c.d] || "";
     $("dims").insertAdjacentHTML("beforeend", `<article class="dim">
-    <header><h3>${c.d + 1}. ${DIMS[c.d].name}</h3><span class="score ba"><span class="pill p-bad">Before ${v}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="pill ${cls}">Now ${a}</span><span class="muted">${k > a ? k + " once samples are confirmed" : "no samples"}</span><span class="muted">best ${best}</span><span class="muted">target ${c.target}</span></span></header>
-    <div><div class="meter" aria-hidden="true"><i class="conf" style="width:${k * 10}%"></i><i style="width:${a * 10}%;z-index:1"></i><i class="prev" style="width:${v * 10}%;z-index:2"></i><b style="left:calc(${best * 10}% - 1px)"></b></div><div class="meter-note"><span>Before ${v} &middot; now ${a} (facts) &middot; ${k} with samples, of 10</span><span>Best other site ${best}</span></div></div>
-    <div class="beforeafter"><div><span class="lab">Before (1 Dec)</span><span class="small">${was}</span></div><div><span class="lab">Now (3 Dec build)</span><span class="small">${c.now}</span></div></div>
+    <header><h3>${c.d + 1}. ${DIMS[c.d].name}</h3><span class="score ba"><span class="pill p-bad">Before ${v}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="pill ${cls}">Now ${a}</span>${WEB ? "" : `<span class="muted">${k > a ? k + " once samples are confirmed" : "no samples"}</span>`}<span class="muted">best ${best}</span><span class="muted">target ${c.target}</span></span></header>
+    <div><div class="meter" aria-hidden="true"><i class="conf" style="width:${k * 10}%"></i><i style="width:${a * 10}%;z-index:1"></i><i class="prev" style="width:${v * 10}%;z-index:2"></i><b style="left:calc(${best * 10}% - 1px)"></b></div><div class="meter-note"><span>${WEB ? `Before ${v} &middot; now ${a}, of 10` : `Before ${v} &middot; now ${a} (facts) &middot; ${k} with samples, of 10`}</span><span>Best other site ${best}</span></div></div>
+    <div class="beforeafter"><div><span class="lab">Before (1 Dec)</span><span class="small">${was}</span></div><div><span class="lab">${CMP.now_label || "Now (3 Dec build)"}</span><span class="small">${c.now}</span></div></div>
     <details><summary><h3 style="font-size:16px">Actions: ${(c.acts || []).filter(x => /Done \d/.test(x)).length} done, ${(c.acts || []).filter(x => !/Done \d/.test(x)).length} still to do</h3></summary><div class="body"><ul>${li(c.acts)}</ul></div></details>
     <p class="ref">Best on this dimension: ${c.ref}</p></article>`);
     return;
@@ -461,6 +479,7 @@ $("fixTable").innerHTML = `<thead><tr><th>Priority</th><th>Problem</th><th>Where
 })();
 
 /* decisions */
+if (WEB && !(R.decisions || []).length) $("decisions").hidden = true;
 html("decIntro", R.decisions_intro || "Facts only the owner can give. Open items block the scores that depend on them.");
 html("decisionList", (R.decisions || []).map(d => `<li><strong>${d.topic} <span class="pill ${d.status === "Open" ? "p-mid" : "p-good"}">${d.status}</span>${d.proposal ? ' <span class="pill p-prop">Proposed for now</span>' : ""}</strong><span class="muted">${d.note}</span>${d.proposal ? `<div class="prop"><strong>Proposed for now:</strong> ${d.proposal}</div>` : ""}${d.gov ? `<span class="gov"><strong>Government rule:</strong> ${d.gov}</span>` : ""}</li>`).join(""));
 
@@ -468,5 +487,12 @@ html("decisionList", (R.decisions || []).map(d => `<li><strong>${d.topic} <span 
 html("methodList", li(R.method));
 
 /* contents rail: only sections that are showing */
+/* design tasks 22 onward (7 Dec 2026) */
+if (R.design_tasks && (R.design_tasks.items || []).length) {
+  $("designtasks").hidden = false;
+  html("dtIntro", R.design_tasks.intro);
+  const pc = p => p === "Build first" ? "p-bad" : p === "Build next" ? "p-mid" : "p-good";
+  $("dtTable").innerHTML = `<thead><tr><th>#</th><th>Task</th><th>Where</th><th>From the top 20</th><th>Area (now vs best)</th><th>When</th></tr></thead><tbody>${R.design_tasks.items.map(d => `<tr><td class="tnum"><strong>${d.n}</strong></td><td>${d.task}</td><td>${d.where}</td><td>${d.from}</td><td>${d.area}</td><td><span class="pill ${pc(d.priority)}">${d.priority}</span></td></tr>`).join("")}</tbody>`;
+}
 html("toc", [...document.querySelectorAll("main > section")].filter(s => !s.hidden).map(s => `<a href="#${s.id}">${s.querySelector("h2").textContent}</a>`).join(""));
 </script>

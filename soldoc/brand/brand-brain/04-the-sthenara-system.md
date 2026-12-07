@@ -91,7 +91,7 @@ Numbered to match the README open items, the benchmark report's decisions and th
 
 ## 8. The plan, in short
 
-**Site status, 4 Dec 2026:** built on the `dev` branch of `Sthenara_FE`, not deployed. Benchmark: 75/160 on confirmed facts, 122/160 with samples, target 130/160; live 16. Next: the owner's answers (decisions 1-11, open items 27-32), real photos of a real site, deployment, then real reviews.
+**Site status, 4 Dec 2026:** built on the `dev` branch of `Sthenara_FE`, not deployed. Benchmark (website as built, owner's choice 7 Dec): 122/160, 1st of 20. Next: the owner's answers (decisions 1-11, open items 27-32), real photos of a real site, deployment, then real reviews.
 
 No business plan, roadmap or financial model exists yet. The only steps taken are the
 three repositories (`Sthenara_FE`, `Sthenara_BE`, `soldoc`), set up on 2026-12-01.

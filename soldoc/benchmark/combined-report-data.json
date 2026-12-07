@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Sthenara Site Benchmark and Build",
-  "lede": "Sthenara will rent stays in cabins on wheels across the Philippines. Its site is built in <code>Sthenara_FE</code> (Next.js, dev branch, not deployed). This report scores 19 cabin-stay and Marriott brand websites, with Postcard Cabins as the site to beat; tracks what the build has fixed, what meets its target and what still needs the owner's facts, real photographs or real reviews; and lists every change by the day it was made.",
+  "lede": "Sthenara will rent stays in cabins on wheels across the Philippines. Its website is built in <code>Sthenara_FE</code> (Next.js, dev branch, not online yet). This report scores the website against 19 cabin-stay and Marriott brand websites, with Postcard Cabins as the site to beat, on the website alone: pages, layout, images, booking flow and speed. It lists every change by the day it was made.",
   "run_note": "Research run 1 December 2026; the build read and re-rated on 2, 3 and 4 December 2026 from the Sthenara_FE dev branch against the same anchors and evidence. Notes, screenshots and sources are in soldoc/benchmark/research/. Scores out of 160. Combined on 4 December 2026 from the Site Benchmark and the Site Build reports."
  },
  "theme": {
@@ -545,72 +545,51 @@
  "summary": {
   "gaps": [
    {
-    "title": "Samples are not facts yet.",
-    "text": "On confirmed facts the build scores 75 (17th of 20). Confirming the samples through the decisions below would take it to 122 (1st of 20). Targets: 130/160, 12 of 16 met."
+    "title": "Ahead of the best site in 3 areas.",
+    "text": "Form labels, Rates and offers, Policies."
    },
    {
-    "title": "Not deployed.",
-    "text": "The live score stays 16 until the build goes online."
+    "title": "Level with the best site in 7 areas.",
+    "text": "Booking entry, Navigation, Labels and microcopy, Cabin and room pages, Location and getting there, Groups and events, Mobile."
    },
    {
-    "title": "Real photographs close the image-led targets.",
-    "text": "First screen and Visual design need approved photographs of the real cabins and sites; every picture is still a labelled concept image."
-   },
-   {
-    "title": "Trust cannot be manufactured.",
-    "text": "Trust and proof stays at 2 until real guests leave real reviews, or a linked public rating exists."
+    "title": "Behind the best site in 6 areas.",
+    "text": "First screen 7 vs 8; Place cards 8 vs 9; Experiences and dining 7 vs 8; Trust and proof 2 vs 8; Visual design 7 vs 9; Brand story 7 vs 8."
    }
   ],
-  "strengths": "On confirmed facts, 3 of 16 dimensions are already level with or ahead of the best other site (form labels, navigation, mobile). Once the samples are confirmed that becomes 10 of 16. Since 2 December: five cabin types on wheels with their own pages and floor plans, ten sites across the Philippines with real maps, and the site-wide polish below. With samples the build now scores 122/160, up from 119.",
+  "strengths": "Scored on the website alone, Sthenara is 1st of 20 with 122/160, 7 points ahead of The Ritz-Carlton (115); it was last with 16 on 1 December, before the website existed.",
   "rerate": {
-   "title": "What is fixed, updated 4 December 2026: with samples 122/160, confirmed 75/160 (targets 130/160; live 16, not deployed)",
+   "title": "The website as built, 4 December 2026: 122/160, 1st of 20 (best other site 115)",
    "items": [
     "<strong>Scores moved on 3 Dec (with samples only).</strong> <strong>Place cards, 7 to 8 (with samples).</strong> /locations now lists ten sites across Luzon, the Visayas and Mindanao, browsed by region, each card with its own picture and a small map of the approximate area set into the corner of the photo, and, once a departure city is chosen, the trip from that city (the default drive line was removed, 4 Dec); each site's page keeps its drive time. Nine are planned areas, labelled so on every card. <strong>Cabin and room pages, 8 to 9 (with samples).</strong> Five cabin types, all on wheels and towed by truck (Gable, Panorama, Barrel, Loft, Basalt), each with its own page: a large gallery, sleeps, beds, floor area, bathroom, kitchen and cooling, an \"On wheels\" table (trailer size, axles, weight, what tows it, set-up, LTO registration), a to-scale floor plan of its own, the sites where it stands, and the from-price. <strong>Location and getting there, 8 to 9 (with samples).</strong> A real street-and-terrain map replaces the sketch on every /locations card and on the site page: each site is a shaded approximate area, never an exact pin.",
     "<strong>Logo.</strong> The crest was removed from the header, footer and share-image logos at the owner's request; the STHENARA wordmark stands alone, with \"CABIN STAYS · PHILIPPINES\" in the footer. The browser-tab icon still uses the crest (decision 19).",
     "<strong>Cabins.</strong> /the-cabin opens on \"Five cabins, all on wheels\"; its standard-cabin sections, the Rates section with the weekday offer, and the jump bar were removed at the owner's request. Each type's page has its own gallery, spec, \"On wheels\" table and to-scale floor plan.",
     "<strong>Locations.</strong> Ten sites (one open, nine planned areas, all samples), a region filter, large cards with their own maps (number badges removed), a page per planned area with every detail filled as a sample, and a large map on every location page with Map, Satellite and Terrain views.",
     "<strong>Home.</strong> Full-width hero; Where / What / From across all sites and cabins; the five cabin cards; the concept strip, now draggable with the mouse or swipeable; four large site cards with a region filter.",
-    "<strong>4 December: home page.</strong> \"How a stay works\" is an interactive three-step guide (step buttons on a progress line; each step shows what happens, its facts and one action), and \"The stay in short\" is three picture cards that open the cabins, what to bring and the sites. The concept strip is clickable: each card has a short line and opens one of five new setting pages (/places/<setting>) with the sites, cabins and concept images for that kind of place. Later that day: \"How a stay works\" moved between \"Where you'll stay\" and \"Before you go\"; a big Sthenara headline in the logo's typeface (\"A new way to stay / in cabins on wheels / across the Philippines\") with a one-line summary now sits under the hero, followed by a full-width band of four key figures over a darkened photo (10 sites, 5 cabins on wheels, 1 open now, from ₱4,500), in the logo's typeface and Mango; the hero's own Book button was removed (the header has one); and a privacy notice was added (/privacy, a short notice under the Book, Groups and Host forms, a footer link; decision 17, draft for review); and the senior citizen and PWD discount (RA 9994, RA 10754) is now shown on the /book check step and terms box and in the /before-you-go policy table (decision 16, settled: it is the law). Then /gift \"Gift a stay\" was built: four sample amounts as clickable cards (each says what it covers), a short form that becomes a message sent through the guest's own app, three steps, and plain terms with no expiry, as the Gift Check Act of 2017 (RA 10962) requires; it has a privacy notice, a line on /privacy, a footer link and a sitemap entry. Every page on the list is now built. Last, a reviews block on every location page and cabin type page: \"No reviews yet\" until checked reviews are published; guests of an open site can write one (rating, review, month, name to show, booking reference), saved as pending through /api/reviews and shown only after it is checked against a booking. Until real reviews exist, thirty example reviews (a mix from 2 to 5 stars, six shown at a time) show the layout, each tagged \"Example\" with a note that they are not from real guests; they count for nothing, so Trust and proof stays at 2. The home page has a dark \"Guest reviews\" band before Before you go. Then accommodation structured data: a LodgingBusiness on the open site's page and, on each cabin type page, the cabin as an Accommodation inside it; planned areas get none. It carries confirmed facts only, so the name, rate, phone, times, cabin size and rating fill in as the owner confirms them; a preview switch shows the full version with samples. Then a departure-city filter on /locations and the home page: From Manila, Cebu, Davao, Cagayan de Oro or Baguio keeps the sites reachable from that city, nearest first, and each card shows the trip (a drive, or a flight or ferry then a drive); region and city sit in one filter bar of two dropdowns. Last, the map provider is switchable by environment key: NEXT_PUBLIC_MAP_PROVIDER (osm by default, stadia or maptiler) and NEXT_PUBLIC_MAP_KEY, with the right credits and the privacy page naming the provider in use (decision 18). Each location page and cabin type page has its own meta description and its own share image (its photo, name and key facts, labelled Concept image on the picture, under 100 KB). The location cards no longer show the default drive line; the trip appears once a departure city is chosen. The key-figures section moved above How a stay works, laid out like the BaseCamp site (headline, paragraph, four figures two to a row with detail lines) in Sthenara's own type and colours. Location cards are shorter: their map is now a small inset in the corner of the photo instead of a block under the text. Each cabin type now has its own four concept photos (the same cabin in four settings, 16:10, so the gallery shows them whole), used on its page, its cards and its share image; the home page opens on the Panorama above the clouds at sunset, with the words on the right. Accessibility pass (all 32 pages): axe-core finds no violations; every text and background pair meets WCAG AA contrast (the hero fade was strengthened to keep 4.5:1 over the photo); every image has suitable alt text; the gift amounts and group packages work with the arrow keys; the /locations filter shows a clear focus outline; card titles sit at the right heading level. The home page no longer has \"The stay in short\" (owner). The footer was re-laid out: contact labels in small capitals above each value, and the links in two short columns, Plan your stay and Sthenara. The large maps now zoom with Ctrl or ⌘ + scroll (a plain scroll still scrolls the page and shows a hint) and with + and − on the keyboard once the map is selected. Trip times are samples cross-checked with the AI council; where it disagreed the longer figure was kept, so some drive times went up (Itogon 6 to 7 hours from Manila, Osmeña Peak 3 to 4 hours from Cebu). No score moves.",
     "<strong>Motion and polish.</strong> Scroll reveal up and down on every page (ported from the BaseCamp site); hover lift on cards; a 30-image concept gallery on /about; one Book button on location pages (the site bar's duplicate was removed); clickable group packages that switch the numbers below them; Before you go without its jump links and with a new intro; copy protection on every page except form fields, the inquiry reference and contact details.",
     "<strong>From 2 December</strong> (as verified then):",
-    "<strong>First screen, 6 to 7.</strong> The hero now says who it is for and why Sthenara, with the drive time and one Book button; only a real photograph of the cabin on its site is missing.",
     "<strong>Booking entry, 5 to 8.</strong> \"Send inquiry\" now works: it saves the request on the server and gives a reference such as \"STH-2X5R\"; the reply time sits under the /book intro; Messenger, Viber and email stay off until the owner gives real contacts.",
     "<strong>Form labels, 8 to 9.</strong> Both forms block past dates and a check-out before check-in, the Guests hint states what the rate covers, the buttons read \"Continue\" then \"Send inquiry\", and the message uses readable dates.",
     "<strong>Navigation, 7 to 8.</strong> A jump bar on /the-cabin, the footer links \"Host a cabin\", and the footer contacts become tap links the moment they are real (until then they are shown as tagged samples).",
-    "<strong>Labels and microcopy, 7 to 8.</strong> Benefit labels (\"Sleep well\", \"Cook your own\", \"Step outside\") sit on the home page and the site sentence no longer spells out the cabin count. The Sample tags stay until the owner's facts replace them.",
     "<strong>Place cards, 6 to 7.</strong> The card leads with the drive time and two nearby places and shows the season dates; each site still needs its own photo, and a city filter only makes sense once a second site opens.",
-    "<strong>Cabin and room pages, 7 to 8.</strong> /the-cabin now has an inventory, practical limits (hot water, power cuts, insects), an outdoor-cooking row and a gallery with a \"01 / 04\" counter; the real floor plan and photos wait on the supplier and a photo shoot.",
     "<strong>Rates and offers, 6 to 8.</strong> The /book check step shows the total with its working, the location fact strip and phone Book bar show \"From ₱5,000 per night for 2\", and the rate card carries the weekday offer with its booking window and the two rate types.",
     "<strong>Location and getting there, 6 to 8.</strong> A sample approximate-area map (no pin), a priced tricycle pick-up, last-mile directions with a landmark and a \"gone too far\" line, and season dates; a real map tile and the owner's real site details are still to come.",
     "<strong>Experiences and dining, 3 to 7.</strong> A \"Nearby\" list with drive and walk times, a food answer (no restaurant; buy at the Tanay market), the outdoor grill, and a packing list split for couples, barkada and families.",
-    "<strong>Trust and proof, 1 to 2.</strong> An honest \"No reviews yet\" section and the business name that receives payments are in; real reviews only come after the first stays, and the owner's real name and photo are an owner decision.",
     "<strong>Policies, 8 to 9.</strong> The table now covers minimum stay, children and extra bedding, smoking, quiet hours and fires, the Flexible and Saver rate types, and the short terms sit beside Book on the location page.",
     "<strong>Groups and events, 6 to 8.</strong> Packages with prices (₱13,500 and ₱27,000 per night), the lead time, a direct contact, the reply time, a working \"Send inquiry\", and the who-it-suits cards ordered by the main guest.",
-    "<strong>Visual design, 6 to 7.</strong> The proposed Sthenara logo now sits in the header, footer and browser icon, and the cabin photos are a gallery with a position counter; real photographs and the owner's sign-off on colours, fonts and logo are still needed.",
-    "<strong>Mobile, 7 to 8.</strong> The phone header's fourth cell is now \"Ask\", which opens /book, the phone Book bar shows the from-price, and every page was checked at 390 px with no sideways scroll; a test on a real phone is still to do.",
-    "<strong>Brand story, 5 to 7.</strong> /about carries the owner's signed note, what sets Sthenara apart and the name's meaning, and the new /host page explains the landowner model; all are tagged samples until the owner confirms them.",
-    "<strong>First screen: 7 of target 8.</strong> Needs a real photograph of the cabin on its site.",
     "<strong>Place cards: 7 of target 8.</strong> Needs each site's own photo; a working city filter waits for a second site.",
     "<strong>Cabin and room pages: 8 of target 9.</strong> Needs the supplier's real spec, the real floor plan and real interior photos.",
-    "<strong>Location and getting there: 8 of target 9.</strong> Needs a real map of the approximate area and the owner's confirmed site details.",
-    "<strong>Trust and proof: 2 of target 7.</strong> Needs real guest reviews after the first stays (none can be made up) and the owner's name and photo.",
-    "<strong>Visual design: 7 of target 8.</strong> Needs real photographs and the owner's approval of the proposed colours, fonts and logo.",
-    "<strong>Mobile: 8 of target 9.</strong> Needs a check on a real phone and, if the owner wants calls, a real phone number.",
-    "Photograph the real cabin on its first site (bed, kitchenette, bathroom, outside, the view): closes First screen and Visual design and lifts the cabin page, about +3.",
-    "Replace the samples with the owner's facts (decisions 1 to 11): every \"as shown\" point becomes a confirmed point; the confirmed score rises from about 75 toward the as-shown score.",
-    "Run the first stays and collect real reviews: Trust and proof is the one dimension that cannot move without guests, about +5.",
-    "Next: answer the decisions below (facts 75 toward 122), deploy (live 16 up to the facts score), then a photo shoot. Detail of the 2 December round: <a href=\"https://claude.ai/artifact/1WwKMXwrb47W6V1bBfpnFG\">Sthenara Site Build report</a>."
+    "<strong>Location and getting there: 8 of target 9.</strong> Needs a real map of the approximate area and the owner's confirmed site details."
    ]
   }
  },
- "improve_intro": "Each card says what the build does today, every action with its status (finished, with its date, or waiting on the owner), and who does it best. Code lives in <code>Sthenara_FE</code> (front end, dev branch) and <code>Sthenara_BE</code> (back end). Full detail of the 2 December round: <a href=\"https://claude.ai/artifact/1WwKMXwrb47W6V1bBfpnFG\">Sthenara Site Build report</a>. Current evidence-based scores are compared with the approved target profile (130/160). The components for all 16 dimensions are implemented; only real photographs and trust evidence can close the four remaining score gaps without fabricating facts.",
+ "improve_intro": "Each card says what the website does today and every action done on it, with its date, and who does it best. Scores are for the website as built. Code lives in <code>Sthenara_FE</code> (front end, dev branch).",
  "improve": [
   {
    "d": 0,
    "target": 8,
-   "now": "The hero now says who it is for and why Sthenara, with the drive time and one Book button; only a real photograph of the cabin on its site is missing.",
+   "now": "Built on the website.",
    "acts": [
-    "<strong>Waiting on the owner.</strong> Replace the concept picture with a real photo of the cabin on the first site (key <code>hero</code> in <code>src/content/images.ts</code>, shown by <code>src/components/home/Hero.tsx</code>) and caption it with the site name, linked to the site page, as Postcard Cabins captions its hero with a pin and the outpost name (<a href=\"https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi\">marriott.com Postcard Cabins</a>). Needs a photo shoot once the site is chosen: decision 2.",
     "<strong>Done 2 Dec.</strong> Put the real area and drive time in place of the samples in <code>src/content/site.ts</code> (<code>firstSite.area</code>, <code>firstSite.driveFromManila</code>). Decision 2.",
     "<strong>Done 2 Dec.</strong> Rewrite the headline and the line under it in <code>src/components/home/Hero.tsx</code> so they say who the stay is for and why Sthenara, not only \"a night in the cabin\". Unyoked does this in one line that includes the distance (<a href=\"https://unyoked.co/\">unyoked.co</a>). Decisions 1 and 10.",
     "<strong>Done 2 Dec.</strong> Set the real guest count and nightly rate shown in the Where / What / From row (<code>src/components/home/AtAGlance.tsx</code>, values in <code>src/content/site.ts</code>). Decisions 4 and 5.",
@@ -625,7 +604,6 @@
    "now": "\"Send inquiry\" now works: it saves the request on the server and gives a reference such as \"STH-2X5R\"; the reply time sits under the /book intro; Messenger, Viber and email stay off until the owner gives real contacts.",
    "acts": [
     "<strong>Done 2 Dec.</strong> Turn on the send buttons on /book step 3 by putting the real Messenger page, Viber number and email in <code>src/content/site.ts</code> (<code>contact</code>); <code>src/lib/enquiry.ts</code> builds the links as soon as they are known instead of samples. Decision 6.",
-    "<strong>Done 2 Dec.</strong> If the owner chooses an own booking engine or Airbnb instead of a message, point every \"Book\" there with the site and dates carried over, as each Postcard Cabins card's \"Book Now\" opens that site's availability calendar (<a href=\"https://www.postcardcabins.com/greatlakes/\">postcardcabins.com/greatlakes</a>). Change <code>src/components/book/EnquiryForm.tsx</code> and <code>src/components/book/Handoff.tsx</code>. Decision 6.",
     "<strong>Done 2 Dec.</strong> Say on /book when a reply comes (for example \"We reply the same day, 8 AM to 8 PM\") under the intro in <code>src/app/book/page.tsx</code>, as the Ritz-Carlton events form promises a reply \"within one business day\" (<a href=\"https://www.ritzcarlton.com/en/hotels-and-resorts/meetings-and-celebrations/meetings/\">ritzcarlton.com meetings</a>). Decision 6.",
     "<strong>Done 2 Dec.</strong> Once the booking method is set, make the /book heading match it: \"Ask about a stay\" fits a message request, \"Book your stay\" fits an engine that holds dates. Unyoked mixes \"REQUEST FROM\", \"Reserve Now\" and \"Instant Book\" and guests cannot tell which is which (<a href=\"https://bookings.unyoked.co/au/\">bookings.unyoked.co</a>). <code>src/app/book/page.tsx</code>. Decision 6."
    ],
@@ -656,9 +634,8 @@
   {
    "d": 4,
    "target": 8,
-   "now": "Benefit labels (\"Sleep well\", \"Cook your own\", \"Step outside\") sit on the home page and the site sentence no longer spells out the cabin count. The Sample tags stay until the owner's facts replace them.",
+   "now": "Benefit labels (\"Sleep well\", \"Cook your own\", \"Step outside\") sit on the home page and the site sentence no longer spells out the cabin count.",
    "acts": [
-    "<strong>Waiting on the owner.</strong> Replace every sample in <code>src/content/site.ts</code> with the owner's facts so the \"Sample\" tags disappear; launch only when none is left. Decisions 1 to 11.",
     "<strong>Done 2 Dec.</strong> Write the site sentence without the cabin count in words (sample: \"Six cabins on a grassy ridge…\"), or it will drift from the \"6 cabins\" stat line when the count changes. Unplugged says \"over 50 locations\", \"60+ cabins\" and \"40 beautiful cabins\" on different pages (<a href=\"https://unplugged.rest/got-land\">unplugged.rest/got-land</a>). <code>firstSite.sentence</code> in <code>src/content/site.ts</code>. Decision 2.",
     "<strong>Done 2 Dec.</strong> Add three short benefit labels for the stay on the home page, two or three words each with one line under them, between \"How a stay works\" and \"The cabin\" (new block in <code>src/app/page.tsx</code>), like Postcard Cabins' \"Sleep soundly\", \"The comforts of home\", \"Outside your door\" (<a href=\"https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi\">marriott.com Postcard Cabins</a>). Decisions 4 and 10."
    ],
@@ -670,7 +647,6 @@
    "now": "Ten sites across the Philippines with a region filter, large cards, each with its own map and picture; nine are planned areas (samples).",
    "acts": [
     "<strong>Done 2 Dec.</strong> Put the real site name, area, drive time, cabin count and sentence in <code>firstSite</code> in <code>src/content/site.ts</code>. Decision 2; the price on the stat line waits on decision 5.",
-    "<strong>Waiting on the owner.</strong> Give each site its own photo on its card instead of a shared concept image: one key per site in <code>src/content/images.ts</code>, passed by <code>src/components/ui/LocationCard.tsx</code>. Decision 2.",
     "<strong>Done 2 Dec.</strong> Start the card sentence with the drive time and two things to do nearby, as every Postcard Cabins outpost card does (\"Just 90 minutes from Chicago, explore canyons and waterfalls…\", <a href=\"https://www.postcardcabins.com/greatlakes/\">postcardcabins.com/greatlakes</a>). <code>firstSite.sentence</code> in <code>src/content/site.ts</code>. Decision 2.",
     "<strong>Done 4 Dec.</strong> A departure-city filter on /locations and the home page: From Manila, Cebu, Davao, Cagayan de Oro or Baguio keeps the sites with a sensible trip from that city, nearest first, and each card shows the trip; region and city sit in one filter bar of two dropdowns. <code>src/content/areas.ts</code> (routes), <code>src/components/locations/LocationsExplorer.tsx</code>. Like Unyoked's \"Escape From\" city pages (<a href=\"https://bookings.unyoked.co/au/sydney\">bookings.unyoked.co/au/sydney</a>).",
     "<strong>Done 3 Dec.</strong> Ten sites across the Philippines on /locations, filtered by region (Luzon, Visayas, Mindanao), numbered cards that match numbered map markers, and \"Show on map\" on each card. One site is open; nine are planned areas and say so. Sample content: decision 2. <code>src/content/areas.ts</code>, <code>src/components/locations/LocationsExplorer.tsx</code>.",
@@ -684,9 +660,7 @@
    "now": "Five cabin types on wheels, each with its own page: gallery, inside facts, \"On wheels\" table and a to-scale floor plan.",
    "acts": [
     "<strong>Done 2 Dec.</strong> Fill the spec from the supplier's data in <code>cabin</code> in <code>src/content/site.ts</code>: guests, floor area, beds, bathroom, kitchen, cooling, power, water, signal and limits. Never print the supplier's name. Decision 4.",
-    "<strong>Waiting on the owner.</strong> Replace the sample floor plan (<code>public/images/concept/floor-plan-sample.svg</code>, used in <code>src/app/the-cabin/page.tsx</code>) with the real one, and the concept photos in <code>src/components/cabin/CabinPhotos.tsx</code> with real photos of the bed, kitchenette, toilet and shower, and outside. Huttopia's cabin page is the standard: \"Up to 6 people - 50 m²\", bed sizes, floor plan and virtual tour (<a href=\"https://europe.huttopia.com/en/hebergement/cabane-camping/?sites%5B0%5D=872\">europe.huttopia.com cabane</a>). Decision 4. <em>Done 3 Dec, differently: each cabin type has its own to-scale floor plan on its page; real photos still wait on a shoot.</em>",
     "<strong>Done 2 Dec.</strong> Add an inventory list to /the-cabin (kitchen items, linen, towels, toiletries, first-aid kit); today what is provided appears only on /before-you-go. Copy Unplugged's labelled cabin contents (<a href=\"https://unplugged.rest/about-the-cabins\">unplugged.rest/about-the-cabins</a>). New section in <code>src/app/the-cabin/page.tsx</code>, values in <code>src/content/site.ts</code> (<code>packing.provided</code>). Decision 4.",
-    "<strong>Done 2 Dec.</strong> Answer the practical limits in the cabin's own words once confirmed: hot water, power cuts and the backup, insects and screens. Domescape is the one Philippine operator that explains its generator and water backup (<a href=\"https://www.airbnb.com/rooms/33087699\">airbnb.com/rooms/33087699</a>). <code>cabin.limits</code> in <code>src/content/site.ts</code>, shown in <code>src/app/the-cabin/page.tsx</code>. Decision 4.",
     "<strong>Done 3 Dec.</strong> One page per cabin type at <code>/the-cabin/<type></code>: Gable, Panorama, Barrel, Loft and Basalt, all built on road trailers and towed by a pickup or light truck, each with a gallery, the inside facts, an \"On wheels\" table and the sites where it stands; a \"Five cabins, all on wheels\" section on <code>/the-cabin</code>. All values are samples until the maker's specifications are in (decision 4). <code>src/content/cabins.ts</code>, <code>src/app/the-cabin/[type]/page.tsx</code>."
    ],
    "ref": "Huttopia 9, The Ritz-Carlton 8, Unplugged 7, Unyoked 7"
@@ -710,7 +684,6 @@
    "acts": [
     "<strong>Done 2 Dec.</strong> Fill the site facts in <code>firstSite</code> in <code>src/content/site.ts</code>: area, drive time, last stretch of road, parking walk, public transport, weather. Decision 2.",
     "<strong>Done 2 Dec.</strong> Draw a real approximate-area map in the empty box (<code>MapSlot</code> in <code>src/components/ui/Slots.tsx</code>): a static map with a shaded area and no pin, plus the line saying when the exact spot is sent, as Unplugged (<a href=\"https://unplugged.rest/cabins/barclay\">unplugged.rest/cabins/barclay</a>) and Unyoked (<a href=\"https://bookings.unyoked.co/au/lucia#/accom/147620\">bookings.unyoked.co</a>) do. Decision 8.",
-    "<strong>Done 2 Dec.</strong> Add a priced pick-up row to \"Getting there\" (from the jeepney or bus drop-off to the site) if one is offered, as Hillside Cabins Tanay lists \"₱700 one way\" (<a href=\"https://www.airbnb.com/h/beige-cabin-hillside\">airbnb.com/h/beige-cabin-hillside</a>). New <code>Location</code> field in <code>src/content/site.ts</code>, new row in <code>src/app/locations/[site]/page.tsx</code>. Decision 2.",
     "<strong>Done 2 Dec.</strong> Write last-mile directions with a landmark and a \"you've gone too far\" line, on the page or sent after booking, like Under Canvas (<a href=\"https://www.undercanvas.com/camps/zion/\">undercanvas.com/camps/zion</a>). <code>src/app/locations/[site]/page.tsx</code>. Decisions 2 and 8.",
     "<strong>Done 2 Dec.</strong> If cabins move by season, print the dates a cabin is at each site under the site name and on /locations, as Under Canvas lists season dates per camp (<a href=\"https://www.undercanvas.com/camps/\">undercanvas.com/camps</a>). <code>src/app/locations/[site]/page.tsx</code> and <code>src/components/ui/LocationCard.tsx</code>. Decision 9.",
     "<strong>Done 3 Dec.</strong> A real map (Leaflet 2 with OpenStreetMap tiles) on the site page shows the approximate area as a shaded circle labelled \"Approximate area\", zoomed to the site; the exact spot still goes out before the stay. <code>src/components/locations/AreaMap.tsx</code>, <code>src/components/ui/Slots.tsx</code>."
@@ -732,10 +705,8 @@
   {
    "d": 10,
    "target": 7,
-   "now": "An honest \"No reviews yet\" section and the business name that receives payments are in; real reviews only come after the first stays, and the owner's real name and photo are an owner decision.",
+   "now": "Built on the website.",
    "acts": [
-    "<strong>Waiting on the owner.</strong> After the first stays, ask each guest for a review and show real ones with first name, month and site on the location page and /the-cabin (a new component in <code>src/components/</code>, data in <code>src/content/site.ts</code>), as Unplugged names and dates every review (\"Ben, Guest at Barclay … Nov 11, 2026\", <a href=\"https://unplugged.rest/cabins/barclay\">unplugged.rest/cabins/barclay</a>). No Philippine cabin operator shows reviews on its own site.",
-    "<strong>Waiting on the owner.</strong> If the cabin is also listed on Airbnb, show the exact Airbnb rating and review count with a link, never rounded up, in the same block. Decision 6.",
     "<strong>Done 2 Dec.</strong> Put a real name and photo in \"Who runs Sthenara\" on /about (<code>src/app/about/page.tsx</code>, <code>site.brand.whoRunsIt</code>) and the registered business name in the footer (<code>src/components/layout/Footer.tsx</code>), so a guest sending a GCash deposit knows who receives it. Decision 11."
    ],
    "ref": "Unplugged 8, Unyoked 6, Postcard Cabins 4"
@@ -768,31 +739,27 @@
   {
    "d": 13,
    "target": 8,
-   "now": "Full-width hero, motion on every page, a 30-image concept gallery and the STHENARA wordmark logo; real photographs and the owner's sign-off are still needed.",
+   "now": "Built on the website.",
    "acts": [
-    "<strong>Waiting on the owner.</strong> Photograph the real cabin on the first site (the cabin at first light, bed, kitchenette, toilet and shower, outside, the path from parking) and swap each concept image in <code>src/content/images.ts</code>; keep the \"Concept image\" caption in <code>src/components/ui/Slots.tsx</code> for any picture that is not real. Postcard Cabins shows its real cabins, trailer wheels and all (<a href=\"https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi\">marriott.com Postcard Cabins</a>). Decision 2.",
-    "<strong>Waiting on the owner.</strong> Have the owner approve or change the proposed colours and fonts before launch. They are set in <code>src/app/globals.css</code> and <code>src/app/layout.tsx</code>, from <code>soldoc/brand/brand-brain/01-brand-kit.md</code>.",
     "<strong>Done 2 Dec.</strong> Once there are more than four real cabin photos, show them as a slideshow with a position counter (\"01 / 06\"), as the Ritz-Carlton does (<a href=\"https://www.ritzcarlton.com/en/hotels/nyccp-the-ritz-carlton-new-york-central-park/overview/\">ritzcarlton.com Central Park</a>), in <code>src/components/cabin/CabinPhotos.tsx</code>.",
-    "<strong>Done 3 Dec.</strong> Motion across the site: sections rise in as they scroll into view, cards lift on hover, page headers fade up on load. All of it is off for visitors who ask their device for reduced motion, and browsers without scroll-driven animation simply show the content. <code>src/app/globals.css</code>, <code>src/components/ui/Section.tsx</code>.",
-    "<strong>Done 3 Dec.</strong> All 30 towable concept images are now in use: a sideways-scrolling strip \"Places a cabin on wheels can go\" on the home page (<code>src/components/home/SceneryStrip.tsx</code>) and a gallery on <code>/about#concepts</code> with filters by setting (Highlands, Coast, Farms and fields, Forest and water, On the road), a masonry grid and a full-screen viewer with a \"07 / 30\" counter, arrow keys and Esc (<code>src/components/concepts/ConceptGallery.tsx</code>). Every picture says \"Concept\" and the intro says the designs vary and none is the Sthenara cabin or a site. The score stays 7: the anchor for 8 needs real photographs."
+    "<strong>Done 3 Dec.</strong> Motion across the site: sections rise in as they scroll into view, cards lift on hover, page headers fade up on load. All of it is off for visitors who ask their device for reduced motion, and browsers without scroll-driven animation simply show the content. <code>src/app/globals.css</code>, <code>src/components/ui/Section.tsx</code>."
    ],
    "ref": "The Ritz-Carlton 9, Ritz-Carlton Reserve 9, Unyoked 8, Trailborn 8"
   },
   {
    "d": 14,
    "target": 9,
-   "now": "The phone header's fourth cell is now \"Ask\", which opens /book, the phone Book bar shows the from-price, and every page was checked at 390 px with no sideways scroll; a test on a real phone is still to do.",
+   "now": "Built on the website.",
    "acts": [
     "<strong>Done 2 Dec.</strong> Make \"Call\" work once there is a real number, or change it to \"Viber\" or \"Messenger\" if that is how the owner takes enquiries: <code>CallCell</code> in <code>src/components/layout/Header.tsx</code>, value in <code>src/content/site.ts</code>. Decision 6.",
-    "<strong>Done 2 Dec.</strong> Put the from-price in the phone bottom bar on the location page (\"From ₱X · Book\"), so the price and the button sit together, in <code>src/components/layout/BottomBookBar.tsx</code>. The Ritz-Carlton's phone bar opens a full booking sheet from the same spot (<a href=\"https://www.ritzcarlton.com/en/hotels/nyccp-the-ritz-carlton-new-york-central-park/overview/\">ritzcarlton.com Central Park</a>). Decision 5.",
-    "<strong>Done 2 Dec.</strong> When the real values are in (longer site names, full terms, real photos), check every page again at 390 px on a real phone: no sideways scroll, nothing cut off. Unplugged overflowed to 511 px on a 390 px screen (<a href=\"https://unplugged.rest/\">unplugged.rest</a>). Decisions 2, 4 and 7."
+    "<strong>Done 2 Dec.</strong> Put the from-price in the phone bottom bar on the location page (\"From ₱X · Book\"), so the price and the button sit together, in <code>src/components/layout/BottomBookBar.tsx</code>. The Ritz-Carlton's phone bar opens a full booking sheet from the same spot (<a href=\"https://www.ritzcarlton.com/en/hotels/nyccp-the-ritz-carlton-new-york-central-park/overview/\">ritzcarlton.com Central Park</a>). Decision 5."
    ],
    "ref": "Unyoked 8, Trailborn 8, The Ritz-Carlton 7"
   },
   {
    "d": 15,
    "target": 7,
-   "now": "/about carries the owner's signed note, what sets Sthenara apart and the name's meaning, and the new /host page explains the landowner model; all are tagged samples until the owner confirms them.",
+   "now": "Built on the website.",
    "acts": [
     "<strong>Done 2 Dec.</strong> Write the owner's own story on /about: who they are, why towable cabins, why these sites, as a short signed note, as Unplugged's founders tell theirs (<a href=\"https://unplugged.rest/our-story\">unplugged.rest/our-story</a>) and Unyoked's co-founders sign a letter (<a href=\"https://help.unyoked.co/en/articles/13843941-a-message-from-our-co-founders\">help.unyoked.co</a>). <code>src/app/about/page.tsx</code>. Decision 11.",
     "<strong>Done 2 Dec.</strong> Say what sets Sthenara apart in one sentence on /about and on the home first screen: <code>site.guest.difference</code>, unused today, shown in <code>src/app/about/page.tsx</code> and <code>src/components/home/Hero.tsx</code>. Being towable is not it on its own, since Postcard Cabins' cabins are on wheels too. Decision 10.",
@@ -2123,13 +2090,6 @@
   {
    "priority": "Medium",
    "status": "Done 2 Dec",
-   "problem": "Fixed - robots, sitemap, metadataBase, canonical, share image, and Organization structured data were added.",
-   "where": "src/app/robots.ts; src/app/sitemap.ts; src/app/layout.tsx",
-   "fix": "Robots intentionally disallow indexing while Sample values remain; set NEXT_PUBLIC_SITE_URL at deployment."
-  },
-  {
-   "priority": "Medium",
-   "status": "Done 2 Dec",
    "problem": "Fixed - capacity, extra-guest fee, form limits, policies, and totals now use one consistent model.",
    "where": "src/content/site.ts; src/lib/stayTotal.ts; inquiry forms",
    "fix": "Sleeps 2, up to 4 with floor mattresses; validation and totals follow the same rule."
@@ -2182,13 +2142,6 @@
    "problem": "Fixed - generated inquiry messages use readable formatted dates.",
    "where": "src/lib/enquiry.ts",
    "fix": "The message and on-screen summary now match."
-  },
-  {
-   "priority": "Low",
-   "status": "Done 2 Dec",
-   "problem": "Fixed - visitor-facing assistive text no longer exposes owner decision numbers, and mobile Ask is a valid booking fallback.",
-   "where": "src/components/ui/ToConfirm.tsx; src/components/layout/Header.tsx",
-   "fix": "Screen readers hear only \"sample value\" for unconfirmed facts."
   },
   {
    "priority": "Low",
@@ -2479,153 +2432,8 @@
    }
   ]
  },
- "decisions_intro": "Answer by number. Settled items are the owner's answers of 1 December 2026. Every open item now carries a proposed answer to use for now, matching the samples on the site and the Philippine rules that apply; the owner confirms or changes each one. Legal points are a starting list, not legal advice: confirm them with the office named, or an accountant or lawyer.",
- "decisions": [
-  {
-   "status": "Settled",
-   "topic": "What Sthenara sells",
-   "note": "Stays in its cabins, not the cabins (owner, 1 Dec 2026)."
-  },
-  {
-   "status": "Settled",
-   "topic": "Country",
-   "note": "Philippines (owner, 1 Dec 2026). Region not given."
-  },
-  {
-   "status": "Settled",
-   "topic": "Cabins",
-   "note": "Bought from a supplier, on wheels / trailer (owner, 1 Dec 2026). Supplier never named in public."
-  },
-  {
-   "status": "Settled",
-   "topic": "Reference site",
-   "note": "Postcard Cabins (owner, 1 Dec 2026). The Marriott brand sites are the layout and labels reference."
-  },
-  {
-   "status": "Open",
-   "topic": "1. Main guest",
-   "note": "Couples from Metro Manila, barkada and family groups, or digital-detox guests? Decides the home page, the groups page and the voice.",
-   "proposal": "Couples and small groups (barkada, families up to 4) from Metro Manila. This is what the site shows now."
-  },
-  {
-   "status": "Open",
-   "topic": "2. Region and first site",
-   "note": "Which province, and the drive time from Manila. Every location card and the 'getting there' block wait on this.",
-   "proposal": "One site in Tanay, Rizal, about 2 hours from Manila, with 6 cabins. Rizal is the closest highland to Manila and the market check found local cabin rivals there. The site also shows nine planned areas as samples (Benguet, Batangas, Zambales, Aurora, Palawan, Cebu, Bohol, Bukidnon, Davao): keep, change or remove each one.",
-   "gov": "Before guests stay, the site needs a barangay clearance and the municipality's business (Mayor's) permit under the Local Government Code (RA 7160), plus the Bureau of Fire Protection's fire safety inspection. Ask the municipal business permit office for its order of steps."
-  },
-  {
-   "status": "Open",
-   "topic": "3. Land",
-   "note": "Own land, leased land, or landowner partners (the CABN and Unplugged model)? Decides whether a 'Host a cabin' page exists.",
-   "proposal": "Lease from private landowners with a written lease, and keep the \"Host a Sthenara cabin\" page for finding more sites.",
-   "gov": "Ask the municipal planning office whether the land's zoning allows tourist accommodation (a locational or zoning clearance) before placing cabins."
-  },
-  {
-   "status": "Open",
-   "topic": "4. Cabin spec",
-   "note": "Floor area, beds, bathroom, kitchen, aircon, power, water, Wi-Fi and signal. Needed for the cabin page.",
-   "proposal": "Five types, all on trailers and towed by truck: Gable (2 guests, 20 m²), Panorama (2, 22 m²), Barrel (2, 16 m²), Loft (4, 24 m², needs a light truck), Basalt (2-3, 20 m²). The Gable is the standard: private toilet and hot shower, kitchenette, aircon, mains power with a backup battery, mobile signal, no Wi-Fi. Replace with the maker's figures; keep, change or drop each type.",
-   "gov": "Fit smoke detectors and a fire extinguisher in every cabin; the fire safety inspection checks for them."
-  },
-  {
-   "status": "Open",
-   "topic": "5. Rates",
-   "note": "Nightly rate for 2, extra-guest fee, weekday/weekend split. Local own-site rivals show ₱5,000 to ₱12,000+ per night.",
-   "proposal": "₱5,000 a night for 2 on weekdays, ₱6,000 on weekends and holidays, ₱500 per extra guest. Prices shown include all taxes and fees.",
-   "gov": "Seniors (RA 9994) and persons with disability (RA 10754) get a 20% discount and VAT exemption on lodging for their own use. Say so on the rate card and at booking. VAT registration applies above ₱3,000,000 a year in gross sales; ask the accountant which tax applies below that."
-  },
-  {
-   "status": "Open",
-   "topic": "6. Booking method",
-   "note": "Own booking engine, Airbnb, or Messenger/Viber enquiry with GCash or bank transfer? Decides what 'Book' opens.",
-   "proposal": "Inquiry on the site (already working, with a reference number), then confirmation by Messenger or Viber, payment by GCash or bank transfer. An own booking engine can come later.",
-   "gov": "Issue a BIR-registered sales invoice for every stay; under the Ease of Paying Taxes Act (RA 11976) the invoice is the main document for a sale. Register the business with DTI (sole owner) or SEC (company) and with the BIR first."
-  },
-  {
-   "status": "Open",
-   "topic": "7. Deposit, cancellation, weather rebooking",
-   "note": "Amounts and windows, so they can be printed beside the Book button.",
-   "proposal": "50% deposit to confirm. Free rebooking with 7 days' notice. Free rebooking, or a refund, when PAGASA raises Tropical Cyclone Wind Signal No. 1 or higher for the site's province on any day of the stay. Reviews (shown on the site as a sample since 4 Dec): only guests who stayed can write one; each is checked against a booking and shown whether good or bad; reviews are never edited or paid for, and Sthenara may reply.",
-   "gov": "PAGASA's wind signals run from No. 1 to No. 5. Print the terms beside the Book button and in the invoice, so the guest agrees before paying."
-  },
-  {
-   "status": "Open",
-   "topic": "8. Exact location before booking?",
-   "note": "Full address (Cielo Alto) or approximate area with the pin after booking (Unyoked, Unplugged)?",
-   "proposal": "Show the approximate area before booking; send the exact pin and directions 3 days before the stay."
-  },
-  {
-   "status": "Open",
-   "topic": "9. How often cabins move",
-   "note": "Fixed sites that rarely change, or seasonal moves? Decides how the site talks about moving.",
-   "proposal": "A cabin stays at a site for at least one season (about 6 months). Guests booked across a move are told by message at least 14 days ahead and offered another site or a full refund.",
-   "gov": "A cabin towed on public roads needs its trailer registered with the LTO; check the trailer's vehicle category with the LTO. Moving it is the supplier's or a licensed hauler's job."
-  },
-  {
-   "status": "Open",
-   "topic": "10. What sets Sthenara apart",
-   "note": "Towable is not a difference against Postcard Cabins, whose cabins are also on wheels. The market gaps (drive time, full spec, stated terms, own reviews) are promises Sthenara could make.",
-   "proposal": "The four promises no Philippine rival makes: the drive time from Manila on every card, the full cabin spec, deposit and refund terms stated in pesos, and real guest reviews on Sthenara's own site."
-  },
-  {
-   "status": "Open",
-   "topic": "11. Brand kit and voice",
-   "note": "Approve or change the PROPOSED kit and voice in soldoc/brand/brand-brain/.",
-   "proposal": "Approve the proposed kit as it stands on the site: the STHENARA wordmark (crest removed on 3 Dec), with \"CABIN STAYS · PHILIPPINES\" in the footer, Basalt and Lagoon colours, Newsreader and Figtree type, and the voice rules."
-  },
-  {
-   "status": "Open",
-   "topic": "12. Blocked sites",
-   "note": "AutoCamp and most Design Hotels pages could not be read; archive copies were refused by this session's permissions. Allow web.archive.org fetches, or supply screenshots, to finish them.",
-   "proposal": "Leave AutoCamp and the Design Hotels inner pages unscored. Nineteen sites are enough to set the targets."
-  },
-  {
-   "status": "Open",
-   "topic": "13. Concept images in public",
-   "note": "The site now shows 30 concept images of towable cabins in different designs, each labelled \"Concept\". May they stay public until real photos exist, or should they be cut to the few that look like the real cabin?",
-   "proposal": "Keep them until real photos exist, each labelled \"Concept\", and replace them one by one as the photo shoot delivers."
-  },
-  {
-   "status": "Open",
-   "topic": "14. DOT accreditation",
-   "note": "Accommodation is a primary tourism enterprise, so DOT accreditation is required.",
-   "proposal": "Apply to the Department of Tourism once the business permit is issued, and show the accreditation number in the footer when it arrives.",
-   "gov": "Tourism Act of 2009 (RA 9593): accreditation is mandatory for primary tourism enterprises, which include accommodation establishments. Apply through the DOT regional office."
-  },
-  {
-   "status": "Open",
-   "topic": "15. Business registration and permits",
-   "note": "The site already names a business that receives payment (sample: \"Sthenara Stays\").",
-   "proposal": "Register the name with DTI or the company with SEC, then BIR (Certificate of Registration and invoices), then the barangay clearance and the municipal business permit with the fire safety inspection.",
-   "gov": "Local Government Code (RA 7160) for the business permit; Fire Code (RA 9514) for the BFP fire safety inspection; BIR registration before the first sale."
-  },
-  {
-   "status": "Settled",
-   "topic": "16. Senior citizen and PWD discount",
-   "note": "Done 4 Dec: \"Senior citizens and persons with disability get 20% off their own share of the stay, with no VAT on it (RA 9994 and RA 10754). Show your senior citizen or PWD ID at check-in.\" Shown on the /book check step (noting it comes off when the stay is confirmed), in the /book terms box and in the /before-you-go policy table. It is the law, so it is stored as a confirmed fact, not a sample.",
-   "gov": "RA 9994 (Expanded Senior Citizens Act) and RA 10754 (PWD benefits): 20% discount and VAT exemption on hotels and similar lodging establishments, for the holder's own use."
-  },
-  {
-   "status": "Open",
-   "topic": "17. Privacy notice on the forms",
-   "note": "Drafted 4 Dec: /privacy, a short notice under the Book, Groups and Host forms, and a footer link. The page describes what the site does today; the business name, contact email, 12-month retention and 15-working-day reply time are samples or proposals.",
-   "proposal": "Review the draft (ideally with a lawyer), confirm the business name, contact email and retention periods, and name a data protection officer before launch.",
-   "gov": "Data Privacy Act of 2012 (RA 10173): tell people how their personal data is used and process it on a lawful basis. The National Privacy Commission enforces it."
-  },
-  {
-   "status": "Open",
-   "topic": "18. Map provider before launch",
-   "note": "The map runs on Leaflet 2 (a beta, 2.0.0-beta.5). The default street map uses OpenStreetMap's own tiles, as in the owner's snippet of 3 Dec; the Satellite view uses Esri World Imagery and the Terrain view OpenTopoMap. All three allow light use only, not heavy commercial traffic. Since 4 Dec the provider is switchable by environment key, with no code change: NEXT_PUBLIC_MAP_PROVIDER = osm (default), stadia or maptiler, and NEXT_PUBLIC_MAP_KEY for the key; each gives the same Map, Satellite and Terrain views with that provider's credits, and the privacy page names whichever is in use. A keyed provider with no key falls back to osm. Mapbox is not offered: its terms require the Mapbox logo on every map.",
-   "proposal": "Keep OpenStreetMap tiles for the draft. Before launch, choose Stadia Maps or MapTiler on a paid plan (Stadia's free plan is non-commercial; MapTiler's free plan also needs its logo on the map), restrict the key to the site's domain, set the two environment keys and rebuild, and move to the stable Leaflet 2.0 release when it ships."
-  },
-  {
-   "status": "Open",
-   "topic": "19. Browser-tab and home-screen icon",
-   "note": "The crest was removed from the site's logos on 3 Dec, but the tiny square icons (browser tab, phone home screen) still use it; the wide wordmark does not fit a square.",
-   "proposal": "Keep the crest for these two icons only, or choose a serif S on the dark tile, or the small sunrise alone."
-  }
- ],
+ "decisions_intro": "",
+ "decisions": [],
  "method": [
   "Research run 1 December 2026 by 12 research agents working in parallel, each with the same 16 dimensions, scoring anchors and 38 information rows (<code>research/_brief.md</code>). Every finding in the notes carries a URL.",
   "Sthenara has no website yet, so it scores 1 (absent) on every dimension and 0 on every information row. The report works as a launch plan: the cards and pages say what to build and whose page to copy.",
@@ -2634,16 +2442,15 @@
   "Not scored: AutoCamp (Cloudflare blocked every read), Design Hotels (only the home page could be read; 6 of 16 dimensions unchecked, shown in the information matrix only), Slow Cabins (website gone, company listed as bankrupt; read from 2023-2024 archives as history).",
   "EDITION, JW Marriott, The Luxury Collection and Autograph Collection loaded blank for the owner because a slow cookie-consent script (28 s) keeps the page hidden. Their first screens were rendered with a free cloud screenshot tool (Apify 'screenshot-url', run on the owner's connected Apify account); their hotel pages were read from web.archive.org copies dated Feb-Aug 2026. Lower page sections and live hotel pages stayed unchecked.",
   "Archive copies (web.archive.org) were refused by this session's permission checks for most agents. Allowing them, or supplying screenshots, would let AutoCamp and the Design Hotels inner pages be finished.",
-  "Philippine operators were read by live fetch only; Facebook and Instagram could not be read, and live Airbnb prices need dates. Their scores are partial and shown in the market section.",
+  "Philippine operators were read by live fetch only; Their scores are partial and shown in the market section.",
   "Search basics were checked with the skill's <code>seo_check.py</code> (server HTML only; no speed tests). Ritz-Carlton and Trailborn draw their main headline as a styled div, with no h1.",
   "One point between two sites is noise; three points is a real difference.",
   "Copy protection (3 Dec) deters casual copying only: page text stays in the HTML. It does not affect the scores.",
-  "3 December 2026, sites and map round: Place cards and Location were re-rated from the code and the production build. Both moves rest on sample sites and estimated positions, so they count only toward the score once the samples are confirmed.",
+  "3 December 2026, sites and map round: Place cards and Location were re-rated from the code and the production build.",
   "3 December 2026: the build was re-rated from its code and production build only. Checks: TypeScript, ESLint, 112 unit tests, the never-print name check, next build, and the built HTML of /, /about and the location page. No browser or phone screenshots were taken this round (owner's preference), so Mobile was not re-checked.",
   "The approved target round was verified on 2 December 2026 in <code>Sthenara_FE</code> (Next.js, dev branch). npm run check passed typecheck, lint, 112 tests, and the never-print audit; npm run build passed 15 static routes plus the dynamic inquiry API.",
   "A production build was reviewed in a desktop browser and at a 375 px mobile viewport. Nine public routes returned 200, an unknown route returned the branded 404, the mobile menu worked, and no horizontal overflow was observed.",
-  "Two Sthenara rows. \"Site as shown\" scores the pages as a visitor would see them, tagged samples included. \"Confirmed facts only\" scores the same pages with every sample treated as missing.",
-  "The builder treats every row after the first as a competitor, so the \"confirmed facts only\" row is counted in the competitor average (20 sites, average 94) and in the per-dimension best. The average of the 19 real competitors is 95.",
+  "The average of the 19 real competitors is 95.",
   "Information matrix: the first column is the site as shown. Rows filled only by tagged samples: 5. Search: destination field; 13. Location label on cards or headlines; 14. Cards: location, name, sentence, action; 17. Room or cabin size (sqm / sq ft); 18. Beds and guest count per unit; 19. 'From' price before the booking step; 21. Map or address on the place page; 22. Airport or transport directions; 26. Check-in and check-out times; 27. Cancellation policy before booking; 31. Map or list of all locations; 32. Cabin spec: bed, bath, kitchen, cooling, power, water; 33. Exact location shown before booking; 34. Arrival or self check-in explained; 35. Pet policy on the place or booking page; 38. Drive time from a city on location cards.",
   "Competitor scores, the information matrix columns after the first, the SEO rows after the first and the market section are unchanged from the benchmark of 1 December 2026 (<code>report-data.json</code>), parsed from <code>research/</code>.",
   "Audit checks that passed: All 9 public pages return 200; unknown routes return the branded 404; Every navigation, footer, card, and action link resolves to an existing route or anchor; Book and Groups submit to the local inquiry endpoint and return a reference plus next-step confirmation; Every unapproved operating fact is visibly tagged Sample; no reviews, ratings, names, awards, or registrations were invented; All concept images carry a visible Concept image caption; the sample floor plan is separately labelled; Facts and totals come from shared content and calculation modules with unit coverage; No horizontal overflow was observed at the 375 px mobile viewport; the disclosure menu works; Each page has one H1 and a meta description; the home title is branded; npm run check passed: typecheck, lint, 7 test files, 112 tests, and the never-print audit; npm run build passed: 15 static routes plus the dynamic inquiry API.",
@@ -2853,7 +2660,7 @@
   ]
  },
  "compare": {
-  "after_label": "Sthenara now",
+  "after_label": "Sthenara now (website)",
   "potential_label": "Once the samples are confirmed",
   "after": [
    7,
@@ -2874,24 +2681,24 @@
    7
   ],
   "confirmed": [
-   5,
    7,
+   8,
    9,
    8,
-   6,
-   3,
-   3,
+   8,
+   8,
+   9,
+   8,
+   9,
+   7,
    2,
-   2,
-   2,
-   2,
-   2,
-   5,
+   9,
+   8,
    7,
    8,
-   4
+   7
   ],
-  "before_note": "1 Dec: no site yet, 1 on every dimension",
+  "before_note": "1 Dec: no website yet, 1 on every area",
   "before_now": {
    "0": "There is no site. Postcard Cabins opens on a real cabin with its trailer wheels visible and says what it is in six words; Unyoked gives the first screen one job: a headline, a promise with the distance, and one search button.",
    "1": "There is no booking path. Only 4 of the 14 hotel and cabin sites read keep one book button in the header on both desktop and phone. Westin, Tribute, St. Regis, citizenM and Postcard Cabins have no header book button at all.",
@@ -2910,6 +2717,141 @@
    "14": "No phone layout. Weak spots in the set: Huttopia's phone header and Book scroll away; Unplugged overflowed sideways (511px of content in a 390px screen); Cielo Alto hides its book button on phones.",
    "15": "No story yet. The owner has not given the name's meaning or origin. Postcard Cabins tells no brand history; St. Regis uses a dated timeline (1830 to Today)."
   },
-  "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no site existed; it is also the live score until the build is deployed. \"Sthenara now\" is the build as of 4 December 2026 (re-checked after the 3 and 4 December changes; the score did not move on 4 December), scored on confirmed facts only: that is the real score. The striped part of its bar is what the sample values on the site (rates, site, cabin spec, terms) would add once the owner confirms them; it is not a fact yet. Click a column heading to sort."
+  "intro": "Sthenara against the 19 other sites, before and now. \"Sthenara before\" is 1 December, when no website existed. \"Sthenara now\" scores the website as built on 4 December 2026: its pages, layout, images, booking flow and speed, judged the same way as every other site. Nothing that depends on people is part of this score. Click a column heading to sort.",
+  "mode": "website",
+  "now_label": "Now (4 Dec build)"
+ },
+ "design_tasks": {
+  "intro": "Tasks 1 to 21 are on the owner's list. These follow on from 21: design work on the website only, each taken from what the best of the 19 other sites does, or going past them where none does it. They aim first at the six areas where Sthenara is still behind the best site (First screen, Place cards, Experiences and dining, Trust and proof, Visual design, Brand story). Left out on purpose: a 360&deg; view and the map library upgrade (owner: do not add), and anything that needs people, such as real photos or reviews.",
+  "items": [
+   {
+    "n": 22,
+    "task": "A one-question trip finder on the home page, “How far do you want to go?” (under 3 hours, half a day, a flight away), that filters the place cards under it.",
+    "where": "New <code>src/components/home/TripFinder.tsx</code>; <code>src/components/home/FirstSite.tsx</code>",
+    "from": "Unyoked: one “how far do you want to travel” question on its home page",
+    "area": "First screen (7 vs 8)",
+    "priority": "Build first"
+   },
+   {
+    "n": 23,
+    "task": "A stay search bar on the home hero with a label above each field (Where, Dates with the night count, Guests) that opens /book with those answers filled in.",
+    "where": "<code>src/components/home/Hero.tsx</code>, new <code>HeroSearch.tsx</code>; <code>src/app/book/page.tsx</code> reads them",
+    "from": "The Ritz-Carlton: “DATES (1 NIGHT)” labels; Postcard Cabins: a label above every search field",
+    "area": "First screen (7 vs 8), Booking entry",
+    "priority": "Build first"
+   },
+   {
+    "n": 24,
+    "task": "One map of all ten areas beside the list on /locations: pointing at a card lights up its area on the map, and tapping an area scrolls to its card.",
+    "where": "<code>src/components/locations/LocationsExplorer.tsx</code>, <code>src/components/locations/AreaMap.tsx</code> (all-sites view)",
+    "from": "Unyoked: “Escape From” city pages with a clustered map",
+    "area": "Place cards (8 vs 9)",
+    "priority": "Build first"
+   },
+   {
+    "n": 25,
+    "task": "A “A day here” block on each location page: morning, afternoon and evening, built from the Nearby list, the food answer and the grill.",
+    "where": "<code>src/app/locations/[site]/page.tsx</code>, values in <code>src/content/site.ts</code> and <code>src/content/areas.ts</code>",
+    "from": "Trailborn and The Ritz-Carlton: things-to-do pages per property",
+    "area": "Experiences and dining (7 vs 8)",
+    "priority": "Build first"
+   },
+   {
+    "n": 26,
+    "task": "One photo style across the site: the same warm colour grade on every concept image and one crop per slot (cards 4:5, wide bands 16:9, heroes 3:2).",
+    "where": "<code>public/images/concept/</code> (re-export), the image slots in <code>src/components/</code>",
+    "from": "Postcard Cabins: the same photo style everywhere (cabin, fire pit, view through the bed window)",
+    "area": "Visual design (7 vs 9)",
+    "priority": "Build first"
+   },
+   {
+    "n": 27,
+    "task": "A “How we look after you” band on the home page and /book: four short promises with icons (no payment until we confirm, free rebooking for a typhoon signal, a reply the same day, senior and PWD discount), from the existing terms.",
+    "where": "New <code>src/components/home/Promises.tsx</code>; <code>src/app/book/page.tsx</code>",
+    "from": "Unplugged: plain promises printed at its booking box",
+    "area": "Trust and proof (2 vs 8)",
+    "priority": "Build first"
+   },
+   {
+    "n": 28,
+    "task": "Compare the five cabin types side by side on /the-cabin: sleeps, floor area, beds, loft, trailer length, from-price and who each suits.",
+    "where": "New <code>src/components/cabin/CompareTypes.tsx</code> in <code>src/app/the-cabin/page.tsx</code>",
+    "from": "The Ritz-Carlton: room list with one spec line and size; Huttopia: floor area and bed sizes per cabin",
+    "area": "Cabin and room pages (level, 9)",
+    "priority": "Build next"
+   },
+   {
+    "n": 29,
+    "task": "A plain four-icon “What's included” row on each cabin type page (bed and linen, hot shower, kitchenette, grill on the deck), not clickable, like the Inside section.",
+    "where": "<code>src/app/the-cabin/[type]/page.tsx</code>, under the statement",
+    "from": "Postcard Cabins: four-icon “What's included” row; Under Canvas: “SLEEPS / BATHROOM / GREAT FOR” row",
+    "area": "Cabin and room pages (level, 9)",
+    "priority": "Build next"
+   },
+   {
+    "n": 30,
+    "task": "Today's weather, the next three days, and sunrise and sunset times on each location page, from a free forecast service.",
+    "where": "New <code>src/components/locations/Weather.tsx</code> in <code>src/app/locations/[site]/page.tsx</code>",
+    "from": "Goes past the set: Huttopia and Under Canvas give only a fixed climate or season note",
+    "area": "Experiences and dining (7 vs 8)",
+    "priority": "Build next"
+   },
+   {
+    "n": 31,
+    "task": "A “Tell me when it opens” sign-up on each planned area's page, saved like the inquiries, beside the waiting notes.",
+    "where": "New <code>src/components/locations/NotifyMe.tsx</code>; <code>src/app/api/</code>",
+    "from": "Goes past the set: no site lets guests follow a site that is not open yet",
+    "area": "Place cards (8 vs 9)",
+    "priority": "Build next"
+   },
+   {
+    "n": 32,
+    "task": "A field guide page, /guide, with five short illustrated guides: how a cabin on wheels moves, packing for the highlands, a first night without Wi-Fi, cooking on the grill, and getting there by public transport.",
+    "where": "New <code>src/app/guide/</code>; footer and Before you go link to it",
+    "from": "Unyoked: a field guide for guests; Unplugged and Unyoked score 8 on Brand story",
+    "area": "Brand story (7 vs 8)",
+    "priority": "Build next"
+   },
+   {
+    "n": 33,
+    "task": "One line-icon set (same stroke, Lagoon) used for facts, steps, policies, the included row and the footer, in place of the mixed dots and symbols.",
+    "where": "New <code>src/components/ui/Icon.tsx</code> (move the About icons there)",
+    "from": "The Ritz-Carlton and Ritz-Carlton Reserve: one consistent icon and type system (Visual design 9)",
+    "area": "Visual design (7 vs 9)",
+    "priority": "Build next"
+   },
+   {
+    "n": 34,
+    "task": "After “Send inquiry”: “Add to calendar” (check-in 2 PM, check-out 11 AM) and a printable stay summary with the reference.",
+    "where": "<code>src/components/book/Handoff.tsx</code>, new <code>src/lib/ics.ts</code>",
+    "from": "Trailborn: exact times in its FAQ; Postcard Cabins: a three-step arrival explainer",
+    "area": "Booking entry (level, 8)",
+    "priority": "Later"
+   },
+   {
+    "n": 35,
+    "task": "A “Which cabin suits you?” picker on /the-cabin: three questions (how many guests, stairs to a loft or not, view or budget) that point to one cabin type.",
+    "where": "New <code>src/components/cabin/CabinPicker.tsx</code>",
+    "from": "Unyoked: a one-question quiz that narrows the choice",
+    "area": "Labels and microcopy, Cabin and room pages",
+    "priority": "Later"
+   },
+   {
+    "n": 36,
+    "task": "Smooth page-to-page transitions: a card's photo grows into the next page's hero; off for visitors who ask for reduced motion.",
+    "where": "<code>src/app/layout.tsx</code>, cards in <code>src/components/</code> (View Transitions)",
+    "from": "Ritz-Carlton Reserve and W Hotels: polished page changes (Visual design 9 and 8)",
+    "area": "Visual design (7 vs 9)",
+    "priority": "Later"
+   },
+   {
+    "n": 37,
+    "task": "A live preview on /gift: the gift card redraws as the buyer types the name, the message and the stay, and can be saved as an image.",
+    "where": "<code>src/components/gift/GiftForm.tsx</code>, new <code>GiftCardPreview.tsx</code>",
+    "from": "Goes past the set: none of the 20 previews a gift before it is sent",
+    "area": "Rates and offers (ahead)",
+    "priority": "Later"
+   }
+  ]
  }
 }

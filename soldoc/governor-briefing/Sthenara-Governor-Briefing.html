@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sthenara website: where it stands</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #161616; --muted: #555; --line: #d9d9d4; --soft: #f1f0ec;
+    --orange: #b35c00; --blue: #2b4aa6; --green: #2e7d32; --grey: #9a9a96; --red: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font: 13.5px/1.45 "Segoe UI", "Segoe UI Variable Text", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 15mm 14mm; page-break-after: always; break-after: page; position: relative; overflow: hidden; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+  .kicker { font: 600 10.5px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+  .titlebar { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 3px solid var(--ink); padding-bottom: 8px; margin-top: 8px; }
+  h1 { font: 800 29px/1.1 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em; margin: 0; }
+  .pageno { font: 600 10px/1 Consolas, monospace; letter-spacing: .22em; color: var(--muted); padding-bottom: 4px; text-transform: uppercase; }
+  h2 { font: 800 18px/1.2 "Segoe UI", Arial, sans-serif; letter-spacing: -.01em; margin: 22px 0 10px; }
+  p.lead { font-size: 14.5px; margin: 14px 0 16px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; min-height: 120px; }
+  .card .big { font: 800 27px/1 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em; margin-bottom: 7px; }
+  .card .big small { font-size: 15px; font-weight: 700; }
+  .card p { margin: 0; font-size: 11.5px; line-height: 1.4; color: #333; }
+  .o { color: var(--orange); } .b { color: var(--blue); } .g { color: var(--green); }
+  .bar { display: flex; height: 11px; border-radius: 6px; overflow: hidden; margin: 8px 0 6px; }
+  .bar span { display: block; height: 100%; }
+  .legend { font-size: 11.5px; color: #444; display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--soft); text-align: left; font: 600 9.5px/1.2 Consolas, monospace; letter-spacing: .14em; color: #666; text-transform: uppercase; padding: 9px 9px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 9px; vertical-align: top; font-size: 12.5px; }
+  td.area { font-weight: 600; width: 22%; }
+  td.score { font: 700 12.5px/1.45 Consolas, monospace; white-space: nowrap; width: 12%; text-align: right; padding-right: 16px; }
+  th.score { text-align: right; padding-right: 16px; }
+  .note { background: var(--soft); border-radius: 10px; padding: 12px 16px; margin-top: 16px; }
+  .note strong.h { display: block; margin-bottom: 4px; }
+  .note ul { margin: 0; padding-left: 18px; }
+  .note li { margin: 3px 0; font-size: 12.5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid var(--line); border-top: 3px solid var(--grey); border-radius: 10px; padding: 11px 14px 12px; }
+  .box.bg { border-top-color: var(--green); } .box.bo { border-top-color: var(--orange); } .box.bb { border-top-color: var(--blue); }
+  .box .head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; margin-bottom: 4px; }
+  .box .head .n { font: 700 11px Consolas, monospace; }
+  .box.bg .head .n { color: var(--green); } .box.bo .head .n { color: var(--orange); } .box.bb .head .n { color: var(--blue); } .box .head .n.grey { color: #666; }
+  .box ul { margin: 0; padding-left: 17px; } .box li { margin: 4px 0; font-size: 12.3px; }
+  .pill { display: inline-block; color: #fff; font: 700 10px/1 Consolas, monospace; padding: 4px 8px; border-radius: 9px; }
+  .pill.red { background: var(--red); } .pill.or { background: var(--orange); } .pill.bl { background: var(--blue); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 11px; min-height: 205px; }
+  .step.today { border: 2px solid var(--orange); } .step.best { border: 2px solid var(--green); }
+  .step .k { font: 600 9px/1.3 Consolas, monospace; letter-spacing: .08em; color: #555; text-transform: uppercase; min-height: 2.6em; }
+  .step .s { font: 800 24px/1.1 "Segoe UI", Arial, sans-serif; margin: 4px 0 6px; }
+  .step ul { margin: 0; padding-left: 15px; } .step li { font-size: 11.6px; margin: 3px 0; line-height: 1.35; }
+  .small { font-size: 11.2px; color: #555; }
+  .cols3 th { width: 33.3%; } .cols3 td ul { margin: 0; padding-left: 16px; } .cols3 td li { margin: 3px 0; }
+  .decisions { list-style: none; padding: 0; margin: 6px 0 0; }
+  .decisions li { display: flex; gap: 10px; align-items: flex-start; margin: 9px 0; font-size: 13px; }
+  .decisions .num { flex: none; width: 21px; height: 21px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 11px/21px "Segoe UI", Arial; text-align: center; }
+  .sources { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; font-size: 10.8px; color: #555; }
+
+  .rank { display: grid; grid-template-columns: 170px 1fr 34px; gap: 8px; align-items: center; font-size: 11.6px; margin: 3px 0; }
+  .rank .t { height: 10px; background: var(--soft); border-radius: 5px; overflow: hidden; }
+  .rank .t span { display: block; height: 100%; background: #b9b9b3; }
+  .rank.own { font-weight: 700; } .rank.own .t span { background: var(--green); }
+  .rank .v { text-align: right; font: 700 11.5px Consolas, monospace; }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 6px; }
+  .tally .card { min-height: 0; }
+  .tally .card p { font-size: 11.6px; }
+  td.best { font: 600 12px Consolas, monospace; color: #666; text-align: right; width: 9%; padding-right: 14px; }
+</style>
+</head>
+<body>
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="kicker">Briefing for the Governor · 7 December 2026</div>
+  <div class="titlebar"><h1>Sthenara website: where it stands</h1><span class="pageno">Page 1 of 3</span></div>
+
+  <p class="lead"><strong>In short:</strong> the Sthenara website is built and tested. Judged on the website itself (its pages,
+  design, images, booking flow and speed) it scores 122 of 160 and ranks <strong>first of 20</strong> against 19 leading
+  cabin-stay and hotel websites, up from last place on 1 December.</p>
+
+  <div class="cards">
+    <div class="card"><div class="big g">122<small>/160</small></div><p>Website score against 19 leading cabin-stay and hotel websites: 1st of 20.</p></div>
+    <div class="card"><div class="big b">16 → 122</div><p>Score before (1 December, no website) and now.</p></div>
+    <div class="card"><div class="big g">+7</div><p>Points ahead of the best of the other 19 sites (115).</p></div>
+    <div class="card"><div class="big g">93%</div><p>Website work done: 56 of 60 tasks.</p></div>
+  </div>
+
+  <h2>Progress</h2>
+  <div class="bar" aria-hidden="true"><span style="width:93.3%;background:var(--green)"></span><span style="width:6.7%;background:var(--blue)"></span></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Done 56</span><span><i style="background:var(--blue)"></i>Next website improvements 4</span></div>
+
+  <h2>How the website scores</h2>
+  <table>
+    <thead><tr><th>Area</th><th class="score">Score</th><th style="text-align:right">Best</th><th>What we found</th></tr></thead>
+    <tbody>
+      <tr><td class="area">First impression</td><td class="score">7</td><td class="best">8</td><td>Full-width photo of the Panorama cabin above the clouds, a clear headline and a short statement of what Sthenara is.</td></tr>
+      <tr><td class="area">Booking and forms</td><td class="score">8–9</td><td class="best">8</td><td>One Book button. The Book, Groups and Host forms give a reference number and are <strong>tested end to end</strong>.</td></tr>
+      <tr><td class="area">Easy to use</td><td class="score">8</td><td class="best">8</td><td>Plain menu, clear labels, works on phones. Automated checks found <strong>0 accessibility problems</strong> on all 32 pages.</td></tr>
+      <tr><td class="area">Cabins and sites</td><td class="score">8–9</td><td class="best">9</td><td>Five cabin types with floor plans and four photos each; ten sites on real maps with region and departure-city filters.</td></tr>
+      <tr><td class="area">Prices and policies</td><td class="score">8–9</td><td class="best">7–8</td><td>From-prices, totals with their working, deposit and cancellation terms, and the senior citizen and PWD discount.</td></tr>
+      <tr><td class="area">Design and images</td><td class="score">7</td><td class="best">9</td><td>One calm palette and typeface across every page; cabin photos in every gallery and card.</td></tr>
+      <tr><td class="area">Things to do</td><td class="score">7</td><td class="best">8</td><td>Nearby places with times, food, and a page for each kind of setting.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <strong class="h">Important</strong>
+    <ul>
+      <li>Scores are out of 10 per area and judge the <strong>website as built</strong>: pages, layout, images, booking flow and speed, scored the same way for every site.</li>
+      <li>"Best" is the best of the other 19 websites in that area. The website runs on the development copy and is <strong>not yet online</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="titlebar" style="margin-top:0"><h1>What is done, what is next</h1><span class="pageno">Page 2 of 3</span></div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="box bg">
+      <div class="head"><span>Done</span><span class="n">56 tasks</span></div>
+      <ul>
+        <li><strong>Pages:</strong> all 14 planned pages built, including Gift a stay and Privacy</li>
+        <li><strong>Booking:</strong> Book, Groups and Host forms give a reference number; 14 end-to-end tests pass</li>
+        <li><strong>Cabins and sites:</strong> five cabin types with floor plans and photos; ten sites on real maps</li>
+        <li><strong>Finding a stay:</strong> region and departure-city filters; previous and next between cabins and sites</li>
+        <li><strong>Google:</strong> each page has its own description, share image and business details for search</li>
+        <li><strong>Quality:</strong> 0 accessibility problems on 32 pages; 225 automated checks pass; lighter images</li>
+      </ul>
+    </div>
+    <div class="box bb">
+      <div class="head"><span>Next website improvements</span><span class="n">4 tasks</span></div>
+      <ul>
+        <li><strong>Design:</strong> more varied page layouts, to close the gap in design and images (7 vs 9)</li>
+        <li><strong>Things to do:</strong> an activities and food guide for each site (7 vs 8)</li>
+        <li><strong>Story:</strong> a fuller About page (7 vs 8)</li>
+        <li><strong>Map:</strong> move to the stable Leaflet 2 release when it ships</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:26px">Where the website is behind the best site</h2>
+  <table>
+    <thead><tr><th>Area</th><th class="score">Sthenara</th><th style="text-align:right">Best</th><th>What closes the gap</th></tr></thead>
+    <tbody>
+      <tr><td class="area">Design and images</td><td class="score">7</td><td class="best">9</td><td>More varied layouts and image sizes from page to page</td></tr>
+      <tr><td class="area">First impression</td><td class="score">7</td><td class="best">8</td><td>A stronger first screen with one clear next step</td></tr>
+      <tr><td class="area">Place cards</td><td class="score">8</td><td class="best">9</td><td>Richer site cards (a line on what is nearby)</td></tr>
+      <tr><td class="area">Things to do</td><td class="score">7</td><td class="best">8</td><td>An activities and food guide for each site</td></tr>
+      <tr><td class="area">Brand story</td><td class="score">7</td><td class="best">8</td><td>A fuller About page</td></tr>
+      <tr><td class="area">Trust and proof</td><td class="score">2</td><td class="best">8</td><td>Scored on outside proof, which a website cannot create on its own</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="titlebar" style="margin-top:0"><h1>Against the 19 other websites</h1><span class="pageno">Page 3 of 3</span></div>
+
+  <div style="margin-top:16px"><div class="rank own"><span>1. Sthenara (website)</span><span class="t"><span style="width:76.2%"></span></span><span class="v">122</span></div><div class="rank"><span>2. The Ritz-Carlton</span><span class="t"><span style="width:71.9%"></span></span><span class="v">115</span></div><div class="rank"><span>3. Unplugged</span><span class="t"><span style="width:71.2%"></span></span><span class="v">114</span></div><div class="rank"><span>4. Huttopia</span><span class="t"><span style="width:68.8%"></span></span><span class="v">110</span></div><div class="rank"><span>5. Unyoked</span><span class="t"><span style="width:66.2%"></span></span><span class="v">106</span></div><div class="rank"><span>6. Ritz-Carlton Reserve</span><span class="t"><span style="width:66.2%"></span></span><span class="v">106</span></div><div class="rank"><span>7. Trailborn</span><span class="t"><span style="width:65.0%"></span></span><span class="v">104</span></div><div class="rank"><span>8. W Hotels</span><span class="t"><span style="width:65.0%"></span></span><span class="v">104</span></div><div class="rank"><span>9. Under Canvas</span><span class="t"><span style="width:61.9%"></span></span><span class="v">99</span></div><div class="rank"><span>10. The Luxury Collection</span><span class="t"><span style="width:61.9%"></span></span><span class="v">99</span></div><div class="rank"><span>11. CABN</span><span class="t"><span style="width:61.3%"></span></span><span class="v">98</span></div><div class="rank"><span>12. Westin</span><span class="t"><span style="width:59.4%"></span></span><span class="v">95</span></div><div class="rank"><span>13. EDITION</span><span class="t"><span style="width:58.8%"></span></span><span class="v">94</span></div><div class="rank"><span>14. JW Marriott</span><span class="t"><span style="width:58.8%"></span></span><span class="v">94</span></div><div class="rank"><span>15. Autograph Collection</span><span class="t"><span style="width:58.8%"></span></span><span class="v">94</span></div><div class="rank"><span>16. Postcard Cabins</span><span class="t"><span style="width:57.5%"></span></span><span class="v">92</span></div><div class="rank"><span>17. citizenM</span><span class="t"><span style="width:55.0%"></span></span><span class="v">88</span></div><div class="rank"><span>18. Tribute Portfolio</span><span class="t"><span style="width:41.2%"></span></span><span class="v">66</span></div><div class="rank"><span>19. Marriott Vacation Clubs</span><span class="t"><span style="width:41.2%"></span></span><span class="v">66</span></div><div class="rank"><span>20. St. Regis</span><span class="t"><span style="width:36.9%"></span></span><span class="v">59</span></div></div>
+  <p class="small" style="margin-top:8px">Total score out of 160 (16 areas, each out of 10). On 1 December, before the website existed, Sthenara scored 16 and ranked last.</p>
+
+  <h2>By area</h2>
+  <div class="tally">
+    <div class="card"><div class="big g">3</div><p><strong>Ahead of the best site:</strong> form labels, rates and offers, policies.</p></div>
+    <div class="card"><div class="big b">7</div><p><strong>Level with the best site:</strong> booking, navigation, wording, cabin pages, location, groups, phones.</p></div>
+    <div class="card"><div class="big o">6</div><p><strong>Behind the best site:</strong> first impression, place cards, things to do, trust, design, brand story.</p></div>
+  </div>
+
+  <div class="sources">Sources: Sthenara Site Benchmark and Build (19 websites, 16 areas scored out of 10; Sthenara scored on the website as built, 4 December 2026) and the website's dated change log. Full detail: "Sthenara Site Benchmark and Build" report.</div>
+</section>
+</body>
+</html>

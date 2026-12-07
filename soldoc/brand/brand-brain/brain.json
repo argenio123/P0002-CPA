@@ -3,7 +3,7 @@
   "slug": "sthenara",
   "project_root": "../../..",
   "built": "2026-12-01",
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "read_order": [
     "04-the-sthenara-system.md",
     "01-brand-kit.md",
@@ -85,7 +85,7 @@
       },
       {
         "path": "soldoc/benchmark/combined-report-data.json",
-        "what": "Combined benchmark and build report (scores 4 Dec 2026: confirmed 75/160, with samples 122/160, live 16), with the dated changelog (soldoc/benchmark/changelog.py)",
+        "what": "Combined benchmark and build report, scored on the website as built (owner, 7 Dec 2026: 122/160, 1st of 20), with the dated changelog (soldoc/benchmark/changelog.py)",
         "status": "current",
         "internal": true
       }
