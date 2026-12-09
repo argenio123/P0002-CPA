@@ -2781,6 +2781,16 @@
       "kind": "Fixed",
       "area": "Accessibility",
       "text": "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "The 3D map on /locations opens on the street map; Satellite and Terrain stay one tap away in the layers button."
+     },
+     {
+      "kind": "Removed",
+      "area": "Before you go",
+      "text": "The row of topic links under the question search box (The cabin, Booking and paying, Changes and weather, Getting there, House rules); the topic headings over the questions stay."
      }
     ]
    },
@@ -3062,6 +3072,93 @@
  },
  "design_tasks": {
   "intro": "Every task, 1 to 37, with where it stands on 9 December 2026 and the site in the top 20 it comes from, with a link to the page the research cites. Tasks 1 to 21 are the owner's own list; 22 onward are design tasks taken from what the best of the 19 other sites does, or going past them where none does it. Where no competitor is behind a task (a law, an owner decision or quality work), it says so. Links were read on 1 December 2026; a site may have moved a page since.",
+  "plan": {
+   "title": "Plan for 10 December",
+   "intro": "Website work only, in order, taken from the open tasks in the table below.",
+   "groups": [
+    [
+     "First thing (short)",
+     [
+      [
+       "Commit and push the FAQ change.",
+       "The topic links are removed and checked; push to dev and staging once approved."
+      ],
+      [
+       "Re-rate the report.",
+       "Score the 9 December work (live weather, map layers, review order, cabin card fixes, the FAQ change) before more is built."
+      ]
+     ]
+    ],
+    [
+     "Main work",
+     [
+      [
+       "Task 17: speed test on every page.",
+       "Speed has never been measured; the 3D map and live weather added weight this week. Measure every page and lighten the slow ones."
+      ],
+      [
+       "Task 5: page layouts.",
+       "Carry on page by page up to About, after The Ritz-Carlton, Ritz-Carlton Reserve, Unyoked and Trailborn."
+      ],
+      [
+       "Task 33: one icon set.",
+       "One line-icon set across the whole site, after The Ritz-Carlton and Ritz-Carlton Reserve."
+      ]
+     ]
+    ],
+    [
+     "If there's time",
+     [
+      [
+       "Task 35: “Which cabin suits you?” picker.",
+       "Three questions that narrow the choice, after Unyoked."
+      ],
+      [
+       "Task 34: “Add to calendar” and a printable stay summary",
+       "after “Send inquiry”, after Trailborn and Postcard Cabins."
+      ]
+     ]
+    ],
+    [
+     "Later this week",
+     [
+      [
+       "Task 31: “Tell me when it opens” sign-up",
+       "on each planned area's page; none of the 19 sites has one."
+      ],
+      [
+       "Task 32: field guide page",
+       "with five short illustrated guides, after Unyoked and Trailborn."
+      ],
+      [
+       "Task 36: smooth page-to-page transitions,",
+       "off for visitors who ask for less motion, after Ritz-Carlton Reserve and W Hotels."
+      ],
+      [
+       "Task 37: live gift card preview",
+       "on the gift page; none of the 19 sites has one."
+      ]
+     ]
+    ],
+    [
+     "Waiting on the owner",
+     [
+      [
+       "Task 21 (footer business name and DOT number):",
+       "ready to build, but stays empty until the registered name and DOT accreditation number are given."
+      ],
+      [
+       "Push to main:",
+       "main is still on an old version; nothing goes there until approved."
+      ],
+      [
+       "Live weather licence:",
+       "Open-Meteo is free for non-commercial use only. Choose its paid plan or another weather provider before launch."
+      ]
+     ]
+    ]
+   ]
+  },
   "owner_items": [
    {
     "n": 1,

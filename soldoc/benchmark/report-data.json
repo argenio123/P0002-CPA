@@ -2598,6 +2598,16 @@
       "kind": "Fixed",
       "area": "Accessibility",
       "text": "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "The 3D map on /locations opens on the street map; Satellite and Terrain stay one tap away in the layers button."
+     },
+     {
+      "kind": "Removed",
+      "area": "Before you go",
+      "text": "The row of topic links under the question search box (The cabin, Booking and paying, Changes and weather, Getting there, House rules); the topic headings over the questions stay."
      }
     ]
    },

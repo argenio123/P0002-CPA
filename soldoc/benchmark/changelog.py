@@ -38,6 +38,8 @@ _DAYS = [
         ("Added", "Locations", "A layers button on the 3D map for Map, Satellite or Terrain (as on the location pages' maps), and a full-screen button."),
         ("Removed", "Tried and reverted", "At the owner's request: a side-by-side comparison of the five cabin types on /the-cabin, built and removed the same day."),
         ("Fixed", "Accessibility", "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."),
+        ("Changed", "Locations", "The 3D map on /locations opens on the street map; Satellite and Terrain stay one tap away in the layers button."),
+        ("Removed", "Before you go", "The row of topic links under the question search box (The cabin, Booking and paying, Changes and weather, Getting there, House rules); the topic headings over the questions stay."),
     ]),
     ("2026-12-07", [
         ("Added", "Home", "The hero is a five-photo slideshow that crossfades every 7 seconds, with one long sentence under the headline (no pause button or dots, at the owner's request)."),

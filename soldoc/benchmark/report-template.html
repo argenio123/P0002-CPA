@@ -200,6 +200,7 @@ details.fold .body{padding:6px 0 4px 22px}
   <h2>Tasks and their references from the top 20</h2>
   <p id="dtIntro"></p>
   <p id="dtCounts" class="ba"></p>
+  <div id="dtPlan" class="box" hidden></div>
   <h3 id="dtOwnerTitle" hidden>The owner's list, 1 to 21</h3>
   <div class="scroll"><table id="dtOwner"></table></div>
   <h3>Design tasks from the top 20, 22 onward</h3>
@@ -516,6 +517,13 @@ if (R.design_tasks && (R.design_tasks.items || []).length) {
   const ref = d => `${d.from}${(d.links || []).length ? `<br><span class="muted">${d.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(" &middot; ")}</span>` : ""}`;
   const task = d => `${d.task}${d.note ? `<br><span class="muted">${d.note}</span>` : ""}`;
   const status = d => d.status ? `<span class="pill ${sc[d.status] || "p-mid"}">${d.status}</span>` : "";
+  const plan = R.design_tasks.plan;
+  if (plan && (plan.groups || []).length) {
+    // The next day's plan (owner, 9 Dec 2026): grouped, numbered steps.
+    $("dtPlan").hidden = false;
+    let n = 0;
+    $("dtPlan").innerHTML = `<h3>${plan.title}</h3>${plan.intro ? `<p class="muted">${plan.intro}</p>` : ""}` + plan.groups.map(([title, items]) => `<p><strong>${title}</strong></p><ol start="${n + 1}">${items.map(([lead, rest]) => (n++, `<li><strong>${lead}</strong> ${rest}</li>`)).join("")}</ol>`).join("");
+  }
   const owner = R.design_tasks.owner_items || [];
   const all = [...owner, ...R.design_tasks.items];
   if (all.some(d => d.status)) {

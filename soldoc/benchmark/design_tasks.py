@@ -159,6 +159,39 @@ DESIGN_TASKS = [
       where="New <code>src/components/gift/GiftCardPreview.tsx</code>", area="Rates and offers (ahead)", priority="Later"),
 ]
 
+# The plan for the next working day (owner asked "what are the tasks for tomorrow", 9 Dec 2026). Website work only,
+# from the open tasks above. Each group: a title and items of (bold lead, the rest).
+PLAN = {
+    "title": "Plan for 10 December",
+    "intro": "Website work only, in order, taken from the open tasks in the table below.",
+    "groups": [
+        ("First thing (short)", [
+            ("Commit and push the FAQ change.", "The topic links are removed and checked; push to dev and staging once approved."),
+            ("Re-rate the report.", "Score the 9 December work (live weather, map layers, review order, cabin card fixes, the FAQ change) before more is built."),
+        ]),
+        ("Main work", [
+            ("Task 17: speed test on every page.", "Speed has never been measured; the 3D map and live weather added weight this week. Measure every page and lighten the slow ones."),
+            ("Task 5: page layouts.", "Carry on page by page up to About, after The Ritz-Carlton, Ritz-Carlton Reserve, Unyoked and Trailborn."),
+            ("Task 33: one icon set.", "One line-icon set across the whole site, after The Ritz-Carlton and Ritz-Carlton Reserve."),
+        ]),
+        ("If there's time", [
+            ("Task 35: \u201cWhich cabin suits you?\u201d picker.", "Three questions that narrow the choice, after Unyoked."),
+            ("Task 34: \u201cAdd to calendar\u201d and a printable stay summary", "after \u201cSend inquiry\u201d, after Trailborn and Postcard Cabins."),
+        ]),
+        ("Later this week", [
+            ("Task 31: \u201cTell me when it opens\u201d sign-up", "on each planned area's page; none of the 19 sites has one."),
+            ("Task 32: field guide page", "with five short illustrated guides, after Unyoked and Trailborn."),
+            ("Task 36: smooth page-to-page transitions,", "off for visitors who ask for less motion, after Ritz-Carlton Reserve and W Hotels."),
+            ("Task 37: live gift card preview", "on the gift page; none of the 19 sites has one."),
+        ]),
+        ("Waiting on the owner", [
+            ("Task 21 (footer business name and DOT number):", "ready to build, but stays empty until the registered name and DOT accreditation number are given."),
+            ("Push to main:", "main is still on an old version; nothing goes there until approved."),
+            ("Live weather licence:", "Open-Meteo is free for non-commercial use only. Choose its paid plan or another weather provider before launch."),
+        ]),
+    ],
+}
+
 DESIGN_TASKS_SECTION = {
     "intro": (
         f"Every task, 1 to 37, with where it stands on {AS_OF} and the site in the top 20 it comes from, with a link to "
@@ -167,6 +200,7 @@ DESIGN_TASKS_SECTION = {
         "task (a law, an owner decision or quality work), it says so. Links were read on 1 December 2026; a site may "
         "have moved a page since."
     ),
+    "plan": PLAN,
     "owner_items": OWNER_TASKS,
     "items": DESIGN_TASKS,
 }
