@@ -2460,6 +2460,233 @@
   "intro": "Every change to the site build, by the day it was made (dev branch, not live yet). Newest first.",
   "days": [
    {
+    "date": "2026-12-09",
+    "label": "Wednesday 9 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "The hero stays pinned under the header while the statement slides up over it like a curtain, and slides back down on the way up, as on the BaseCamp home page; the hero words replay when it is back in view."
+     },
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "Four setting cards under the statement (Highlands, Coast, Farms and fields, Forest and water): tall concept photos with the setting's name; on hover the photo darkens and the setting's short line rises in; each opens its /places page."
+     },
+     {
+      "kind": "Changed",
+      "area": "Header",
+      "text": "Clicking the Sthenara name goes straight to the top of the home page, with no scrolling animation."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Guest reviews as a strip of cards that keeps drifting sideways (it does not stop on hover), running to the right edge of the screen, with a \"Read the reviews\" link."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "The four setting photos under the statement made bigger, so the statement and the photos fill one screen; the labels are unchanged."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Where you'll stay shows five site cards and a \"See all the locations\" link."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "\"How far do you want to go?\" (under 3 hours, half a day, a flight away) with Dates and an \"Ask about a stay\" button that opens /book with the dates filled in."
+     },
+     {
+      "kind": "Added",
+      "area": "Forms",
+      "text": "Dropdowns and a date calendar in the Sthenara look in place of the browser's own: white rounded lists with a tick on the chosen option, and a month calendar that marks the nights between the two dates."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A full-screen 3D map of all ten areas (satellite view over real ground heights, tilted), from the top of the section down to the footer."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "Clicking a dot on the map flies down to the area while circling round it, then opens the site's card over the map; the map keeps slowly circling until touched. A click on the map or outside it, Escape or the card's X closes it."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "The filter inside the map, top left, stacked, as frosted glass: hidden at first, opened and closed with a filter button under the zoom buttons, and closed by a click on the map, fading in and out."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Two dropdowns, Island group (Luzon, Visayas, Mindanao) and Region (only the regions of the chosen group, e.g. CALABARZON, Central Visayas), in place of the departure city. Every choice moves the 3D map to frame the matching areas and dims the rest."
+     },
+     {
+      "kind": "Changed",
+      "area": "Privacy",
+      "text": "The list of map services names Amazon Web Services, which supplies the ground heights for the 3D map."
+     },
+     {
+      "kind": "Removed",
+      "area": "Locations",
+      "text": "The departure-city filter (\"Travelling from\"), the region filter, and the card list under the map on /locations: each site's card now opens from its dot. The home page keeps its cards."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a trip finder and then a stay search bar on the home hero (both moved to /locations), a six-field filter in two rows, a map beside the card list, and a single combined Where list."
+     },
+     {
+      "kind": "Removed",
+      "area": "Locations",
+      "text": "The three distance choices (under 3 hours, half a day, a flight away) from \"How far do you want to go?\", which stays as the heading of the map's filter."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Every dot on the 3D map in one colour; the open site's own colour was dropped (its card and screen-reader name still say it is open)."
+     },
+     {
+      "kind": "Changed",
+      "area": "Photos",
+      "text": "One photo style: the same warm colour grade baked into every concept image, and one crop shape per kind of slot: cards 3:2, tall tiles 4:5."
+     },
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "\"How we look after you\": four promises from the existing terms (nothing to pay to ask, rebooking for a typhoon, when you hear back, the senior and PWD discount), on the home page and above the /book form."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "\"A day here\" on each location page: a morning, an afternoon and an evening at the site, from its own nearby places and food."
+     },
+     {
+      "kind": "Changed",
+      "area": "Layout",
+      "text": "Full-width sections: the cabin and site cards, the scenery strip, Where you'll find it and the reviews run across the screen (up to 1,920 px) instead of the centre column."
+     },
+     {
+      "kind": "Removed",
+      "area": "Site",
+      "text": "The light sweep over photos on hover, on every page."
+     },
+     {
+      "kind": "Added",
+      "area": "Cabin types",
+      "text": "On wheels and What's included on one screen on every cabin type page: the trailer facts and photo above, a plain four-icon row below (linen, toiletries, kitchen kit, drinking water), fitted to the screen without scrolling."
+     },
+     {
+      "kind": "Changed",
+      "area": "Reviews",
+      "text": "Each review reads photo and name, where they stayed, the stars, then the words; two reviews to a row on large screens."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cards",
+      "text": "Cabin cards without the fact chips (sleeps, floor area, bed); the home page's wide cabin card is shorter with its words centred, and the home page's cabin cards show no prices."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A live panel on each location page's map: the site's clock in Philippine time, the weather now (Open-Meteo, refreshed every 10 minutes), today's sunrise and sunset worked out for the site, where the sun is in the day, and a count-down to the next sunrise or sunset."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A layers button on the 3D map for Map, Satellite or Terrain (as on the location pages' maps), and a full-screen button."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a side-by-side comparison of the five cabin types on /the-cabin, built and removed the same day."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Accessibility",
+      "text": "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."
+     }
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "label": "Monday 7 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "The hero is a five-photo slideshow that crossfades every 7 seconds, with one long sentence under the headline (no pause button or dots, at the owner's request)."
+     },
+     {
+      "kind": "Changed",
+      "area": "Heroes",
+      "text": "Every page has a short hero in one shared layout, with new headlines: \"Your cabin on wheels\", \"Your next view\", \"Ready for your stay\", \"Your group, one site\" and \"Built to move\"; the figures strip under the heroes was removed."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cards",
+      "text": "Cabin and site cards: bigger photos, the first card featured, photos wipe open, a light sweep on hover, a moving arrow, a full-width \"See the cabin\" / \"See the site\" button and a smaller map inset."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Concept strip cards about twice the size, each with a short line and opening its setting page; \"Before you go\" as four link cards; the \"Hold and drag\" hint removed."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cabin types",
+      "text": "Each type page: a home-style hero, a one-line statement, Inside and the floor plan in one plain section that fits one screen, and a full-screen gallery with a short description under each photo and a grey loading shimmer."
+     },
+     {
+      "kind": "Changed",
+      "area": "The cabin",
+      "text": "\"The cabin can move\" as a full-width dark band over a cabin photo with a short description; the same band on every location page."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Location pages open on the site's own photo; a slim one-row site bar with a Terms dropdown appears after the hero; shorter fact-strip values."
+     },
+     {
+      "kind": "Changed",
+      "area": "Before you go",
+      "text": "Terms in short, simple words that fit one screen; arrival as a timeline; packing as a tick-off checklist; questions with a search box."
+     },
+     {
+      "kind": "Changed",
+      "area": "About",
+      "text": "A \"Sthenara in brief\" introduction (three steps with icons, two photos, counts and four facts) and chapters re-laid out without numbers: the letter on a card over a photo, a full-width photo band, tabs, and a photo with an overlapping card."
+     },
+     {
+      "kind": "Changed",
+      "area": "Copy",
+      "text": "Plain, simple English across the whole site."
+     },
+     {
+      "kind": "Added",
+      "area": "Reviews",
+      "text": "Tanay Ridge's 30 example reviews and 25 example \"waiting to open\" notes for each planned area (225), each with an AI-made portrait marked \"AI\" and labelled as examples."
+     },
+     {
+      "kind": "Removed",
+      "area": "Site",
+      "text": "Photo counters (\"03 / 04\"), the About Reviews chapter and \"What the name means\", the key-times strip and jump bar on Before you go."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a moving sheen and then a towed-cabin animation on the header logo."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Floor plan",
+      "text": "The \"2.5 m\" label on the floor plans was cut off."
+     }
+    ]
+   },
+   {
     "date": "2026-12-04",
     "label": "Friday 4 December 2026",
     "items": [
@@ -2722,133 +2949,609 @@
   "now_label": "Now (4 Dec build)"
  },
  "design_tasks": {
-  "intro": "Tasks 1 to 21 are on the owner's list. These follow on from 21: design work on the website only, each taken from what the best of the 19 other sites does, or going past them where none does it. They aim first at the six areas where Sthenara is still behind the best site (First screen, Place cards, Experiences and dining, Trust and proof, Visual design, Brand story). Left out on purpose: a 360&deg; view and the map library upgrade (owner: do not add), and anything that needs people, such as real photos or reviews.",
+  "intro": "Every task, 1 to 37, with where it stands on 9 December 2026 and the site in the top 20 it comes from, with a link to the page the research cites. Tasks 1 to 21 are the owner's own list; 22 onward are design tasks taken from what the best of the 19 other sites does, or going past them where none does it. Where no competitor is behind a task (a law, an owner decision or quality work), it says so. Links were read on 1 December 2026; a site may have moved a page since.",
+  "owner_items": [
+   {
+    "n": 1,
+    "task": "Use the combined report link to fix the issues; the AI images are finished.",
+    "status": "Built",
+    "from": "The whole set of 19 sites, with Postcard Cabins as the main reference",
+    "links": [
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 2,
+    "task": "More design layout, animation and images, and keep the report up to date with the fixes and additions from the top 20.",
+    "status": "Built",
+    "from": "The whole set of 19 sites, with Postcard Cabins as the main reference",
+    "links": [
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 3,
+    "task": "The combined report compares Sthenara with 19 competitor sites and lists the owner's decisions.",
+    "status": "Built",
+    "from": "The whole set of 19 sites",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 4,
+    "task": "The build report tracks what has been built on the site and what is still missing.",
+    "status": "Built",
+    "from": "The whole set of 19 sites",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 5,
+    "task": "Modify the design layout of each page, from the home page to About.",
+    "status": "Ongoing",
+    "from": "The visual design leaders: The Ritz-Carlton 9, Ritz-Carlton Reserve 9, Unyoked 8, Trailborn 8",
+    "links": [
+     {
+      "label": "The Ritz-Carlton",
+      "url": "https://www.ritzcarlton.com/en/"
+     },
+     {
+      "label": "Ritz-Carlton Reserve",
+      "url": "https://www.ritzcarlton.com/en/reserve/"
+     },
+     {
+      "label": "Unyoked",
+      "url": "https://unyoked.co/"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 6,
+    "task": "Build /privacy, a privacy notice under the Book, Groups and Host forms, and a Privacy link in the footer.",
+    "status": "Built",
+    "from": "No competitor: Philippine law, the Data Privacy Act (RA 10173), decision 17",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 7,
+    "task": "The senior citizen and PWD discount on the /book check step and terms box, and the /before-you-go policy table.",
+    "status": "Built",
+    "from": "No competitor: Philippine law, RA 9994 and RA 10754",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 8,
+    "task": "Build the /gift “Gift a stay” page.",
+    "status": "Built",
+    "from": "Unyoked and CABN: a gift page",
+    "links": [
+     {
+      "label": "Unyoked, gift",
+      "url": "https://unyoked.co/gift"
+     },
+     {
+      "label": "CABN, gift",
+      "url": "https://cabn.life/gift/"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 9,
+    "task": "A reviews block on the location and cabin type pages, “No reviews yet” until there are reviews.",
+    "status": "Built",
+    "from": "No single site; the trust and proof leaders: Unplugged 8, Unyoked 6, Postcard Cabins 4",
+    "links": [
+     {
+      "label": "Unplugged",
+      "url": "https://unplugged.rest/"
+     },
+     {
+      "label": "Unyoked",
+      "url": "https://unyoked.co/"
+     },
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     }
+    ],
+    "note": "9 Dec: each review now reads photo and name, where they stayed, stars, then the words; full width, two to a row on large screens.",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 10,
+    "task": "Accommodation structured data (LodgingBusiness) on the location and cabin type pages.",
+    "status": "Built",
+    "from": "No competitor: from the report's search check of all 20 sites",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 11,
+    "task": "A departure-city filter (“From Manila”, “From Cebu”) on /locations.",
+    "status": "Replaced",
+    "from": "Postcard Cabins: departure cities and “Just 90 minutes from Chicago”; Unyoked: browse by “Escape From” city; Unplugged: “1hr from London” tags; Huttopia: drive time in card titles",
+    "links": [
+     {
+      "label": "Postcard Cabins, Great Lakes",
+      "url": "https://www.postcardcabins.com/greatlakes/"
+     },
+     {
+      "label": "Postcard Cabins, locations",
+      "url": "https://www.marriott.com/brands/outdoor-collection/locations.mi"
+     },
+     {
+      "label": "Unyoked, Sydney",
+      "url": "https://bookings.unyoked.co/au/sydney"
+     },
+     {
+      "label": "Unplugged, cabin locations",
+      "url": "https://unplugged.rest/cabin-locations"
+     },
+     {
+      "label": "Huttopia",
+      "url": "https://europe.huttopia.com/en/"
+     }
+    ],
+    "note": "Built 4 Dec; on 9 Dec the owner replaced it with Island group and Region in the 3D map's filter.",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 12,
+    "task": "Make the map provider switchable by an environment key.",
+    "status": "Built",
+    "from": "No competitor: the owner's decision 18",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 13,
+    "task": "A virtual tour or 360° view on each cabin type page.",
+    "status": "Do not add",
+    "from": "Huttopia: a virtual tour on its cabin pages",
+    "links": [
+     {
+      "label": "Huttopia, cabin page",
+      "url": "https://europe.huttopia.com/en/hebergement/cabane-camping/?sites%5B0%5D=872"
+     }
+    ],
+    "note": "Owner, 4 Dec: “not my style”.",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 14,
+    "task": "Upgrade the map from Leaflet 2.0.0-beta.5 to the stable 2.0 release.",
+    "status": "Do not add",
+    "from": "No competitor: technical",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 15,
+    "task": "Each location and cabin type page's own meta description and share image.",
+    "status": "Built",
+    "from": "No competitor: from the report's search check of all 20 sites",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 16,
+    "task": "Every page in the sitemap (cabin types, planned areas, /privacy, /gift).",
+    "status": "Built",
+    "from": "No competitor: from the report's search check (W Hotels lists 1,397 URLs)",
+    "links": [
+     {
+      "label": "W Hotels",
+      "url": "https://whotels.com/"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 17,
+    "task": "A speed test on every page, and fix the slow ones.",
+    "status": "Not yet",
+    "from": "No competitor: the report never tested speed",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 18,
+    "task": "Convert the remaining concept images to WebP within the size guide.",
+    "status": "Built",
+    "from": "No competitor: the site's own image size guide",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 19,
+    "task": "An accessibility pass on every page: keyboard, focus, colour contrast and alt text.",
+    "status": "Built",
+    "from": "No competitor: quality work",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 20,
+    "task": "End-to-end tests for the Book, Groups and Host inquiry forms.",
+    "status": "Built",
+    "from": "No competitor: quality work",
+    "links": [],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   },
+   {
+    "n": 21,
+    "task": "Footer slots for the registered business name and DOT accreditation number, shown once filled in.",
+    "status": "Not yet",
+    "from": "The trust and proof leaders: Unplugged 8, Unyoked 6, Postcard Cabins 4 (decision 11)",
+    "links": [
+     {
+      "label": "Unplugged",
+      "url": "https://unplugged.rest/"
+     },
+     {
+      "label": "Unyoked",
+      "url": "https://unyoked.co/"
+     },
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     }
+    ],
+    "note": "",
+    "where": "",
+    "area": "",
+    "priority": ""
+   }
+  ],
   "items": [
    {
     "n": 22,
-    "task": "A one-question trip finder on the home page, “How far do you want to go?” (under 3 hours, half a day, a flight away), that filters the place cards under it.",
-    "where": "New <code>src/components/home/TripFinder.tsx</code>; <code>src/components/home/FirstSite.tsx</code>",
+    "task": "A trip finder, “How far do you want to go?” (under 3 hours, half a day, a flight away), that filters the place cards.",
+    "status": "Changed",
     "from": "Unyoked: one “how far do you want to travel” question on its home page",
+    "links": [
+     {
+      "label": "Unyoked",
+      "url": "https://unyoked.co/"
+     }
+    ],
+    "note": "9 Dec: moved to /locations; the three distance choices were taken out at the owner's request, and the heading now tops the map's filter (Island group, Region, Dates).",
+    "where": "<code>src/components/locations/LocationsExplorer.tsx</code>",
     "area": "First screen (7 vs 8)",
     "priority": "Build first"
    },
    {
     "n": 23,
-    "task": "A stay search bar on the home hero with a label above each field (Where, Dates with the night count, Guests) that opens /book with those answers filled in.",
-    "where": "<code>src/components/home/Hero.tsx</code>, new <code>HeroSearch.tsx</code>; <code>src/app/book/page.tsx</code> reads them",
+    "task": "A stay search bar with a label above each field (Where, Dates with the number of nights, Guests) that opens /book filled in.",
+    "status": "Changed",
     "from": "The Ritz-Carlton: “DATES (1 NIGHT)” labels; Postcard Cabins: a label above every search field",
+    "links": [
+     {
+      "label": "The Ritz-Carlton",
+      "url": "https://www.ritzcarlton.com/en/"
+     },
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     }
+    ],
+    "note": "9 Dec: moved from the home hero to /locations and cut to Dates and “Ask about a stay” (owner: a very simple filter).",
+    "where": "<code>src/components/book/StayBar.tsx</code>",
     "area": "First screen (7 vs 8), Booking entry",
     "priority": "Build first"
    },
    {
     "n": 24,
-    "task": "One map of all ten areas beside the list on /locations: pointing at a card lights up its area on the map, and tapping an area scrolls to its card.",
-    "where": "<code>src/components/locations/LocationsExplorer.tsx</code>, <code>src/components/locations/AreaMap.tsx</code> (all-sites view)",
+    "task": "One map of all ten areas on /locations.",
+    "status": "Built",
     "from": "Unyoked: “Escape From” city pages with a clustered map",
+    "links": [
+     {
+      "label": "Unyoked, Sydney",
+      "url": "https://bookings.unyoked.co/au/sydney"
+     }
+    ],
+    "note": "9 Dec: a full-screen 3D map; a dot flies down to its area and opens the site's card; Map, Satellite or Terrain, and full screen.",
+    "where": "<code>src/components/locations/AreasMap3D.tsx</code>",
     "area": "Place cards (8 vs 9)",
     "priority": "Build first"
    },
    {
     "n": 25,
-    "task": "A “A day here” block on each location page: morning, afternoon and evening, built from the Nearby list, the food answer and the grill.",
-    "where": "<code>src/app/locations/[site]/page.tsx</code>, values in <code>src/content/site.ts</code> and <code>src/content/areas.ts</code>",
-    "from": "Trailborn and The Ritz-Carlton: things-to-do pages per property",
+    "task": "“A day here” on each location page: morning, afternoon and evening.",
+    "status": "Built",
+    "from": "Trailborn and The Ritz-Carlton: things-to-do pages for each property",
+    "links": [
+     {
+      "label": "Trailborn, field guide",
+      "url": "https://www.trailborn.com/jackson-hole/field-guide/"
+     },
+     {
+      "label": "The Ritz-Carlton, experiences",
+      "url": "https://www.ritzcarlton.com/en/hotels/nyccp-the-ritz-carlton-new-york-central-park/experiences/"
+     }
+    ],
+    "note": "",
+    "where": "<code>src/components/locations/ADayHere.tsx</code>",
     "area": "Experiences and dining (7 vs 8)",
     "priority": "Build first"
    },
    {
     "n": 26,
-    "task": "One photo style across the site: the same warm colour grade on every concept image and one crop per slot (cards 4:5, wide bands 16:9, heroes 3:2).",
-    "where": "<code>public/images/concept/</code> (re-export), the image slots in <code>src/components/</code>",
+    "task": "One photo style: the same colour grade on every concept image and one crop shape per kind of slot.",
+    "status": "Built",
     "from": "Postcard Cabins: the same photo style everywhere (cabin, fire pit, view through the bed window)",
+    "links": [
+     {
+      "label": "Postcard Cabins, Great Lakes",
+      "url": "https://www.postcardcabins.com/greatlakes/"
+     }
+    ],
+    "note": "Built: cards 3:2 and tall tiles 4:5, one warm grade baked into every concept image.",
+    "where": "<code>scripts/grade-photos.mjs</code>, <code>src/lib/photoStyle.ts</code>",
     "area": "Visual design (7 vs 9)",
     "priority": "Build first"
    },
    {
     "n": 27,
-    "task": "A “How we look after you” band on the home page and /book: four short promises with icons (no payment until we confirm, free rebooking for a typhoon signal, a reply the same day, senior and PWD discount), from the existing terms.",
-    "where": "New <code>src/components/home/Promises.tsx</code>; <code>src/app/book/page.tsx</code>",
+    "task": "“How we look after you” on the home page and /book: four promises from the existing terms.",
+    "status": "Built",
     "from": "Unplugged: plain promises printed at its booking box",
+    "links": [
+     {
+      "label": "Unplugged, Barclay cabin",
+      "url": "https://unplugged.rest/cabins/barclay"
+     }
+    ],
+    "note": "",
+    "where": "<code>src/components/home/Promises.tsx</code>",
     "area": "Trust and proof (2 vs 8)",
     "priority": "Build first"
    },
    {
     "n": 28,
-    "task": "Compare the five cabin types side by side on /the-cabin: sleeps, floor area, beds, loft, trailer length, from-price and who each suits.",
-    "where": "New <code>src/components/cabin/CompareTypes.tsx</code> in <code>src/app/the-cabin/page.tsx</code>",
+    "task": "Compare the five cabin types side by side on /the-cabin.",
+    "status": "Removed",
     "from": "The Ritz-Carlton: room list with one spec line and size; Huttopia: floor area and bed sizes per cabin",
+    "links": [
+     {
+      "label": "The Ritz-Carlton, rooms",
+      "url": "https://www.ritzcarlton.com/en/hotels/nyccp-the-ritz-carlton-new-york-central-park/rooms/"
+     },
+     {
+      "label": "Huttopia, cabin page",
+      "url": "https://europe.huttopia.com/en/hebergement/cabane-camping/?sites%5B0%5D=872"
+     }
+    ],
+    "note": "Built 9 Dec, then removed the same day at the owner's request.",
+    "where": "/the-cabin",
     "area": "Cabin and room pages (level, 9)",
     "priority": "Build next"
    },
    {
     "n": 29,
-    "task": "A plain four-icon “What's included” row on each cabin type page (bed and linen, hot shower, kitchenette, grill on the deck), not clickable, like the Inside section.",
-    "where": "<code>src/app/the-cabin/[type]/page.tsx</code>, under the statement",
+    "task": "A plain four-icon “What's included” row on each cabin type page, not clickable.",
+    "status": "Built",
     "from": "Postcard Cabins: four-icon “What's included” row; Under Canvas: “SLEEPS / BATHROOM / GREAT FOR” row",
+    "links": [
+     {
+      "label": "Postcard Cabins",
+      "url": "https://www.marriott.com/brands/outdoor-collection/postcard-cabins.mi"
+     },
+     {
+      "label": "Under Canvas, tents",
+      "url": "https://www.undercanvas.com/tents/"
+     }
+    ],
+    "note": "9 Dec: one screen with On wheels (the trailer facts and photo above, the four icons below).",
+    "where": "<code>src/components/cabin/WhatsIncluded.tsx</code>",
     "area": "Cabin and room pages (level, 9)",
     "priority": "Build next"
    },
    {
     "n": 30,
-    "task": "Today's weather, the next three days, and sunrise and sunset times on each location page, from a free forecast service.",
-    "where": "New <code>src/components/locations/Weather.tsx</code> in <code>src/app/locations/[site]/page.tsx</code>",
+    "task": "Live weather and sunrise and sunset times on each location page.",
+    "status": "Built",
     "from": "Goes past the set: Huttopia and Under Canvas give only a fixed climate or season note",
+    "links": [
+     {
+      "label": "Under Canvas, Zion",
+      "url": "https://www.undercanvas.com/camps/zion/"
+     },
+     {
+      "label": "Huttopia",
+      "url": "https://europe.huttopia.com/en/"
+     }
+    ],
+    "note": "9 Dec: a panel on the location map: the site's clock, weather now (Open-Meteo, every 10 minutes), today's sunrise and sunset, and a count-down to the next. No three-day forecast.",
+    "where": "<code>src/components/locations/SiteNow.tsx</code>",
     "area": "Experiences and dining (7 vs 8)",
     "priority": "Build next"
    },
    {
     "n": 31,
-    "task": "A “Tell me when it opens” sign-up on each planned area's page, saved like the inquiries, beside the waiting notes.",
-    "where": "New <code>src/components/locations/NotifyMe.tsx</code>; <code>src/app/api/</code>",
+    "task": "A “Tell me when it opens” sign-up on each planned area's page.",
+    "status": "Not yet",
     "from": "Goes past the set: no site lets guests follow a site that is not open yet",
+    "links": [],
+    "note": "",
+    "where": "New <code>src/components/locations/NotifyMe.tsx</code>",
     "area": "Place cards (8 vs 9)",
     "priority": "Build next"
    },
    {
     "n": 32,
-    "task": "A field guide page, /guide, with five short illustrated guides: how a cabin on wheels moves, packing for the highlands, a first night without Wi-Fi, cooking on the grill, and getting there by public transport.",
-    "where": "New <code>src/app/guide/</code>; footer and Before you go link to it",
+    "task": "A /guide field guide page with five short illustrated guides.",
+    "status": "Not yet",
     "from": "Unyoked: a field guide for guests; Unplugged and Unyoked score 8 on Brand story",
+    "links": [
+     {
+      "label": "Unyoked, guest help",
+      "url": "https://help.unyoked.co/en/articles/13843965-where-do-i-find-my-cabin-directions"
+     },
+     {
+      "label": "Trailborn, field guide",
+      "url": "https://www.trailborn.com/jackson-hole/field-guide/"
+     }
+    ],
+    "note": "",
+    "where": "New <code>src/app/guide/</code>",
     "area": "Brand story (7 vs 8)",
     "priority": "Build next"
    },
    {
     "n": 33,
-    "task": "One line-icon set (same stroke, Lagoon) used for facts, steps, policies, the included row and the footer, in place of the mixed dots and symbols.",
-    "where": "New <code>src/components/ui/Icon.tsx</code> (move the About icons there)",
+    "task": "One line-icon set across the whole site.",
+    "status": "Not yet",
     "from": "The Ritz-Carlton and Ritz-Carlton Reserve: one consistent icon and type system (Visual design 9)",
+    "links": [
+     {
+      "label": "The Ritz-Carlton",
+      "url": "https://www.ritzcarlton.com/en/"
+     },
+     {
+      "label": "Ritz-Carlton Reserve",
+      "url": "https://www.ritzcarlton.com/en/reserve/"
+     }
+    ],
+    "note": "",
+    "where": "New <code>src/components/ui/Icon.tsx</code>",
     "area": "Visual design (7 vs 9)",
     "priority": "Build next"
    },
    {
     "n": 34,
-    "task": "After “Send inquiry”: “Add to calendar” (check-in 2 PM, check-out 11 AM) and a printable stay summary with the reference.",
-    "where": "<code>src/components/book/Handoff.tsx</code>, new <code>src/lib/ics.ts</code>",
+    "task": "“Add to calendar” and a printable stay summary after “Send inquiry”.",
+    "status": "Not yet",
     "from": "Trailborn: exact times in its FAQ; Postcard Cabins: a three-step arrival explainer",
+    "links": [
+     {
+      "label": "Trailborn, FAQ",
+      "url": "https://www.trailborn.com/jackson-hole/faq/"
+     },
+     {
+      "label": "Postcard Cabins, FAQs",
+      "url": "https://www.marriott.com/brands/outdoor-collection/faqs.mi"
+     }
+    ],
+    "note": "",
+    "where": "<code>src/components/book/Handoff.tsx</code>, new <code>src/lib/ics.ts</code>",
     "area": "Booking entry (level, 8)",
     "priority": "Later"
    },
    {
     "n": 35,
-    "task": "A “Which cabin suits you?” picker on /the-cabin: three questions (how many guests, stairs to a loft or not, view or budget) that point to one cabin type.",
-    "where": "New <code>src/components/cabin/CabinPicker.tsx</code>",
+    "task": "A “Which cabin suits you?” three-question picker.",
+    "status": "Not yet",
     "from": "Unyoked: a one-question quiz that narrows the choice",
+    "links": [
+     {
+      "label": "Unyoked",
+      "url": "https://unyoked.co/"
+     }
+    ],
+    "note": "",
+    "where": "New <code>src/components/cabin/CabinPicker.tsx</code>",
     "area": "Labels and microcopy, Cabin and room pages",
     "priority": "Later"
    },
    {
     "n": 36,
-    "task": "Smooth page-to-page transitions: a card's photo grows into the next page's hero; off for visitors who ask for reduced motion.",
-    "where": "<code>src/app/layout.tsx</code>, cards in <code>src/components/</code> (View Transitions)",
+    "task": "Smooth page-to-page transitions, off for visitors who ask for reduced motion.",
+    "status": "Not yet",
     "from": "Ritz-Carlton Reserve and W Hotels: polished page changes (Visual design 9 and 8)",
+    "links": [
+     {
+      "label": "Ritz-Carlton Reserve",
+      "url": "https://www.ritzcarlton.com/en/reserve/"
+     },
+     {
+      "label": "W Hotels",
+      "url": "https://whotels.com/"
+     }
+    ],
+    "note": "",
+    "where": "<code>src/app/layout.tsx</code> (View Transitions)",
     "area": "Visual design (7 vs 9)",
     "priority": "Later"
    },
    {
     "n": 37,
-    "task": "A live preview on /gift: the gift card redraws as the buyer types the name, the message and the stay, and can be saved as an image.",
-    "where": "<code>src/components/gift/GiftForm.tsx</code>, new <code>GiftCardPreview.tsx</code>",
+    "task": "A live gift card preview on /gift.",
+    "status": "Not yet",
     "from": "Goes past the set: none of the 20 previews a gift before it is sent",
+    "links": [],
+    "note": "",
+    "where": "New <code>src/components/gift/GiftCardPreview.tsx</code>",
     "area": "Rates and offers (ahead)",
     "priority": "Later"
    }

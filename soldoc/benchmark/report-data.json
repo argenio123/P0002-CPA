@@ -2451,6 +2451,233 @@
   "intro": "Every change to the site build, by the day it was made (dev branch, not live yet). Newest first.",
   "days": [
    {
+    "date": "2026-12-09",
+    "label": "Wednesday 9 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "The hero stays pinned under the header while the statement slides up over it like a curtain, and slides back down on the way up, as on the BaseCamp home page; the hero words replay when it is back in view."
+     },
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "Four setting cards under the statement (Highlands, Coast, Farms and fields, Forest and water): tall concept photos with the setting's name; on hover the photo darkens and the setting's short line rises in; each opens its /places page."
+     },
+     {
+      "kind": "Changed",
+      "area": "Header",
+      "text": "Clicking the Sthenara name goes straight to the top of the home page, with no scrolling animation."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Guest reviews as a strip of cards that keeps drifting sideways (it does not stop on hover), running to the right edge of the screen, with a \"Read the reviews\" link."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "The four setting photos under the statement made bigger, so the statement and the photos fill one screen; the labels are unchanged."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Where you'll stay shows five site cards and a \"See all the locations\" link."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "\"How far do you want to go?\" (under 3 hours, half a day, a flight away) with Dates and an \"Ask about a stay\" button that opens /book with the dates filled in."
+     },
+     {
+      "kind": "Added",
+      "area": "Forms",
+      "text": "Dropdowns and a date calendar in the Sthenara look in place of the browser's own: white rounded lists with a tick on the chosen option, and a month calendar that marks the nights between the two dates."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A full-screen 3D map of all ten areas (satellite view over real ground heights, tilted), from the top of the section down to the footer."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "Clicking a dot on the map flies down to the area while circling round it, then opens the site's card over the map; the map keeps slowly circling until touched. A click on the map or outside it, Escape or the card's X closes it."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "The filter inside the map, top left, stacked, as frosted glass: hidden at first, opened and closed with a filter button under the zoom buttons, and closed by a click on the map, fading in and out."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Two dropdowns, Island group (Luzon, Visayas, Mindanao) and Region (only the regions of the chosen group, e.g. CALABARZON, Central Visayas), in place of the departure city. Every choice moves the 3D map to frame the matching areas and dims the rest."
+     },
+     {
+      "kind": "Changed",
+      "area": "Privacy",
+      "text": "The list of map services names Amazon Web Services, which supplies the ground heights for the 3D map."
+     },
+     {
+      "kind": "Removed",
+      "area": "Locations",
+      "text": "The departure-city filter (\"Travelling from\"), the region filter, and the card list under the map on /locations: each site's card now opens from its dot. The home page keeps its cards."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a trip finder and then a stay search bar on the home hero (both moved to /locations), a six-field filter in two rows, a map beside the card list, and a single combined Where list."
+     },
+     {
+      "kind": "Removed",
+      "area": "Locations",
+      "text": "The three distance choices (under 3 hours, half a day, a flight away) from \"How far do you want to go?\", which stays as the heading of the map's filter."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Every dot on the 3D map in one colour; the open site's own colour was dropped (its card and screen-reader name still say it is open)."
+     },
+     {
+      "kind": "Changed",
+      "area": "Photos",
+      "text": "One photo style: the same warm colour grade baked into every concept image, and one crop shape per kind of slot: cards 3:2, tall tiles 4:5."
+     },
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "\"How we look after you\": four promises from the existing terms (nothing to pay to ask, rebooking for a typhoon, when you hear back, the senior and PWD discount), on the home page and above the /book form."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "\"A day here\" on each location page: a morning, an afternoon and an evening at the site, from its own nearby places and food."
+     },
+     {
+      "kind": "Changed",
+      "area": "Layout",
+      "text": "Full-width sections: the cabin and site cards, the scenery strip, Where you'll find it and the reviews run across the screen (up to 1,920 px) instead of the centre column."
+     },
+     {
+      "kind": "Removed",
+      "area": "Site",
+      "text": "The light sweep over photos on hover, on every page."
+     },
+     {
+      "kind": "Added",
+      "area": "Cabin types",
+      "text": "On wheels and What's included on one screen on every cabin type page: the trailer facts and photo above, a plain four-icon row below (linen, toiletries, kitchen kit, drinking water), fitted to the screen without scrolling."
+     },
+     {
+      "kind": "Changed",
+      "area": "Reviews",
+      "text": "Each review reads photo and name, where they stayed, the stars, then the words; two reviews to a row on large screens."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cards",
+      "text": "Cabin cards without the fact chips (sleeps, floor area, bed); the home page's wide cabin card is shorter with its words centred, and the home page's cabin cards show no prices."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A live panel on each location page's map: the site's clock in Philippine time, the weather now (Open-Meteo, refreshed every 10 minutes), today's sunrise and sunset worked out for the site, where the sun is in the day, and a count-down to the next sunrise or sunset."
+     },
+     {
+      "kind": "Added",
+      "area": "Locations",
+      "text": "A layers button on the 3D map for Map, Satellite or Terrain (as on the location pages' maps), and a full-screen button."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a side-by-side comparison of the five cabin types on /the-cabin, built and removed the same day."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Accessibility",
+      "text": "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."
+     }
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "label": "Monday 7 December 2026",
+    "items": [
+     {
+      "kind": "Added",
+      "area": "Home",
+      "text": "The hero is a five-photo slideshow that crossfades every 7 seconds, with one long sentence under the headline (no pause button or dots, at the owner's request)."
+     },
+     {
+      "kind": "Changed",
+      "area": "Heroes",
+      "text": "Every page has a short hero in one shared layout, with new headlines: \"Your cabin on wheels\", \"Your next view\", \"Ready for your stay\", \"Your group, one site\" and \"Built to move\"; the figures strip under the heroes was removed."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cards",
+      "text": "Cabin and site cards: bigger photos, the first card featured, photos wipe open, a light sweep on hover, a moving arrow, a full-width \"See the cabin\" / \"See the site\" button and a smaller map inset."
+     },
+     {
+      "kind": "Changed",
+      "area": "Home",
+      "text": "Concept strip cards about twice the size, each with a short line and opening its setting page; \"Before you go\" as four link cards; the \"Hold and drag\" hint removed."
+     },
+     {
+      "kind": "Changed",
+      "area": "Cabin types",
+      "text": "Each type page: a home-style hero, a one-line statement, Inside and the floor plan in one plain section that fits one screen, and a full-screen gallery with a short description under each photo and a grey loading shimmer."
+     },
+     {
+      "kind": "Changed",
+      "area": "The cabin",
+      "text": "\"The cabin can move\" as a full-width dark band over a cabin photo with a short description; the same band on every location page."
+     },
+     {
+      "kind": "Changed",
+      "area": "Locations",
+      "text": "Location pages open on the site's own photo; a slim one-row site bar with a Terms dropdown appears after the hero; shorter fact-strip values."
+     },
+     {
+      "kind": "Changed",
+      "area": "Before you go",
+      "text": "Terms in short, simple words that fit one screen; arrival as a timeline; packing as a tick-off checklist; questions with a search box."
+     },
+     {
+      "kind": "Changed",
+      "area": "About",
+      "text": "A \"Sthenara in brief\" introduction (three steps with icons, two photos, counts and four facts) and chapters re-laid out without numbers: the letter on a card over a photo, a full-width photo band, tabs, and a photo with an overlapping card."
+     },
+     {
+      "kind": "Changed",
+      "area": "Copy",
+      "text": "Plain, simple English across the whole site."
+     },
+     {
+      "kind": "Added",
+      "area": "Reviews",
+      "text": "Tanay Ridge's 30 example reviews and 25 example \"waiting to open\" notes for each planned area (225), each with an AI-made portrait marked \"AI\" and labelled as examples."
+     },
+     {
+      "kind": "Removed",
+      "area": "Site",
+      "text": "Photo counters (\"03 / 04\"), the About Reviews chapter and \"What the name means\", the key-times strip and jump bar on Before you go."
+     },
+     {
+      "kind": "Removed",
+      "area": "Tried and reverted",
+      "text": "At the owner's request: a moving sheen and then a towed-cabin animation on the header logo."
+     },
+     {
+      "kind": "Fixed",
+      "area": "Floor plan",
+      "text": "The \"2.5 m\" label on the floor plans was cut off."
+     }
+    ]
+   },
+   {
     "date": "2026-12-04",
     "label": "Friday 4 December 2026",
     "items": [

@@ -155,6 +155,12 @@ for card in data["improve"]:
 data["pages"] = bench["pages"]
 data["seo"] = bench["seo"]  # includes the Sthenara build row (structured data, 4 Dec)
 data["changelog"] = bench["changelog"]  # What changed, and when (dated, 4 Dec)
+# The task list, 1 to 37, with status and reference from the top 20 (owner, 9 Dec 2026; shared with the combined report).
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).parent))  # python -I leaves this folder off the path
+from design_tasks import DESIGN_TASKS_SECTION
+
+data["design_tasks"] = DESIGN_TASKS_SECTION
 data["pages"]["title"] = "Pages built"
 data["info"] = bench["info"]
 data["decisions"] = bench["decisions"]

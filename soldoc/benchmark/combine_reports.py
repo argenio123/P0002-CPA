@@ -155,70 +155,13 @@ for card in data["improve"]:
 data["method"] = [m for m in (_scrub(x) for x in data["method"]) if m]
 data["fixes"] = [f for f in data["fixes"] if not HUMAN.search(f.get("problem", "") + " " + f.get("fix", ""))]
 
-# --- Design tasks 22 onward (owner, 7 Dec 2026: "what are the other tasks needed to improve the design based on the
-# top 20 ... start from number 22"). Tasks 1-21 are the owner's own list; these follow it without repeating it. Website
-# work only: no photos, videos, reviews, registration or accreditation, no 360-degree view (owner: do not add) and no
-# map library upgrade (owner: do not add).
-T = lambda n, task, where, src, area, pri: {"n": n, "task": task, "where": where, "from": src, "area": area, "priority": pri}
-data["design_tasks"] = {
-    "intro": (
-        "Tasks 1 to 21 are on the owner's list. These follow on from 21: design work on the website only, each taken "
-        "from what the best of the 19 other sites does, or going past them where none does it. They aim first at the "
-        "six areas where Sthenara is still behind the best site (First screen, Place cards, Experiences and dining, "
-        "Trust and proof, Visual design, Brand story). Left out on purpose: a 360&deg; view and the map library upgrade "
-        "(owner: do not add), and anything that needs people, such as real photos or reviews."
-    ),
-    "items": [
-        T(22, "A one-question trip finder on the home page, “How far do you want to go?” (under 3 hours, half a day, a flight away), that filters the place cards under it.",
-          "New <code>src/components/home/TripFinder.tsx</code>; <code>src/components/home/FirstSite.tsx</code>",
-          "Unyoked: one “how far do you want to travel” question on its home page", "First screen (7 vs 8)", "Build first"),
-        T(23, "A stay search bar on the home hero with a label above each field (Where, Dates with the night count, Guests) that opens /book with those answers filled in.",
-          "<code>src/components/home/Hero.tsx</code>, new <code>HeroSearch.tsx</code>; <code>src/app/book/page.tsx</code> reads them",
-          "The Ritz-Carlton: “DATES (1 NIGHT)” labels; Postcard Cabins: a label above every search field", "First screen (7 vs 8), Booking entry", "Build first"),
-        T(24, "One map of all ten areas beside the list on /locations: pointing at a card lights up its area on the map, and tapping an area scrolls to its card.",
-          "<code>src/components/locations/LocationsExplorer.tsx</code>, <code>src/components/locations/AreaMap.tsx</code> (all-sites view)",
-          "Unyoked: “Escape From” city pages with a clustered map", "Place cards (8 vs 9)", "Build first"),
-        T(25, "A “A day here” block on each location page: morning, afternoon and evening, built from the Nearby list, the food answer and the grill.",
-          "<code>src/app/locations/[site]/page.tsx</code>, values in <code>src/content/site.ts</code> and <code>src/content/areas.ts</code>",
-          "Trailborn and The Ritz-Carlton: things-to-do pages per property", "Experiences and dining (7 vs 8)", "Build first"),
-        T(26, "One photo style across the site: the same warm colour grade on every concept image and one crop per slot (cards 4:5, wide bands 16:9, heroes 3:2).",
-          "<code>public/images/concept/</code> (re-export), the image slots in <code>src/components/</code>",
-          "Postcard Cabins: the same photo style everywhere (cabin, fire pit, view through the bed window)", "Visual design (7 vs 9)", "Build first"),
-        T(27, "A “How we look after you” band on the home page and /book: four short promises with icons (no payment until we confirm, free rebooking for a typhoon signal, a reply the same day, senior and PWD discount), from the existing terms.",
-          "New <code>src/components/home/Promises.tsx</code>; <code>src/app/book/page.tsx</code>",
-          "Unplugged: plain promises printed at its booking box", "Trust and proof (2 vs 8)", "Build first"),
-        T(28, "Compare the five cabin types side by side on /the-cabin: sleeps, floor area, beds, loft, trailer length, from-price and who each suits.",
-          "New <code>src/components/cabin/CompareTypes.tsx</code> in <code>src/app/the-cabin/page.tsx</code>",
-          "The Ritz-Carlton: room list with one spec line and size; Huttopia: floor area and bed sizes per cabin", "Cabin and room pages (level, 9)", "Build next"),
-        T(29, "A plain four-icon “What's included” row on each cabin type page (bed and linen, hot shower, kitchenette, grill on the deck), not clickable, like the Inside section.",
-          "<code>src/app/the-cabin/[type]/page.tsx</code>, under the statement",
-          "Postcard Cabins: four-icon “What's included” row; Under Canvas: “SLEEPS / BATHROOM / GREAT FOR” row", "Cabin and room pages (level, 9)", "Build next"),
-        T(30, "Today's weather, the next three days, and sunrise and sunset times on each location page, from a free forecast service.",
-          "New <code>src/components/locations/Weather.tsx</code> in <code>src/app/locations/[site]/page.tsx</code>",
-          "Goes past the set: Huttopia and Under Canvas give only a fixed climate or season note", "Experiences and dining (7 vs 8)", "Build next"),
-        T(31, "A “Tell me when it opens” sign-up on each planned area's page, saved like the inquiries, beside the waiting notes.",
-          "New <code>src/components/locations/NotifyMe.tsx</code>; <code>src/app/api/</code>",
-          "Goes past the set: no site lets guests follow a site that is not open yet", "Place cards (8 vs 9)", "Build next"),
-        T(32, "A field guide page, /guide, with five short illustrated guides: how a cabin on wheels moves, packing for the highlands, a first night without Wi-Fi, cooking on the grill, and getting there by public transport.",
-          "New <code>src/app/guide/</code>; footer and Before you go link to it",
-          "Unyoked: a field guide for guests; Unplugged and Unyoked score 8 on Brand story", "Brand story (7 vs 8)", "Build next"),
-        T(33, "One line-icon set (same stroke, Lagoon) used for facts, steps, policies, the included row and the footer, in place of the mixed dots and symbols.",
-          "New <code>src/components/ui/Icon.tsx</code> (move the About icons there)",
-          "The Ritz-Carlton and Ritz-Carlton Reserve: one consistent icon and type system (Visual design 9)", "Visual design (7 vs 9)", "Build next"),
-        T(34, "After “Send inquiry”: “Add to calendar” (check-in 2 PM, check-out 11 AM) and a printable stay summary with the reference.",
-          "<code>src/components/book/Handoff.tsx</code>, new <code>src/lib/ics.ts</code>",
-          "Trailborn: exact times in its FAQ; Postcard Cabins: a three-step arrival explainer", "Booking entry (level, 8)", "Later"),
-        T(35, "A “Which cabin suits you?” picker on /the-cabin: three questions (how many guests, stairs to a loft or not, view or budget) that point to one cabin type.",
-          "New <code>src/components/cabin/CabinPicker.tsx</code>",
-          "Unyoked: a one-question quiz that narrows the choice", "Labels and microcopy, Cabin and room pages", "Later"),
-        T(36, "Smooth page-to-page transitions: a card's photo grows into the next page's hero; off for visitors who ask for reduced motion.",
-          "<code>src/app/layout.tsx</code>, cards in <code>src/components/</code> (View Transitions)",
-          "Ritz-Carlton Reserve and W Hotels: polished page changes (Visual design 9 and 8)", "Visual design (7 vs 9)", "Later"),
-        T(37, "A live preview on /gift: the gift card redraws as the buyer types the name, the message and the stay, and can be saved as an image.",
-          "<code>src/components/gift/GiftForm.tsx</code>, new <code>GiftCardPreview.tsx</code>",
-          "Goes past the set: none of the 20 previews a gift before it is sent", "Rates and offers (ahead)", "Later"),
-    ],
-}
+# --- The task list, 1 to 37, with status, reference from the top 20 and links (design_tasks.py, shared with the
+# build report; owner 9 Dec 2026). Website work only; no 360-degree view and no map library upgrade (owner: do not add).
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).parent))  # python -I leaves this folder off the path
+from design_tasks import DESIGN_TASKS_SECTION
+
+data["design_tasks"] = DESIGN_TASKS_SECTION
 
 (HERE / "combined-report-data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 print(

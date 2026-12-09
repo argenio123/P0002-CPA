@@ -2,12 +2,59 @@
 
 Shown in both reports as "What changed, and when". Dates are the day each change was made on the dev branch
 (Sthenara_FE, not deployed). 2 and 3 December come from the git history and the dates already recorded in the
-report data; 4 December from the work that day. Newest day first; within a day, roughly in the order made.
+report data; 4, 7 and 9 December from the work those days. Newest day first; within a day, roughly in the order made.
 Kinds: Added, Changed, Removed, Fixed.
 """
 import datetime
 
 _DAYS = [
+    ("2026-12-09", [
+        ("Added", "Home", "The hero stays pinned under the header while the statement slides up over it like a curtain, and slides back down on the way up, as on the BaseCamp home page; the hero words replay when it is back in view."),
+        ("Added", "Home", "Four setting cards under the statement (Highlands, Coast, Farms and fields, Forest and water): tall concept photos with the setting's name; on hover the photo darkens and the setting's short line rises in; each opens its /places page."),
+        ("Changed", "Header", "Clicking the Sthenara name goes straight to the top of the home page, with no scrolling animation."),
+        ("Changed", "Home", "Guest reviews as a strip of cards that keeps drifting sideways (it does not stop on hover), running to the right edge of the screen, with a \"Read the reviews\" link."),
+        ("Changed", "Home", "The four setting photos under the statement made bigger, so the statement and the photos fill one screen; the labels are unchanged."),
+        ("Changed", "Home", "Where you'll stay shows five site cards and a \"See all the locations\" link."),
+        ("Added", "Locations", "\"How far do you want to go?\" (under 3 hours, half a day, a flight away) with Dates and an \"Ask about a stay\" button that opens /book with the dates filled in."),
+        ("Added", "Forms", "Dropdowns and a date calendar in the Sthenara look in place of the browser's own: white rounded lists with a tick on the chosen option, and a month calendar that marks the nights between the two dates."),
+        ("Added", "Locations", "A full-screen 3D map of all ten areas (satellite view over real ground heights, tilted), from the top of the section down to the footer."),
+        ("Added", "Locations", "Clicking a dot on the map flies down to the area while circling round it, then opens the site's card over the map; the map keeps slowly circling until touched. A click on the map or outside it, Escape or the card's X closes it."),
+        ("Added", "Locations", "The filter inside the map, top left, stacked, as frosted glass: hidden at first, opened and closed with a filter button under the zoom buttons, and closed by a click on the map, fading in and out."),
+        ("Changed", "Locations", "Two dropdowns, Island group (Luzon, Visayas, Mindanao) and Region (only the regions of the chosen group, e.g. CALABARZON, Central Visayas), in place of the departure city. Every choice moves the 3D map to frame the matching areas and dims the rest."),
+        ("Changed", "Privacy", "The list of map services names Amazon Web Services, which supplies the ground heights for the 3D map."),
+        ("Removed", "Locations", "The departure-city filter (\"Travelling from\"), the region filter, and the card list under the map on /locations: each site's card now opens from its dot. The home page keeps its cards."),
+        ("Removed", "Tried and reverted", "At the owner's request: a trip finder and then a stay search bar on the home hero (both moved to /locations), a six-field filter in two rows, a map beside the card list, and a single combined Where list."),
+        ("Removed", "Locations", "The three distance choices (under 3 hours, half a day, a flight away) from \"How far do you want to go?\", which stays as the heading of the map's filter."),
+        ("Changed", "Locations", "Every dot on the 3D map in one colour; the open site's own colour was dropped (its card and screen-reader name still say it is open)."),
+        ("Changed", "Photos", "One photo style: the same warm colour grade baked into every concept image, and one crop shape per kind of slot: cards 3:2, tall tiles 4:5."),
+        ("Added", "Home", "\"How we look after you\": four promises from the existing terms (nothing to pay to ask, rebooking for a typhoon, when you hear back, the senior and PWD discount), on the home page and above the /book form."),
+        ("Added", "Locations", "\"A day here\" on each location page: a morning, an afternoon and an evening at the site, from its own nearby places and food."),
+        ("Changed", "Layout", "Full-width sections: the cabin and site cards, the scenery strip, Where you'll find it and the reviews run across the screen (up to 1,920 px) instead of the centre column."),
+        ("Removed", "Site", "The light sweep over photos on hover, on every page."),
+        ("Added", "Cabin types", "On wheels and What's included on one screen on every cabin type page: the trailer facts and photo above, a plain four-icon row below (linen, toiletries, kitchen kit, drinking water), fitted to the screen without scrolling."),
+        ("Changed", "Reviews", "Each review reads photo and name, where they stayed, the stars, then the words; two reviews to a row on large screens."),
+        ("Changed", "Cards", "Cabin cards without the fact chips (sleeps, floor area, bed); the home page's wide cabin card is shorter with its words centred, and the home page's cabin cards show no prices."),
+        ("Added", "Locations", "A live panel on each location page's map: the site's clock in Philippine time, the weather now (Open-Meteo, refreshed every 10 minutes), today's sunrise and sunset worked out for the site, where the sun is in the day, and a count-down to the next sunrise or sunset."),
+        ("Added", "Locations", "A layers button on the 3D map for Map, Satellite or Terrain (as on the location pages' maps), and a full-screen button."),
+        ("Removed", "Tried and reverted", "At the owner's request: a side-by-side comparison of the five cabin types on /the-cabin, built and removed the same day."),
+        ("Fixed", "Accessibility", "The small maps on the site cards no longer carry the same \"Map\" name as the big map, so screen readers hear one map region per map."),
+    ]),
+    ("2026-12-07", [
+        ("Added", "Home", "The hero is a five-photo slideshow that crossfades every 7 seconds, with one long sentence under the headline (no pause button or dots, at the owner's request)."),
+        ("Changed", "Heroes", "Every page has a short hero in one shared layout, with new headlines: \"Your cabin on wheels\", \"Your next view\", \"Ready for your stay\", \"Your group, one site\" and \"Built to move\"; the figures strip under the heroes was removed."),
+        ("Changed", "Cards", "Cabin and site cards: bigger photos, the first card featured, photos wipe open, a light sweep on hover, a moving arrow, a full-width \"See the cabin\" / \"See the site\" button and a smaller map inset."),
+        ("Changed", "Home", "Concept strip cards about twice the size, each with a short line and opening its setting page; \"Before you go\" as four link cards; the \"Hold and drag\" hint removed."),
+        ("Changed", "Cabin types", "Each type page: a home-style hero, a one-line statement, Inside and the floor plan in one plain section that fits one screen, and a full-screen gallery with a short description under each photo and a grey loading shimmer."),
+        ("Changed", "The cabin", "\"The cabin can move\" as a full-width dark band over a cabin photo with a short description; the same band on every location page."),
+        ("Changed", "Locations", "Location pages open on the site's own photo; a slim one-row site bar with a Terms dropdown appears after the hero; shorter fact-strip values."),
+        ("Changed", "Before you go", "Terms in short, simple words that fit one screen; arrival as a timeline; packing as a tick-off checklist; questions with a search box."),
+        ("Changed", "About", "A \"Sthenara in brief\" introduction (three steps with icons, two photos, counts and four facts) and chapters re-laid out without numbers: the letter on a card over a photo, a full-width photo band, tabs, and a photo with an overlapping card."),
+        ("Changed", "Copy", "Plain, simple English across the whole site."),
+        ("Added", "Reviews", "Tanay Ridge's 30 example reviews and 25 example \"waiting to open\" notes for each planned area (225), each with an AI-made portrait marked \"AI\" and labelled as examples."),
+        ("Removed", "Site", "Photo counters (\"03 / 04\"), the About Reviews chapter and \"What the name means\", the key-times strip and jump bar on Before you go."),
+        ("Removed", "Tried and reverted", "At the owner's request: a moving sheen and then a towed-cabin animation on the header logo."),
+        ("Fixed", "Floor plan", "The \"2.5 m\" label on the floor plans was cut off."),
+    ]),
     ("2026-12-04", [
         ("Added", "Home", "\"How a stay works\": an interactive three-step guide, placed between Where you'll stay and Before you go."),
         ("Added", "Home", "A Sthenara statement under the hero, in the logo's typeface: \"A new way to stay in cabins on wheels across the Philippines\"."),

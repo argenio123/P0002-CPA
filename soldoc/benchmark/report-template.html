@@ -1,4 +1,5 @@
 <title>__TITLE__</title>
+<meta name="claude:search" content="A report on the Sthenara cabin-stays website: scores against 19 competitor sites on 16 dimensions, what has been built, and a dated list of changes. Every task, 1 to 37, has its status and the competitor page it comes from, with links. Tables, score bars and status pills on a light page; also called a competitive benchmark or build tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +86,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .mx .ocol{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
 .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted);align-items:center}
 .legend span{display:inline-flex;gap:7px;align-items:center}
-.dims{display:flex;flex-direction:column;gap:16px}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:start}
 .dim{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr;gap:14px}
 .dim header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
 .score{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums;font-size:15px}
@@ -163,6 +164,16 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
 .clog li .pill{justify-self:start}
 .clog .area{font-weight:600;margin-right:6px}
 .p-removed{background:var(--mid-bg);color:var(--mid)}
+/* The task list (9 Dec 2026): a grey pill for tasks taken out or not to add; room above each table's title. */
+.p-off{background:color-mix(in oklab,var(--muted) 16%,var(--surface));color:var(--ink)}
+#designtasks h3{margin:28px 0 10px}
+#dtCounts{margin:14px 0 0}
+/* Shorter report (owner, 9 Dec 2026: "combine the old and updated report so that the detail is shortened"): today's
+   state shows; the older detail (earlier days, the 1 December wording, feature lists, fixes, method) sits folded. */
+details.fold{background:none;border:0;border-radius:0}
+details.fold summary{padding:6px 0;font-weight:600}
+details.fold .body{padding:6px 0 4px 22px}
+.clog details.fold summary h3{margin:0}
 .mx .ocol2{background:color-mix(in oklab,var(--own) 18%,var(--surface))}
 
 
@@ -181,13 +192,17 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
   <h2>Summary</h2>
   <div class="summary" id="summaryStats"></div>
   <div class="callout" id="gaps"></div>
-  <div class="box" id="rerate" hidden></div>
+  <details class="box" id="rerate" hidden></details>
   <p id="strengths"></p>
 </section>
 
 <section id="designtasks" hidden>
-  <h2>Design tasks from the top 20, 22 onward</h2>
+  <h2>Tasks and their references from the top 20</h2>
   <p id="dtIntro"></p>
+  <p id="dtCounts" class="ba"></p>
+  <h3 id="dtOwnerTitle" hidden>The owner's list, 1 to 21</h3>
+  <div class="scroll"><table id="dtOwner"></table></div>
+  <h3>Design tasks from the top 20, 22 onward</h3>
   <div class="scroll"><table id="dtTable"></table></div>
 </section>
 
@@ -263,7 +278,7 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
 <section id="fixes">
   <h2>Fixes on the current site</h2>
   <p id="fixesIntro"></p>
-  <div class="scroll"><table id="fixTable"></table></div>
+  <details class="fold" id="fixFold"><summary id="fixSummary">Show the list</summary><div class="body"><div class="scroll"><table id="fixTable"></table></div></div></details>
 </section>
 
 <section id="seo">
@@ -281,7 +296,7 @@ tr.ownrow{background:color-mix(in oklab,var(--own) 9%,var(--surface))}
 
 <section id="method">
   <h2>How this was scored</h2>
-  <div class="box"><ul id="methodList"></ul></div>
+  <details class="box"><summary><h3>The notes on method</h3><span class="muted small" id="methodCount"></span></summary><div class="body"><ul id="methodList"></ul></div></details>
 </section>
 </main>
 </div>
@@ -342,7 +357,7 @@ html("runNote", R.meta.run_note);
   html("gaps", `<h3 style="color:inherit">The ${g.length === 1 ? "gap" : word + " gaps"} that cost us the most</h3><ol>${g.map(x => `<li><strong>${x.title}</strong> ${x.text}</li>`).join("")}</ol>`);
   html("strengths", R.summary.strengths);
   const rr = R.summary.rerate;
-  if (rr && rr.items && rr.items.length) { $("rerate").hidden = false; html("rerate", `<h3>${rr.title}</h3><ul>${li(rr.items)}</ul>`); }
+  if (rr && rr.items && rr.items.length) { $("rerate").hidden = false; html("rerate", `<summary><h3>${rr.title}</h3><span class="muted small">${rr.items.length} notes on how each score moved</span></summary><div class="body"><ul>${li(rr.items)}</ul></div>`); }
 })();
 
 /* what changed, and when */
@@ -350,7 +365,9 @@ html("runNote", R.meta.run_note);
   const C = R.changelog; if (!C || !C.days) { $("changelog").hidden = true; return; }
   const pill = { Added: "p-good", Changed: "p-prop", Removed: "p-removed", Fixed: "p-good" };
   html("changelogIntro", C.intro);
-  html("changelogDays", C.days.map(d => `<div><h3><time datetime="${d.date}">${d.label}</time> <span class="muted small">(${d.items.length} changes)</span></h3><ul>${d.items.map(i => `<li><span class="pill ${pill[i.kind] || "p-prop"}">${i.kind}</span><span><span class="area">${i.area}</span>${i.text}</span></li>`).join("")}</ul></div>`).join(""));
+  const day = d => `<h3><time datetime="${d.date}">${d.label}</time> <span class="muted small">(${d.items.length} changes)</span></h3>`;
+  const list = d => `<ul>${d.items.map(i => `<li><span class="pill ${pill[i.kind] || "p-prop"}">${i.kind}</span><span><span class="area">${i.area}</span>${i.text}</span></li>`).join("")}</ul>`;
+  html("changelogDays", C.days.map((d, n) => n === 0 ? `<div>${day(d)}${list(d)}</div>` : `<details class="fold"><summary>${day(d)}</summary><div class="body">${list(d)}</div></details>`).join(""));
 })();
 
 /* scorecard */
@@ -399,8 +416,8 @@ html("improveIntro", R.improve_intro || "Each card shows our score, the best com
     $("dims").insertAdjacentHTML("beforeend", `<article class="dim">
     <header><h3>${c.d + 1}. ${DIMS[c.d].name}</h3><span class="score ba"><span class="pill p-bad">Before ${v}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="pill ${cls}">Now ${a}</span>${WEB ? "" : `<span class="muted">${k > a ? k + " once samples are confirmed" : "no samples"}</span>`}<span class="muted">best ${best}</span><span class="muted">target ${c.target}</span></span></header>
     <div><div class="meter" aria-hidden="true"><i class="conf" style="width:${k * 10}%"></i><i style="width:${a * 10}%;z-index:1"></i><i class="prev" style="width:${v * 10}%;z-index:2"></i><b style="left:calc(${best * 10}% - 1px)"></b></div><div class="meter-note"><span>${WEB ? `Before ${v} &middot; now ${a}, of 10` : `Before ${v} &middot; now ${a} (facts) &middot; ${k} with samples, of 10`}</span><span>Best other site ${best}</span></div></div>
-    <div class="beforeafter"><div><span class="lab">Before (1 Dec)</span><span class="small">${was}</span></div><div><span class="lab">${CMP.now_label || "Now (3 Dec build)"}</span><span class="small">${c.now}</span></div></div>
-    <details><summary><h3 style="font-size:16px">Actions: ${(c.acts || []).filter(x => /Done \d/.test(x)).length} done, ${(c.acts || []).filter(x => !/Done \d/.test(x)).length} still to do</h3></summary><div class="body"><ul>${li(c.acts)}</ul></div></details>
+    <p class="now"><strong>${CMP.now_label || "Now"}:</strong> ${c.now}</p>
+    <details class="fold"><summary>Before (1 Dec), and the actions: ${(c.acts || []).filter(x => /Done \d/.test(x)).length} done, ${(c.acts || []).filter(x => !/Done \d/.test(x)).length} still to do</summary><div class="body">${was ? `<p class="small"><strong>Before (1 Dec):</strong> ${was}</p>` : ""}<ul>${li(c.acts)}</ul></div></details>
     <p class="ref">Best on this dimension: ${c.ref}</p></article>`);
     return;
   }
@@ -417,7 +434,7 @@ if (R.pages && R.pages.title) html("pagesTitle", R.pages.title);
 function renderPages(f) {
   const lab = { 1: "Build first", 2: "Build next", 3: "Later" };
   const keep = p => f === "all" || String(p.tier) === f || (f === "built" && p.built) || (f === "todo" && !p.built);
-  html("pageList", (R.pages ? R.pages.items : []).filter(keep).map(p => `<article class="page"><h3>${p.name} <code>${p.path}</code></h3><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="tier t${p.tier}">${lab[p.tier]}</span>${p.status ? `<span class="status ${p.built ? "s-built" : "s-todo"}">${p.status}</span>` : ""}</span><p class="small muted">${p.why}</p><ul>${li(p.has)}</ul><p class="small muted">Reference: ${p.refs}</p></article>`).join(""));
+  html("pageList", (R.pages ? R.pages.items : []).filter(keep).map(p => `<article class="page"><h3>${p.name} <code>${p.path}</code></h3><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="tier t${p.tier}">${lab[p.tier]}</span>${p.status ? `<span class="status ${p.built ? "s-built" : "s-todo"}">${p.status}</span>` : ""}</span><p class="small muted">${p.why}</p>${(p.has || []).length ? `<details class="fold"><summary>What it has (${p.has.length})</summary><div class="body"><ul>${li(p.has)}</ul></div></details>` : ""}<p class="small muted">Reference: ${p.refs}</p></article>`).join(""));
 }
 renderPages("all");
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderPages(b.dataset.f); }));
@@ -465,6 +482,7 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
 
 /* fixes */
 html("fixesIntro", R.fixes_intro || "Problems on the site as it is today, found in the code and on the live site. Each row says where the problem is and how to fix it.");
+html("fixSummary", `Show all ${(R.fixes || []).length}: ${(R.fixes || []).filter(f => /^(Fixed|Done)/.test(f.status || "")).length} fixed or done, ${(R.fixes || []).filter(f => /^Avoided/.test(f.status || "")).length} traps avoided, ${(R.fixes || []).filter(f => !/^(Fixed|Done|Avoided)/.test(f.status || "")).length} other`);
 $("fixTable").innerHTML = `<thead><tr><th>Priority</th><th>Problem</th><th>Where</th><th>Fix</th></tr></thead><tbody>${(R.fixes || []).map(f => `<tr><td><span class="pill ${f.priority === "High" ? "p-bad" : f.priority === "Medium" ? "p-mid" : "p-good"}">${f.priority}</span></td><td>${f.status ? `<strong>${f.status}:</strong> ` : ""}${f.problem}</td><td><code>${f.where}</code></td><td>${f.fix}</td></tr>`).join("")}</tbody>`;
 
 /* search basics */
@@ -483,14 +501,36 @@ html("decisionList", (R.decisions || []).map(d => `<li><strong>${d.topic} <span 
 
 /* method */
 html("methodList", li(R.method));
+html("methodCount", `${(R.method || []).length} notes`);
 
 /* contents rail: only sections that are showing */
 /* design tasks 22 onward (7 Dec 2026) */
 if (R.design_tasks && (R.design_tasks.items || []).length) {
+  // Tasks 1 to 37 with status and the reference from the top 20, with links (owner, 9 Dec 2026). Older data has no
+  // status, links or owner list; then the table is as before.
   $("designtasks").hidden = false;
   html("dtIntro", R.design_tasks.intro);
   const pc = p => p === "Build first" ? "p-bad" : p === "Build next" ? "p-mid" : "p-good";
-  $("dtTable").innerHTML = `<thead><tr><th>#</th><th>Task</th><th>Where</th><th>From the top 20</th><th>Area (now vs best)</th><th>When</th></tr></thead><tbody>${R.design_tasks.items.map(d => `<tr><td class="tnum"><strong>${d.n}</strong></td><td>${d.task}</td><td>${d.where}</td><td>${d.from}</td><td>${d.area}</td><td><span class="pill ${pc(d.priority)}">${d.priority}</span></td></tr>`).join("")}</tbody>`;
+  const sc = { "Built": "p-good", "Ongoing": "p-mid", "Not yet": "p-bad", "Changed": "p-prop", "Replaced": "p-prop", "Removed": "p-off", "Do not add": "p-off" };
+  const esc = t => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const ref = d => `${d.from}${(d.links || []).length ? `<br><span class="muted">${d.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(" &middot; ")}</span>` : ""}`;
+  const task = d => `${d.task}${d.note ? `<br><span class="muted">${d.note}</span>` : ""}`;
+  const status = d => d.status ? `<span class="pill ${sc[d.status] || "p-mid"}">${d.status}</span>` : "";
+  const owner = R.design_tasks.owner_items || [];
+  const all = [...owner, ...R.design_tasks.items];
+  if (all.some(d => d.status)) {
+    const counts = {};
+    all.forEach(d => { if (d.status) counts[d.status] = (counts[d.status] || 0) + 1; });
+    html("dtCounts", Object.keys(sc).filter(k => counts[k]).map(k => `<span class="pill ${sc[k]}">${k} ${counts[k]}</span>`).join(""));
+  }
+  if (owner.length) {
+    $("dtOwnerTitle").hidden = false;
+    $("dtOwner").innerHTML = `<thead><tr><th>#</th><th>Task</th><th>Status</th><th>Reference from the top 20</th></tr></thead><tbody>${owner.map(d => `<tr><td class="tnum"><strong>${d.n}</strong></td><td>${task(d)}</td><td>${status(d)}</td><td>${ref(d)}</td></tr>`).join("")}</tbody>`;
+  }
+  const hasStatus = R.design_tasks.items.some(d => d.status);
+  $("dtTable").innerHTML = hasStatus
+    ? `<thead><tr><th>#</th><th>Task</th><th>Status</th><th>Reference from the top 20</th><th>Area (now vs best)</th><th>When</th></tr></thead><tbody>${R.design_tasks.items.map(d => `<tr><td class="tnum"><strong>${d.n}</strong></td><td>${task(d)}</td><td>${status(d)}</td><td>${ref(d)}</td><td>${d.area}</td><td><span class="pill ${pc(d.priority)}">${d.priority}</span></td></tr>`).join("")}</tbody>`
+    : `<thead><tr><th>#</th><th>Task</th><th>Where</th><th>From the top 20</th><th>Area (now vs best)</th><th>When</th></tr></thead><tbody>${R.design_tasks.items.map(d => `<tr><td class="tnum"><strong>${d.n}</strong></td><td>${d.task}</td><td>${d.where}</td><td>${d.from}</td><td>${d.area}</td><td><span class="pill ${pc(d.priority)}">${d.priority}</span></td></tr>`).join("")}</tbody>`;
 }
 html("toc", [...document.querySelectorAll("main > section")].filter(s => !s.hidden).map(s => `<a href="#${s.id}">${s.querySelector("h2").textContent}</a>`).join(""));
 </script>
